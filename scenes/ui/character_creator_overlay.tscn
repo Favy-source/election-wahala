@@ -1,0 +1,306 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_creator_overlay.gd" id="1_creator"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Creator"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.08, 0.1, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.58, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CharacterCreatorOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_creator")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 28.0
+offset_top = -310.0
+offset_right = 512.0
+offset_bottom = 310.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_Creator")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Header" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.88, 0.74, 1)
+theme_override_font_sizes/font_size = 24
+text = "Create Your Citizen"
+
+[node name="NameRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameInput" type="LineEdit" parent="Panel/VBox/NameRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ada"
+placeholder_text = "Fictional citizen name..."
+max_length = 24
+
+[node name="NameSuggestButton" type="Button" parent="Panel/VBox/NameRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+text = "Try Name"
+
+[node name="SkinHeader" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Skin Tone"
+
+[node name="SkinRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkinPrevButton" type="Button" parent="Panel/VBox/SkinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = "<"
+
+[node name="SkinValueLabel" type="Label" parent="Panel/VBox/SkinRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rich Mahogany"
+horizontal_alignment = 1
+
+[node name="SkinNextButton" type="Button" parent="Panel/VBox/SkinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = ">"
+
+[node name="OutfitHeader" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Outfit & Nigerian Fabric Pattern"
+
+[node name="OutfitRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OutfitPrevButton" type="Button" parent="Panel/VBox/OutfitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = "<"
+
+[node name="OutfitValueLabel" type="Label" parent="Panel/VBox/OutfitRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ankara Maroon Diamond & Navy"
+horizontal_alignment = 1
+
+[node name="OutfitNextButton" type="Button" parent="Panel/VBox/OutfitRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = ">"
+
+[node name="HeadwearHeader" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Headwear"
+
+[node name="HeadwearRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeadwearPrevButton" type="Button" parent="Panel/VBox/HeadwearRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = "<"
+
+[node name="HeadwearValueLabel" type="Label" parent="Panel/VBox/HeadwearRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Natural Hair"
+horizontal_alignment = 1
+
+[node name="HeadwearNextButton" type="Button" parent="Panel/VBox/HeadwearRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = ">"
+
+[node name="EyewearHeader" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Eyewear & Build"
+
+[node name="EyewearBuildRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EyewearPrevButton" type="Button" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "<"
+
+[node name="EyewearValueLabel" type="Label" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "None"
+horizontal_alignment = 1
+
+[node name="EyewearNextButton" type="Button" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = ">"
+
+[node name="BuildPrevButton" type="Button" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "<"
+
+[node name="BuildValueLabel" type="Label" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Average"
+horizontal_alignment = 1
+
+[node name="BuildNextButton" type="Button" parent="Panel/VBox/EyewearBuildRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = ">"
+
+[node name="OriginHeader" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Origin & Personal Priority"
+
+[node name="OriginRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OriginPrevButton" type="Button" parent="Panel/VBox/OriginRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = "<"
+
+[node name="OriginValueLabel" type="Label" parent="Panel/VBox/OriginRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Local Resident (Unity Row)"
+horizontal_alignment = 1
+
+[node name="OriginNextButton" type="Button" parent="Panel/VBox/OriginRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 32)
+layout_mode = 2
+text = ">"
+
+[node name="PriorityRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PriorityPrevButton" type="Button" parent="Panel/VBox/PriorityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+text = "<"
+
+[node name="PriorityValueLabel" type="Label" parent="Panel/VBox/PriorityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Steady Livelihood"
+horizontal_alignment = 1
+
+[node name="PriorityNextButton" type="Button" parent="Panel/VBox/PriorityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 30)
+layout_mode = 2
+text = ">"
+
+[node name="OriginSummaryLabel" type="Label" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.66, 1)
+theme_override_font_sizes/font_size = 13
+text = "You live nearby and know Chidi and Bisi well."
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Panel/VBox/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 42)
+layout_mode = 2
+text = "Back"
+
+[node name="BeginDayButton" type="Button" parent="Panel/VBox/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Step Onto Unity Row →"
+
+[node name="TurntableBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -64.0
+offset_right = -120.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="TurnLeftButton" type="Button" parent="TurntableBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "⟲ Turn Left"
+
+[node name="TurnRightButton" type="Button" parent="TurntableBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Turn Right ⟳"

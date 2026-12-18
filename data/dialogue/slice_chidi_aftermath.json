@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_chidi_aftermath",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Neighbour & Conductor)"
+		}
+	},
+	"start_node": "reflection",
+	"nodes": {
+		"reflection": {
+			"speaker": "chidi",
+			"text": "Look at the sunset — people are already pulling out phone torchlights so sorting stays in plain sight ('nightfall has come, anything can happen!'). What a day, o. Whatever the tally says tonight, I'm glad we looked out for each other.",
+			"responses": [
+				{
+					"id": "agree_chidi",
+					"text": "Same here. Let's get home safely once we're done.",
+					"end": true
+				}
+			]
+		}
+	}
+}

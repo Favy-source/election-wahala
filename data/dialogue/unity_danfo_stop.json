@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "unity_danfo_stop",
+	"content_status": "proposed",
+	"notes": "PROPOSED Unity Row morning intro: boarding Mr. Sanni's yellow danfo with Chidi calling stops.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Beside Mr. Sanni's Danfo)"
+		}
+	},
+	"start_node": "call_stop",
+	"nodes": {
+		"call_stop": {
+			"speaker": "chidi",
+			"text": "\"Ilupeju! Primary School! Enter with your change o!\" Ah, good morning! Mr. Sanni is making one quick early run before vehicular restrictions tighten. Fare is ₦500 straight to the school gate.",
+			"responses": [
+				{
+					"id": "board_danfo",
+					"text": "Pay ₦500 and climb aboard Mr. Sanni's yellow danfo.",
+					"end": true
+				},
+				{
+					"id": "look_around_first",
+					"text": "Give me a second — I want to greet Bisi or check the street first.",
+					"end": true
+				}
+			]
+		}
+	}
+}

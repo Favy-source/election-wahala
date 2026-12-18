@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_gate_go_home",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"gate": {
+			"display_name": "Main Compound Gate"
+		}
+	},
+	"start_node": "home",
+	"nodes": {
+		"home": {
+			"speaker": "gate",
+			"text": "The afternoon breeze is picking up along Unity Row. You've lived through election morning at Polling Unit 001. Ready to head home and see how your choices shaped the day?",
+			"responses": [
+				{
+					"id": "finish_day",
+					"text": "Head home (view your Citizen Story Summary).",
+					"end": true
+				},
+				{
+					"id": "stay_longer",
+					"text": "Not yet — I want to speak with neighbours first.",
+					"end": true
+				}
+			]
+		}
+	}
+}

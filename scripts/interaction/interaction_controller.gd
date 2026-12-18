@@ -8,11 +8,13 @@ const Target = preload("res://scripts/interaction/interaction_target.gd")
 @export var dialogue_panel_path: NodePath
 @export_range(0.5, 8.0, 0.1) var interaction_range: float = 3.0
 @export_flags_3d_physics var collision_mask: int = 1
+@export_range(0.0, 1.0, 0.05) var facing_bias: float = 0.0
 
 @onready var _prompt: Label = $HUD/Prompt
 
 var _player: PlayerControls
 var _panel: Node
+var _cached_target: Target
 var _opening_pending: bool = false
 var _request_in_progress: bool = false
 var _closed_during_request: bool = false
@@ -29,6 +31,7 @@ func _ready() -> void:
 	if not is_instance_valid(_player) or not _has_panel_interface():
 		push_error("InteractionController needs a player and a contract-v1 dialogue panel.")
 		set_process(false)
+		set_physics_process(false)
 		set_process_input(false)
 		set_process_unhandled_input(false)
 		return
@@ -46,15 +49,23 @@ func _has_panel_interface() -> bool:
 			return false
 	return true
 
+func _physics_process(_delta: float) -> void:
+	if not is_instance_valid(_player) or not is_instance_valid(_panel):
+		_cached_target = null
+		return
+	if _owns_controls or _opening_pending or _panel.call(&"is_conversation_open"):
+		_cached_target = null
+		return
+	_cached_target = _find_target()
+
 func _process(_delta: float) -> void:
 	_prompt.hide()
 	if not is_instance_valid(_player) or not is_instance_valid(_panel):
 		return
 	if _owns_controls or _opening_pending or _panel.call(&"is_conversation_open"):
 		return
-	var target := _find_target()
-	if target != null:
-		_prompt.text = "Press E to interact — %s" % target.display_name
+	if is_instance_valid(_cached_target) and _cached_target.is_inside_tree() and _cached_target.enabled:
+		_prompt.text = "Press E to interact — %s" % _cached_target.display_name
 		_prompt.show()
 
 func _input(event: InputEvent) -> void:
@@ -82,17 +93,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	_try_open.call_deferred(target)
 
 func _find_target() -> Target:
-	var nearest: Target
-	var nearest_distance: float = interaction_range * interaction_range
+	var best: Target
+	var best_score: float = INF
+	var origin := _interaction_origin()
+	var max_dist_sq: float = interaction_range * interaction_range
+	var look_forward := Vector3.ZERO
+	if facing_bias > 0.0 and is_instance_valid(_player) and _player.camera_pivot != null:
+		look_forward = -_player.camera_pivot.global_basis.z
+		look_forward.y = 0.0
+		if look_forward.length_squared() > 0.001:
+			look_forward = look_forward.normalized()
 	for node in get_tree().get_nodes_in_group(&"interaction_targets"):
 		var target := node as Target
 		if not _is_reachable(target):
 			continue
-		var distance := _interaction_origin().distance_squared_to(target.get_interaction_position())
-		if distance <= nearest_distance:
-			nearest = target
-			nearest_distance = distance
-	return nearest
+		var offset := target.get_interaction_position() - origin
+		var distance_sq := offset.length_squared()
+		if distance_sq > max_dist_sq:
+			continue
+		var score := distance_sq
+		if facing_bias > 0.0 and look_forward != Vector3.ZERO:
+			var flat_offset := Vector3(offset.x, 0.0, offset.z)
+			if flat_offset.length_squared() > 0.001:
+				var alignment := look_forward.dot(flat_offset.normalized())
+				score = sqrt(distance_sq) * (1.0 + facing_bias * (1.0 - alignment))
+		if score <= best_score:
+			best = target
+			best_score = score
+	return best
 
 func _interaction_origin() -> Vector3:
 	return _player.global_position + Vector3.UP

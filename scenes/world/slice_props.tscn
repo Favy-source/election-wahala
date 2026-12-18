@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/lagos_danfo.tscn" id="1_danfo"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoolerBlue"]
+albedo_color = Color(0.14, 0.42, 0.72, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_CoolerWhite"]
+albedo_color = Color(0.92, 0.93, 0.91, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_SachetWater"]
+albedo_color = Color(0.84, 0.94, 0.98, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_GalaSnack"]
+albedo_color = Color(0.88, 0.62, 0.16, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_BoothWood"]
+albedo_color = Color(0.45, 0.34, 0.23, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_TorchGlow"]
+albedo_color = Color(1, 0.96, 0.84, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.72, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="BoxMesh" id="Mesh_CoolerBody"]
+material = SubResource("Mat_CoolerBlue")
+size = Vector3(0.58, 0.44, 0.38)
+
+[sub_resource type="BoxMesh" id="Mesh_CoolerLid"]
+material = SubResource("Mat_CoolerWhite")
+size = Vector3(0.62, 0.09, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_Sachet"]
+material = SubResource("Mat_SachetWater")
+size = Vector3(0.14, 0.05, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_Gala"]
+material = SubResource("Mat_GalaSnack")
+size = Vector3(0.16, 0.04, 0.06)
+
+[sub_resource type="BoxShape3D" id="Shape_Cooler"]
+size = Vector3(0.62, 0.54, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_BoothBack"]
+material = SubResource("Mat_BoothWood")
+size = Vector3(0.08, 1.75, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_BoothSide"]
+material = SubResource("Mat_BoothWood")
+size = Vector3(0.95, 1.75, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_PhoneGlow"]
+material = SubResource("Mat_TorchGlow")
+size = Vector3(0.09, 0.15, 0.04)
+
+[node name="SliceProps" type="Node3D"]
+
+[node name="LagosDanfo" parent="." instance=ExtResource("1_danfo")]
+position = Vector3(7.6, 0, 21.8)
+
+[node name="BisiCooler" type="StaticBody3D" parent="."]
+position = Vector3(-2.45, 0, 2.35)
+rotation = Vector3(0, 0.45, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="BisiCooler"]
+position = Vector3(0, 0.27, 0)
+shape = SubResource("Shape_Cooler")
+
+[node name="Body" type="MeshInstance3D" parent="BisiCooler"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Mesh_CoolerBody")
+
+[node name="Lid" type="MeshInstance3D" parent="BisiCooler"]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("Mesh_CoolerLid")
+
+[node name="WaterSachet1" type="MeshInstance3D" parent="BisiCooler"]
+position = Vector3(-0.12, 0.55, 0.04)
+rotation = Vector3(0, 0.2, 0)
+mesh = SubResource("Mesh_Sachet")
+
+[node name="WaterSachet2" type="MeshInstance3D" parent="BisiCooler"]
+position = Vector3(0.08, 0.55, -0.04)
+rotation = Vector3(0, -0.35, 0)
+mesh = SubResource("Mesh_Sachet")
+
+[node name="GalaPack" type="MeshInstance3D" parent="BisiCooler"]
+position = Vector3(0.14, 0.55, 0.10)
+rotation = Vector3(0, 0.4, 0)
+mesh = SubResource("Mesh_Gala")
+
+[node name="BallotPrivacyScreen" type="Node3D" parent="."]
+position = Vector3(8.8, 0, 2.3)
+
+[node name="BackPanel" type="MeshInstance3D" parent="BallotPrivacyScreen"]
+position = Vector3(0.55, 0.88, 0)
+mesh = SubResource("Mesh_BoothBack")
+
+[node name="NorthPanel" type="MeshInstance3D" parent="BallotPrivacyScreen"]
+position = Vector3(0.08, 0.88, -0.62)
+mesh = SubResource("Mesh_BoothSide")
+
+[node name="SouthPanel" type="MeshInstance3D" parent="BallotPrivacyScreen"]
+position = Vector3(0.08, 0.88, 0.62)
+mesh = SubResource("Mesh_BoothSide")
+
+[node name="BoothSign" type="Label3D" parent="BallotPrivacyScreen"]
+position = Vector3(-0.36, 1.95, 0)
+rotation = Vector3(0, -1.5708, 0)
+font_size = 30
+outline_size = 6
+pixel_size = 0.0055
+text = "SECRET BALLOT BOOTH"
+shaded = false
+
+[node name="DuskTorchlights" type="Node3D" parent="."]
+visible = false
+
+[node name="TorchLightA" type="OmniLight3D" parent="DuskTorchlights"]
+position = Vector3(3.1, 1.35, 1.1)
+light_color = Color(1, 0.90, 0.68, 1)
+light_energy = 2.0
+omni_range = 5.8
+
+[node name="PhoneA" type="MeshInstance3D" parent="DuskTorchlights"]
+position = Vector3(3.1, 1.32, 1.15)
+mesh = SubResource("Mesh_PhoneGlow")
+
+[node name="TorchLightB" type="OmniLight3D" parent="DuskTorchlights"]
+position = Vector3(5.6, 1.35, 1.4)
+light_color = Color(1, 0.92, 0.72, 1)
+light_energy = 2.0
+omni_range = 5.8
+
+[node name="PhoneB" type="MeshInstance3D" parent="DuskTorchlights"]
+position = Vector3(5.6, 1.32, 1.45)
+mesh = SubResource("Mesh_PhoneGlow")
+
+[node name="TorchLightC" type="OmniLight3D" parent="DuskTorchlights"]
+position = Vector3(4.3, 1.5, -0.8)
+light_color = Color(1, 0.90, 0.70, 1)
+light_energy = 1.8
+omni_range = 5.4
+
+[node name="PhoneC" type="MeshInstance3D" parent="DuskTorchlights"]
+position = Vector3(4.3, 1.45, -0.75)
+mesh = SubResource("Mesh_PhoneGlow")

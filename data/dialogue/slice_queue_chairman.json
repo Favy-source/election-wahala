@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_queue_chairman",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice ambient queue banter inspired by relatable Nigerian election-morning 'self-appointed Queue Chairman' biro-numbering stories.",
+	"speakers": {
+		"uncle_segun": {
+			"display_name": "Uncle Segun (Self-Appointed 'Queue Chairman')"
+		}
+	},
+	"start_node": "callout",
+	"nodes": {
+		"callout": {
+			"speaker": "uncle_segun",
+			"text": "Ah-ah! Shift forward, my friend — why are you leaving space for spirit to pass? I have been here since 6:45 AM writing numbers with my own biro so nobody jumps the line!",
+			"responses": [
+				{
+					"id": "thank_chairman",
+					"text": "Thank you for keeping order, Uncle. Chidi already put me down as No. 14.",
+					"next": "proud_reply"
+				},
+				{
+					"id": "smile_pass",
+					"text": "Smile and step neatly back into the shade.",
+					"end": true
+				}
+			]
+		},
+		"proud_reply": {
+			"speaker": "uncle_segun",
+			"text": "Good! Number 14 is right behind the lady in purple. Hold your voter card ready — the moment Mrs. Akinola calls, we move like soldiers!",
+			"responses": [
+				{
+					"id": "done_chairman",
+					"text": "Got it, Chairman!",
+					"end": true
+				}
+			]
+		}
+	}
+}

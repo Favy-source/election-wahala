@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_ballot_booth",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"booth": {
+			"display_name": "Secret Ballot Booth"
+		}
+	},
+	"start_node": "enter",
+	"nodes": {
+		"enter": {
+			"speaker": "booth",
+			"text": "A screened wooden table sits beside the sealed ballot box. Nobody can see how you mark your paper inside.",
+			"responses": [
+				{
+					"id": "enter_booth",
+					"text": "Step behind the screen to mark your secret ballot.",
+					"end": true
+				},
+				{
+					"id": "not_yet",
+					"text": "Step back for a moment.",
+					"end": true
+				}
+			]
+		}
+	}
+}

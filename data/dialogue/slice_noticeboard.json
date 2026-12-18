@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_noticeboard",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"noticeboard": {
+			"display_name": "School Noticeboard"
+		}
+	},
+	"start_node": "read",
+	"nodes": {
+		"read": {
+			"speaker": "noticeboard",
+			"text": "POSTED NOTICES:\n• PTA Meeting — First Saturday next month.\n• OFFICIAL ELECTION NOTICE (Fictional): Polling Unit 001 is OPEN in this courtyard (Ilupeju Community Primary School). No relocation has occurred.",
+			"responses": [
+				{
+					"id": "verify_unit",
+					"text": "Note this in my journal (Unit 001 has NOT moved).",
+					"end": true
+				}
+			]
+		}
+	}
+}

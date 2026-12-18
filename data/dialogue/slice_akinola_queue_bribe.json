@@ -1,0 +1,36 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_queue_bribe",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "caught_shortcut",
+	"nodes": {
+		"caught_shortcut": {
+			"speaker": "mrs_akinola",
+			"text": "Hold on. Tunde just waved at me from the gate pointing at you. Did you give that man money to jump ahead of your neighbours?",
+			"responses": [
+				{
+					"id": "accept_proper_queue",
+					"text": "He promised it would be faster... I'll wait properly, Ma.",
+					"next": "firm_response"
+				}
+			]
+		},
+		"firm_response": {
+			"speaker": "mrs_akinola",
+			"text": "I can't get your money back from Tunde, and I won't skip anyone ahead of people standing in the sun. Take a breath — your real turn is coming up right now, the legitimate way.",
+			"responses": [
+				{
+					"id": "close_firm",
+					"text": "Understood, Ma. Lesson learned.",
+					"end": true
+				}
+			]
+		}
+	}
+}

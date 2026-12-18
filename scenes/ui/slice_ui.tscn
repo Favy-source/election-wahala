@@ -1,0 +1,491 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/slice_ui.gd" id="1_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HUD"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.1, 0.09, 0.84)
+border_width_left = 3
+border_color = Color(0.36, 0.58, 0.46, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Modal"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.08, 0.1, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.58, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Banner"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.09, 0.11, 0.1, 0.92)
+border_width_bottom = 2
+border_color = Color(0.84, 0.72, 0.36, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="SliceUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ui")
+
+[node name="HUD" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ObjectiveBox" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 430.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_HUD")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ObjectiveBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="PhaseLabel" type="Label" parent="HUD/ObjectiveBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.85, 0.71, 1)
+theme_override_font_sizes/font_size = 13
+text = "POLLING UNIT 001  •  EARLY MORNING"
+
+[node name="ObjectiveLabel" type="Label" parent="HUD/ObjectiveBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "Speak with Chidi or Mrs. Akinola near the canopy."
+autowrap_mode = 3
+
+[node name="CashLabel" type="Label" parent="HUD/ObjectiveBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = "₦3000  |  E: Interact  •  J: Journal  •  Esc: Pause"
+
+[node name="TopBanners" type="VBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 140.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SubtitlePanel" type="PanelContainer" parent="HUD/TopBanners"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Banner")
+
+[node name="SubtitleLabel" type="Label" parent="HUD/TopBanners/SubtitlePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ToastPanel" type="PanelContainer" parent="HUD/TopBanners"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_HUD")
+
+[node name="ToastLabel" type="Label" parent="HUD/TopBanners/ToastPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WaypointMarker" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Banner")
+
+[node name="WaypointLabel" type="Label" parent="HUD/WaypointMarker"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "◆ Objective (10m)"
+horizontal_alignment = 1
+
+[node name="TitleScreen" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="TitleScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.62)
+
+[node name="Center" type="CenterContainer" parent="TitleScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="TitleScreen/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Modal")
+
+[node name="VBox" type="VBoxContainer" parent="TitleScreen/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="TitleScreen/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 32
+text = "ELECTION WAHALA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitleScreen/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.92, 0.87, 1)
+theme_override_font_sizes/font_size = 17
+text = "The People’s Story — Polling Unit 001 (Playable Vertical Slice)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tagline" type="Label" parent="TitleScreen/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "Live an election morning as an ordinary citizen in a fictional Lagos school compound. Stay independent or explore politics — every choice shapes your day."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NewGameButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Start New Election Day"
+
+[node name="ContinueButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+text = "Continue Saved Day"
+
+[node name="DanfoShiftButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Livelihood Mode: Danfo Driving Shift (3 Stops)"
+
+[node name="ControlsButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Controls"
+
+[node name="ControlsHint" type="Label" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "Keyboard: WASD/Arrows Walk • Shift Run • Mouse Look • E Interact • J Journal • Esc Pause\nGamepad: Left Stick Walk • Right Stick Look • A/Cross Interact • Y/Triangle Journal • Start Pause"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TitleQuitButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Quit"
+
+[node name="JournalOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="JournalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="JournalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="JournalOverlay/Center"]
+custom_minimum_size = Vector2(680, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Modal")
+
+[node name="VBox" type="VBoxContainer" parent="JournalOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="JournalOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+text = "Citizen Phone & Journal"
+
+[node name="JournalText" type="RichTextLabel" parent="JournalOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = ""
+
+[node name="JournalCloseButton" type="Button" parent="JournalOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Close Journal (J / Esc)"
+
+[node name="PauseOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="PauseOverlay/Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Modal")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="PauseOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 24
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Resume"
+
+[node name="SaveButton" type="Button" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Save Progress"
+
+[node name="SaveStatusLabel" type="Label" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.88, 0.66, 1)
+horizontal_alignment = 1
+
+[node name="SensLabel" type="Label" parent="PauseOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Mouse Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.001
+max_value = 0.008
+step = 0.0005
+value = 0.003
+
+[node name="VolLabel" type="Label" parent="PauseOverlay/Center/Card/VBox"]
+layout_mode = 2
+text = "Audio Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.75
+
+[node name="SubtitlesCheck" type="CheckBox" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Show Sound & Tension Subtitles"
+
+[node name="RestartButton" type="Button" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Restart Election Day"
+
+[node name="PauseQuitButton" type="Button" parent="PauseOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Quit to Desktop"
+
+[node name="EpilogueOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="EpilogueOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.04, 0.76)
+
+[node name="Center" type="CenterContainer" parent="EpilogueOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="EpilogueOverlay/Center"]
+custom_minimum_size = Vector2(720, 560)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Modal")
+
+[node name="VBox" type="VBoxContainer" parent="EpilogueOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="EpilogueOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.85, 0.71, 1)
+theme_override_font_sizes/font_size = 15
+text = "CITIZEN STORY SUMMARY  •  POLLING UNIT 001"
+
+[node name="EpilogueHeadline" type="Label" parent="EpilogueOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 26
+text = "Your Day at Unit 001"
+autowrap_mode = 3
+
+[node name="EpilogueBody" type="RichTextLabel" parent="EpilogueOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = ""
+
+[node name="Buttons" type="HBoxContainer" parent="EpilogueOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayAgainButton" type="Button" parent="EpilogueOverlay/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play Again (Explore Another Path)"
+
+[node name="EpilogueQuitButton" type="Button" parent="EpilogueOverlay/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Quit"

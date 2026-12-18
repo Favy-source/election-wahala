@@ -1,0 +1,36 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_accreditation",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "device_glitch",
+	"nodes": {
+		"device_glitch": {
+			"speaker": "mrs_akinola",
+			"text": "Hold still for the handheld verification device... hmm, it's spinning on 'Connecting...' again. Half the queue is already shouting 'Raise it toward the sun, Ma!' Give it one second.",
+			"responses": [
+				{
+					"id": "wait_for_tick",
+					"text": "Laugh softly and wait — hopefully it recognises my morning face.",
+					"next": "accredit"
+				}
+			]
+		},
+		"accredit": {
+			"speaker": "mrs_akinola",
+			"text": "Green tick! Everyone can breathe again — you are officially accredited! Take your slip and head to the private ballot booth just behind the canopy— Wait. Do you hear that shouting outside the gate?",
+			"responses": [
+				{
+					"id": "complete_accreditation",
+					"text": "Yes — what is happening out there?!",
+					"end": true
+				}
+			]
+		}
+	}
+}

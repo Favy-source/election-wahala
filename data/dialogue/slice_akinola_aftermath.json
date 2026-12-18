@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_aftermath",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "closing",
+	"nodes": {
+		"closing": {
+			"speaker": "mrs_akinola",
+			"text": "Thank you for conducting yourself calmly today. Evening is settling in and there's no NEPA light yet, so neighbours are already turning on their phone torchlights around the table to watch public sorting and counting. Please get home safely through the main gate.",
+			"responses": [
+				{
+					"id": "close_akinola_end",
+					"text": "Thank you for your work, Ma.",
+					"end": true
+				}
+			]
+		}
+	}
+}

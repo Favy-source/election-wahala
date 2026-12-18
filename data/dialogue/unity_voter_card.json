@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "unity_voter_card",
+	"content_status": "proposed",
+	"notes": "PROPOSED Unity Row morning intro: picking up fictional voter card at the player's compound doorstep.",
+	"speakers": {
+		"table": {
+			"display_name": "Doorstep Table"
+		}
+	},
+	"start_node": "card_check",
+	"nodes": {
+		"card_check": {
+			"speaker": "table",
+			"text": "Your fictional voter card sits beside your house keys and phone. It's 7:15 AM on Unity Row — Polling Unit 001 at Ilupeju Community Primary School is opening soon.",
+			"responses": [
+				{
+					"id": "take_card",
+					"text": "Pocket your voter card and head out onto Unity Row.",
+					"end": true
+				}
+			]
+		}
+	}
+}

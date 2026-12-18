@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_chidi_incident",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Neighbour & Conductor)"
+		}
+	},
+	"start_node": "trapped_near_gate",
+	"nodes": {
+		"trapped_near_gate": {
+			"speaker": "chidi",
+			"text": "Hey — stay low! Those boys on motorbikes were shouting down the street and somebody fired in the air. I dropped my bag near the pillar when everybody ran!",
+			"responses": [
+				{
+					"id": "bring_chidi_to_cover",
+					"text": "Leave the bag for now! Come with me under the school veranda.",
+					"next": "moving_together"
+				},
+				{
+					"id": "tell_stay_low",
+					"text": "Keep your head down — I'm checking the compound first.",
+					"end": true
+				}
+			]
+		},
+		"moving_together": {
+			"speaker": "chidi",
+			"text": "You actually came back for me... thank you. Let's get behind the veranda wall until the noise clears completely.",
+			"responses": [
+				{
+					"id": "head_to_veranda",
+					"text": "Go ahead, I'm right behind you.",
+					"end": true
+				}
+			]
+		}
+	}
+}

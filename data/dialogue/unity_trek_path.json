@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "unity_trek_path",
+	"content_status": "proposed",
+	"notes": "PROPOSED Unity Row morning intro: trekking past the damaged drainage crossing to Ilupeju Primary School for free.",
+	"speakers": {
+		"signpost": {
+			"display_name": "Footpath to Ilupeju Primary School"
+		}
+	},
+	"start_node": "trek_choice",
+	"nodes": {
+		"trek_choice": {
+			"speaker": "signpost",
+			"text": "The worn concrete slab crosses the roadside drainage channel toward Ilupeju Community Primary School. Walking takes about twenty minutes and saves every naira of your fare.",
+			"responses": [
+				{
+					"id": "trek_now",
+					"text": "Trek to Polling Unit 001 on foot (₦0).",
+					"end": true
+				},
+				{
+					"id": "stay_street",
+					"text": "Stay on Unity Row a bit longer.",
+					"end": true
+				}
+			]
+		}
+	}
+}

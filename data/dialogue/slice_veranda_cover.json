@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_veranda_cover",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"shelter": {
+			"display_name": "School Veranda (Cover)"
+		}
+	},
+	"start_node": "cover",
+	"nodes": {
+		"cover": {
+			"speaker": "shelter",
+			"text": "The solid concrete veranda wall shields you from the street. Several neighbours are crouching quietly here. Down near the entrance pillar, you can spot Chidi looking rattled.",
+			"responses": [
+				{
+					"id": "stay_under_veranda",
+					"text": "Stay low behind the veranda wall until the all-clear.",
+					"end": true
+				},
+				{
+					"id": "go_check_chidi_instead",
+					"text": "Keep low and hurry over to check on Chidi first.",
+					"end": true
+				}
+			]
+		}
+	}
+}

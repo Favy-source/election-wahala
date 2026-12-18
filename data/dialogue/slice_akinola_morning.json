@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_morning",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "greeting",
+	"nodes": {
+		"greeting": {
+			"speaker": "mrs_akinola",
+			"text": "Good morning. Welcome to Polling Unit 001. We're verifying the final register sheets before opening accreditation. Are you registered here?",
+			"responses": [
+				{
+					"id": "confirm_pvc_wait",
+					"text": "Yes, I have my voter card right here.",
+					"next": "pvc_checked"
+				},
+				{
+					"id": "ask_about_rumour",
+					"text": "People on WhatsApp said Unit 001 moved to the market junction.",
+					"next": "rumour_cleared"
+				}
+			]
+		},
+		"rumour_cleared": {
+			"speaker": "mrs_akinola",
+			"text": "Please ignore that forward. Polling Unit 001 is right here in Ilupeju Primary School, just as posted on the school noticeboard. Do you have your card ready?",
+			"responses": [
+				{
+					"id": "confirm_pvc_wait",
+					"text": "Yes, here it is. I'll wait for accreditation.",
+					"next": "pvc_checked"
+				}
+			]
+		},
+		"pvc_checked": {
+			"speaker": "mrs_akinola",
+			"text": "Good — I see your name on the Unit 001 roll. Give us a few minutes to finish sorting the queue slips. Please stay in the courtyard and don't pay anybody claiming they can skip the line.",
+			"responses": [
+				{
+					"id": "ack_wait",
+					"text": "Understood, Ma. I'll wait nearby.",
+					"end": true
+				}
+			]
+		}
+	}
+}

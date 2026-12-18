@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_tunde_offer",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"tunde": {
+			"display_name": "Tunde 'Chairman'"
+		}
+	},
+	"start_node": "pitch",
+	"nodes": {
+		"pitch": {
+			"speaker": "tunde",
+			"text": "My friend, why are you standing under this heat? Drop ₦1,500 for pure water and I'll walk your name straight to the front of Mrs. Akinola's table. Easy work.",
+			"responses": [
+				{
+					"id": "pay_shortcut",
+					"text": "Fine — here is ₦1,500. Just get me accredited quickly.",
+					"next": "paid_reply"
+				},
+				{
+					"id": "refuse_shortcut",
+					"text": "No thanks. I'll wait my turn like everyone else.",
+					"next": "refused_reply"
+				},
+				{
+					"id": "warn_report_tunde",
+					"text": "That's wrong, Tunde. I'm telling Mrs. Akinola you're charging people.",
+					"next": "reported_reply"
+				}
+			]
+		},
+		"paid_reply": {
+			"speaker": "tunde",
+			"text": "Smart move! Go up to Mrs. Akinola's table now — I'll signal her from here. Trust me.",
+			"responses": [
+				{
+					"id": "close_paid",
+					"text": "Alright, let's see.",
+					"end": true
+				}
+			]
+		},
+		"refused_reply": {
+			"speaker": "tunde",
+			"text": "Suit yourself! Don't say I didn't offer when the sun gets hotter.",
+			"responses": [
+				{
+					"id": "close_refused",
+					"text": "I'll manage.",
+					"end": true
+				}
+			]
+		},
+		"reported_reply": {
+			"speaker": "tunde",
+			"text": "Ah-ah, relax! I was only trying to help a neighbour. No need to carry matter to the table.",
+			"responses": [
+				{
+					"id": "close_reported",
+					"text": "Leave people in the queue alone.",
+					"end": true
+				}
+			]
+		}
+	}
+}

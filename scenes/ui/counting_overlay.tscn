@@ -1,0 +1,229 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/counting_overlay.gd" id="1_count"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_CountModal"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.08, 0.09, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.32, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_RecordCard"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13, 0.15, 0.15, 0.95)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.56, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ViralCard"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.18, 0.13, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.46, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="CountingOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_count")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.05, 0.7)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(880, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_CountModal")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Eyebrow" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.38, 1)
+theme_override_font_sizes/font_size = 13
+text = "DUSK PUBLIC COUNTING  •  PHONE TORCHLIGHTS AROUND UNIT 001 TABLE"
+
+[node name="Header" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "Who Counted My Vote? — Verify the Unit 001 Records (Fictional)"
+
+[node name="RecordsRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WitnessedCard" type="PanelContainer" parent="Center/Panel/VBox/RecordsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_RecordCard")
+
+[node name="Text" type="Label" parent="Center/Panel/VBox/RecordsRow/WitnessedCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "1. WITNESSED ALOUD
+(Counted under torchlights)
+
+Accredited Voters: 142
+• People's Tomorrow (PT): 48
+• Common Ground (CGM): 57
+• Forward Together (FTP): 31
+• Invalid Ballots: 6
+
+Total Counted: 142"
+autowrap_mode = 3
+
+[node name="OfficialCard" type="PanelContainer" parent="Center/Panel/VBox/RecordsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_RecordCard")
+
+[node name="Text" type="Label" parent="Center/Panel/VBox/RecordsRow/OfficialCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "2. SIGNED UNIT SHEET
+(Fictional Form EC-001)
+
+Accredited Voters: 142
+• People's Tomorrow (PT): 48
+• Common Ground (CGM): 57
+• Forward Together (FTP): 31
+• Invalid Ballots: 6
+
+Signed: Mrs. Akinola & Agents"
+autowrap_mode = 3
+
+[node name="ViralCard" type="PanelContainer" parent="Center/Panel/VBox/RecordsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_ViralCard")
+
+[node name="Text" type="Label" parent="Center/Panel/VBox/RecordsRow/ViralCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "3. WHATSAPP FORWARD
+(\"LEAKED UNIT 001 RESULT!\")
+
+Accredited Voters: 142
+• People's Tomorrow (PT): 88
+• Common Ground (CGM): 37
+• Forward Together (FTP): 31
+• Invalid Ballots: 0
+
+Total Claimed: 156 (?!)"
+autowrap_mode = 3
+
+[node name="FeedbackLabel" type="Label" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+text = "Step 1 of 2: Compare all three columns carefully under the phone torchlights. What actually happened?"
+autowrap_mode = 3
+
+[node name="Step1Box" type="VBoxContainer" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpotViralButton" type="Button" parent="Center/Panel/VBox/Step1Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  The viral WhatsApp forward is doctored (156 total exceeds 142 accredited); the signed sheet matches."
+
+[node name="BlameSheetButton" type="Button" parent="Center/Panel/VBox/Step1Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  Mrs. Akinola's signed sheet has an arithmetic error and doesn't match the public count."
+
+[node name="AllMatchButton" type="Button" parent="Center/Panel/VBox/Step1Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  All three records match — there is no discrepancy."
+
+[node name="Step2Box" type="VBoxContainer" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LogEvidenceButton" type="Button" parent="Center/Panel/VBox/Step2Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  Photograph the signed sheet & log verified evidence to counter the false forward."
+
+[node name="ShareForwardButton" type="Button" parent="Center/Panel/VBox/Step2Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  Repost the viral WhatsApp forward anyway — let people argue over it."
+
+[node name="StayQuietButton" type="Button" parent="Center/Panel/VBox/Step2Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+alignment = 0
+text = "  Keep your observations private and head home safely before night falls."
+
+[node name="CancelCountingButton" type="Button" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Step Back From Table"

@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_recovery",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "reopen",
+	"nodes": {
+		"reopen": {
+			"speaker": "mrs_akinola",
+			"text": "Security patrol moved those boys away from the street. Everyone inside the compound is safe. Since you're already accredited, the Secret Ballot Booth is open whenever you feel steady enough — and nobody will judge you if you choose to head home instead.",
+			"responses": [
+				{
+					"id": "ack_recovery",
+					"text": "Thank you, Ma. I'll decide now.",
+					"end": true
+				}
+			]
+		}
+	}
+}

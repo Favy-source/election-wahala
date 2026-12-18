@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_bisi_incident",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Tailor & Neighbour)"
+		}
+	},
+	"start_node": "under_cover",
+	"nodes": {
+		"under_cover": {
+			"speaker": "bisi",
+			"text": "Stay close to the concrete wall! Did you see where Chidi went? He was near the gate when the shouting started.",
+			"responses": [
+				{
+					"id": "close_bisi_inc",
+					"text": "Stay safe here, Bisi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

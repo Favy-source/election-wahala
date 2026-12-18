@@ -1,0 +1,274 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/election_day_slice.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://polling_unit.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="3_npc"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="4_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="5_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/interaction_controller.tscn" id="6_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ballot_overlay.tscn" id="7_ballot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slice_ui.tscn" id="8_ui"]
+[ext_resource type="Script" path="res://scripts/story/story_director.gd" id="9_story"]
+[ext_resource type="Script" path="res://scripts/story/incident_director.gd" id="10_incident"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="11_audio"]
+[ext_resource type="PackedScene" path="res://scenes/world/slice_props.tscn" id="12_props"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_creator_overlay.tscn" id="13_creator"]
+[ext_resource type="PackedScene" path="res://scenes/ui/arrival_overlay.tscn" id="14_arrival"]
+[ext_resource type="PackedScene" path="res://scenes/ui/counting_overlay.tscn" id="15_counting"]
+
+[node name="ElectionDaySlice" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="PollingUnit" parent="." instance=ExtResource("2_world")]
+
+[node name="SliceProps" parent="." instance=ExtResource("12_props")]
+
+[node name="SpawnMarker" type="Marker3D" parent="."]
+position = Vector3(0, 1, 12)
+
+[node name="CreatorCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, -0.85, 1.38, 15.1)
+fov = 44.0
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="MrsAkinola" parent="Cast" instance=ExtResource("3_npc")]
+position = Vector3(4.2, 0, -0.2)
+npc_id = &"mrs_akinola"
+display_name = "Mrs. Akinola"
+role_subtitle = "Presiding Officer"
+default_conversation_id = &"slice_akinola_morning"
+skin_color = Color(0.28, 0.16, 0.1, 1)
+shirt_color = Color(0.16, 0.36, 0.31, 1)
+trousers_color = Color(0.15, 0.17, 0.2, 1)
+accent_color = Color(0.18, 0.56, 0.34, 1)
+fabric_pattern = &"stripe_native"
+eyewear = &"glasses"
+body_accessory = &"lanyard"
+initial_facing_yaw = 3.1415927
+
+[node name="Chidi" parent="Cast" instance=ExtResource("3_npc")]
+position = Vector3(2.2, 0, 4.5)
+npc_id = &"chidi"
+display_name = "Chidi"
+role_subtitle = "Conductor & Neighbour"
+default_conversation_id = &"slice_chidi_morning"
+skin_color = Color(0.36, 0.22, 0.13, 1)
+shirt_color = Color(0.78, 0.54, 0.16, 1)
+trousers_color = Color(0.16, 0.22, 0.3, 1)
+accent_color = Color(0.96, 0.88, 0.58, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"cap"
+body_accessory = &"pouch"
+build_preset = &"tall"
+initial_facing_yaw = 3.1415927
+
+[node name="Bisi" parent="Cast" instance=ExtResource("3_npc")]
+position = Vector3(-1.6, 0, 2.4)
+npc_id = &"bisi"
+display_name = "Bisi"
+role_subtitle = "Tailor & Neighbour"
+default_conversation_id = &"slice_bisi_morning"
+skin_color = Color(0.31, 0.18, 0.11, 1)
+shirt_color = Color(0.56, 0.16, 0.24, 1)
+trousers_color = Color(0.15, 0.19, 0.28, 1)
+accent_color = Color(0.95, 0.78, 0.26, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+build_preset = &"petite"
+initial_facing_yaw = 0.6
+
+[node name="Tunde" parent="Cast" instance=ExtResource("3_npc")]
+position = Vector3(3.0, 0, 9.6)
+npc_id = &"tunde"
+display_name = "Tunde 'Chairman'"
+role_subtitle = "Gate Fixer"
+default_conversation_id = &"slice_tunde_offer"
+skin_color = Color(0.24, 0.14, 0.09, 1)
+shirt_color = Color(0.22, 0.34, 0.62, 1)
+trousers_color = Color(0.14, 0.14, 0.16, 1)
+accent_color = Color(0.76, 0.84, 0.96, 1)
+fabric_pattern = &"stripe_native"
+eyewear = &"sunglasses"
+build_preset = &"broad"
+initial_facing_yaw = -0.8
+
+[node name="Efe" parent="Cast" instance=ExtResource("3_npc")]
+position = Vector3(-3.2, 0, 7.8)
+npc_id = &"efe"
+display_name = "Efe"
+role_subtitle = "Ward Organiser"
+default_conversation_id = &"slice_efe_offer"
+skin_color = Color(0.41, 0.25, 0.15, 1)
+shirt_color = Color(0.2, 0.44, 0.28, 1)
+trousers_color = Color(0.45, 0.41, 0.33, 1)
+accent_color = Color(0.90, 0.70, 0.24, 1)
+fabric_pattern = &"checked_casual"
+body_accessory = &"lanyard"
+initial_facing_yaw = 1.2
+
+[node name="QueueCrowd" type="Node3D" parent="."]
+
+[node name="UncleSegun" parent="QueueCrowd" instance=ExtResource("3_npc")]
+position = Vector3(2.4, 0, 2.1)
+npc_id = &"uncle_segun"
+display_name = "Uncle Segun"
+role_subtitle = "Queue 'Chairman'"
+default_conversation_id = &"slice_queue_chairman"
+skin_color = Color(0.26, 0.15, 0.09, 1)
+shirt_color = Color(0.86, 0.85, 0.79, 1)
+trousers_color = Color(0.22, 0.2, 0.18, 1)
+accent_color = Color(0.68, 0.66, 0.60, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"fila"
+eyewear = &"glasses"
+build_preset = &"broad"
+initial_facing_yaw = 2.6
+
+[node name="AuntyToyin" parent="QueueCrowd" instance=ExtResource("3_npc")]
+position = Vector3(1.1, 0, 3.0)
+npc_id = &"aunty_toyin"
+display_name = "Aunty Toyin"
+role_subtitle = "Queue Neighbour"
+default_conversation_id = &"slice_queue_owanbe"
+skin_color = Color(0.38, 0.23, 0.14, 1)
+shirt_color = Color(0.48, 0.18, 0.56, 1)
+trousers_color = Color(0.72, 0.56, 0.18, 1)
+accent_color = Color(0.96, 0.82, 0.28, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"gele"
+initial_facing_yaw = 2.8
+
+[node name="QueueVoter3" parent="QueueCrowd" instance=ExtResource("3_npc")]
+position = Vector3(0.4, 0, 1.3)
+npc_id = &"queue_voter_3"
+display_name = "Voter"
+show_name_label = false
+interactable = false
+skin_color = Color(0.32, 0.19, 0.11, 1)
+shirt_color = Color(0.18, 0.28, 0.52, 1)
+trousers_color = Color(0.18, 0.18, 0.2, 1)
+accent_color = Color(0.74, 0.86, 0.96, 1)
+fabric_pattern = &"adire_indigo"
+headwear = &"cap"
+build_preset = &"tall"
+initial_facing_yaw = 2.4
+
+[node name="QueueVoter4" parent="QueueCrowd" instance=ExtResource("3_npc")]
+position = Vector3(-0.3, 0, 4.4)
+npc_id = &"queue_voter_4"
+display_name = "Voter"
+show_name_label = false
+interactable = false
+skin_color = Color(0.45, 0.29, 0.17, 1)
+shirt_color = Color(0.72, 0.32, 0.20, 1)
+trousers_color = Color(0.2, 0.24, 0.3, 1)
+accent_color = Color(0.96, 0.84, 0.40, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+build_preset = &"petite"
+initial_facing_yaw = 2.5
+
+[node name="QueueVoter5" parent="QueueCrowd" instance=ExtResource("3_npc")]
+position = Vector3(1.5, 0, 6.2)
+npc_id = &"queue_voter_5"
+display_name = "Voter"
+show_name_label = false
+interactable = false
+skin_color = Color(0.22, 0.13, 0.08, 1)
+shirt_color = Color(0.28, 0.44, 0.34, 1)
+trousers_color = Color(0.16, 0.16, 0.18, 1)
+accent_color = Color(0.84, 0.88, 0.78, 1)
+fabric_pattern = &"checked_casual"
+headwear = &"fila"
+initial_facing_yaw = 2.9
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="NoticeboardTarget" type="Node3D" parent="Landmarks"]
+position = Vector3(1.9, 0, -7.2)
+script = ExtResource("4_target")
+target_id = &"noticeboard"
+conversation_id = &"slice_noticeboard"
+display_name = "School Noticeboard"
+interaction_offset = Vector3(0, 1.4, 0)
+
+[node name="BallotBoothTarget" type="Node3D" parent="Landmarks"]
+position = Vector3(8.2, 0, 2.3)
+script = ExtResource("4_target")
+target_id = &"ballot_booth"
+conversation_id = &"slice_ballot_booth"
+display_name = "Secret Ballot Booth"
+enabled = false
+interaction_offset = Vector3(0, 1.1, 0)
+
+[node name="CountingTableTarget" type="Node3D" parent="Landmarks"]
+position = Vector3(5.6, 0, 0.7)
+script = ExtResource("4_target")
+target_id = &"counting_table"
+conversation_id = &"slice_counting_table"
+display_name = "Inspect Torchlit Counting Sheet"
+enabled = false
+interaction_offset = Vector3(0, 1.1, 0)
+
+[node name="VerandaCoverTarget" type="Node3D" parent="Landmarks"]
+position = Vector3(0, 0, -6.4)
+script = ExtResource("4_target")
+target_id = &"veranda_cover"
+conversation_id = &"slice_veranda_cover"
+display_name = "Take Cover Under Veranda"
+enabled = false
+interaction_offset = Vector3(0, 1.1, 0)
+
+[node name="CompoundGateTarget" type="Node3D" parent="Landmarks"]
+position = Vector3(0, 0, 14.2)
+script = ExtResource("4_target")
+target_id = &"compound_gate"
+conversation_id = &"slice_gate_go_home"
+display_name = "Main Compound Gate"
+enabled = false
+interaction_offset = Vector3(0, 1.2, 0)
+
+[node name="StoryDirector" type="Node" parent="."]
+script = ExtResource("9_story")
+
+[node name="IncidentDirector" type="Node" parent="."]
+script = ExtResource("10_incident")
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("11_audio")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="DialoguePanel" parent="DialogueLayer" instance=ExtResource("5_dialogue")]
+
+[node name="InteractionController" parent="." instance=ExtResource("6_interaction")]
+player_path = NodePath("../PollingUnit/Player")
+dialogue_panel_path = NodePath("../DialogueLayer/DialoguePanel")
+facing_bias = 0.25
+
+[node name="BallotLayer" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="BallotOverlay" parent="BallotLayer" instance=ExtResource("7_ballot")]
+
+[node name="CountingLayer" type="CanvasLayer" parent="."]
+layer = 26
+
+[node name="CountingOverlay" parent="CountingLayer" instance=ExtResource("15_counting")]
+
+[node name="CreatorLayer" type="CanvasLayer" parent="."]
+layer = 28
+
+[node name="CharacterCreatorOverlay" parent="CreatorLayer" instance=ExtResource("13_creator")]
+
+[node name="ArrivalLayer" type="CanvasLayer" parent="."]
+layer = 29
+
+[node name="ArrivalOverlay" parent="ArrivalLayer" instance=ExtResource("14_arrival")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="SliceUI" parent="UILayer" instance=ExtResource("8_ui")]

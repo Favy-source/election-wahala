@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_efe_offer",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"efe": {
+			"display_name": "Efe (Ward Organiser — People's Tomorrow)"
+		}
+	},
+	"start_node": "pitch",
+	"nodes": {
+		"pitch": {
+			"speaker": "efe",
+			"text": "Good morning! We're organising neighbours for People's Tomorrow — trying to finally fix that broken drainage crossing on Unity Row. Interested in joining our ward meeting next week, or need ₦1,000 for transport today?",
+			"responses": [
+				{
+					"id": "accept_meeting_volunteer",
+					"text": "I'll attend the ward meeting and hear the plan — no cash needed.",
+					"next": "joined_reply"
+				},
+				{
+					"id": "take_stipend_stay_quiet",
+					"text": "I'll take the ₦1,000 transport support, though my ballot stays mine.",
+					"next": "stipend_reply"
+				},
+				{
+					"id": "decline_stay_independent",
+					"text": "Thanks, Efe, but I prefer to stay completely independent.",
+					"next": "independent_reply"
+				}
+			]
+		},
+		"joined_reply": {
+			"speaker": "efe",
+			"text": "That's the kind of voice we need. I'll put your name down for Tuesday's open meeting — and of course, vote your conscience today.",
+			"responses": [
+				{
+					"id": "close_joined",
+					"text": "Fair enough. See you around.",
+					"end": true
+				}
+			]
+		},
+		"stipend_reply": {
+			"speaker": "efe",
+			"text": "Here you go — ₦1,000. Remember who showed up for this street when you step into that booth, eh?",
+			"responses": [
+				{
+					"id": "close_stipend",
+					"text": "My vote is still secret, Efe.",
+					"end": true
+				}
+			]
+		},
+		"independent_reply": {
+			"speaker": "efe",
+			"text": "Respect. Being an active citizen doesn't require carrying any party card. Have a smooth vote today.",
+			"responses": [
+				{
+					"id": "close_independent",
+					"text": "Thanks, Efe. You too.",
+					"end": true
+				}
+			]
+		}
+	}
+}

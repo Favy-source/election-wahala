@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_bisi_morning",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Tailor & Neighbour)"
+		}
+	},
+	"start_node": "greeting",
+	"nodes": {
+		"greeting": {
+			"speaker": "bisi",
+			"text": "Good morning, neighbour! I closed the shop early and carried my small cooler of chilled pure water and Gala so nobody faints in this sun. How are you holding up?",
+			"responses": [
+				{
+					"id": "buy_water_snacks",
+					"text": "Let me grab chilled pure water & Gala for us and Mrs. Akinola (₦300).",
+					"next": "snacks_reply"
+				},
+				{
+					"id": "encourage_bisi",
+					"text": "Doing alright. Hopefully the line moves soon so you can reopen.",
+					"next": "warm_reply"
+				},
+				{
+					"id": "ask_about_efe",
+					"text": "Who is that organiser standing near the west wall?",
+					"next": "about_efe"
+				}
+			]
+		},
+		"snacks_reply": {
+			"speaker": "bisi",
+			"text": "Bless you! Take these chilled sachets and two Gala — I'll pass one straight to Mrs. Akinola's table too. Small kindness keeps everybody going on a day like this.",
+			"responses": [
+				{
+					"id": "close_snacks",
+					"text": "Thanks, Bisi. Stay cool in the shade.",
+					"end": true
+				}
+			]
+		},
+		"warm_reply": {
+			"speaker": "bisi",
+			"text": "Amen to that. Ordinary people still have to feed their families tomorrow, no matter who wins.",
+			"responses": [
+				{
+					"id": "close_bisi",
+					"text": "True talk. See you shortly.",
+					"end": true
+				}
+			]
+		},
+		"about_efe": {
+			"speaker": "bisi",
+			"text": "That's Efe from People's Tomorrow. Polite person, honestly — they even offered my shop a big T-shirt order last week. I just told them clearly: paid sewing is work, not ownership of my ballot.",
+			"responses": [
+				{
+					"id": "close_bisi_efe",
+					"text": "Smart boundary. Thanks, Bisi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

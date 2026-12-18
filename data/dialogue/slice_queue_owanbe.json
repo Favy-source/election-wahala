@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_queue_owanbe",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice ambient queue banter inspired by relatable Nigerian election-day 'Owanbe outfit regret' stories.",
+	"speakers": {
+		"aunty_toyin": {
+			"display_name": "Aunty Toyin (Queue Neighbour)"
+		}
+	},
+	"start_node": "regret",
+	"nodes": {
+		"regret": {
+			"speaker": "aunty_toyin",
+			"text": "Don't laugh at me, o! I thought I'd thumbprint in twenty minutes and head straight to my cousin's Saturday reception. Now look at my crisp shoes in this schoolyard dust!",
+			"responses": [
+				{
+					"id": "compliment_outfit",
+					"text": "Honestly, you still look sharp — just stay under the canopy shade.",
+					"next": "laugh_reply"
+				},
+				{
+					"id": "wish_luck",
+					"text": "Fingers crossed you make the reception in time!",
+					"end": true
+				}
+			]
+		},
+		"laugh_reply": {
+			"speaker": "aunty_toyin",
+			"text": "Thank you, my dear! Even if I miss the jollof rice, I'm not leaving this compound without casting my vote.",
+			"responses": [
+				{
+					"id": "done_toyin",
+					"text": "That's the spirit!",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_tunde_resolved",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"tunde": {
+			"display_name": "Tunde 'Chairman'"
+		}
+	},
+	"start_node": "done",
+	"nodes": {
+		"done": {
+			"speaker": "tunde",
+			"text": "I'm just standing here minding my own business, boss. Carry on.",
+			"responses": [
+				{
+					"id": "close_tunde",
+					"text": "Alright.",
+					"end": true
+				}
+			]
+		}
+	}
+}

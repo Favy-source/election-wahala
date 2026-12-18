@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_gate_leave_incident",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"gate": {
+			"display_name": "Main Compound Gate"
+		}
+	},
+	"start_node": "leave_choice",
+	"nodes": {
+		"leave_choice": {
+			"speaker": "gate",
+			"text": "The commotion has moved down the east side of the road; the footpath west toward home looks clear. Leaving now means staying safe, though you won't cast a ballot today.",
+			"responses": [
+				{
+					"id": "leave_compound_now",
+					"text": "Leave the compound now and head home safely.",
+					"end": true
+				},
+				{
+					"id": "stay_in_compound",
+					"text": "Stay inside the compound and take cover instead.",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_bisi_aftermath",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Tailor & Neighbour)"
+		}
+	},
+	"start_node": "quiet_after",
+	"nodes": {
+		"quiet_after": {
+			"speaker": "bisi",
+			"text": "Thank God nobody inside the compound was hurt. My hands were shaking, I won't lie. Still, tomorrow morning I'm opening my shutter and getting back to work.",
+			"responses": [
+				{
+					"id": "close_bisi_after",
+					"text": "I'll stop by your shop later, Bisi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

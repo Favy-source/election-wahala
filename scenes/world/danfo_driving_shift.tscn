@@ -1,0 +1,525 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/danfo_driving_shift.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://scenes/props/lagos_danfo.tscn" id="2_danfo"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="3_npc"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="4_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_DriveMat"]
+sky_top_color = Color(0.34, 0.58, 0.78, 1)
+sky_horizon_color = Color(0.89, 0.85, 0.72, 1)
+ground_bottom_color = Color(0.42, 0.34, 0.23, 1)
+ground_horizon_color = Color(0.89, 0.85, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_Drive"]
+sky_material = SubResource("Sky_DriveMat")
+
+[sub_resource type="Environment" id="Env_Drive"]
+background_mode = 2
+sky = SubResource("Sky_Drive")
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.86, 0.90, 1)
+ambient_light_energy = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Mat_Road"]
+albedo_color = Color(0.24, 0.25, 0.26, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_Soil"]
+albedo_color = Color(0.54, 0.49, 0.41, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Stripe"]
+albedo_color = Color(0.92, 0.90, 0.80, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shop1"]
+albedo_color = Color(0.76, 0.71, 0.60, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shop2"]
+albedo_color = Color(0.32, 0.50, 0.46, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shop3"]
+albedo_color = Color(0.72, 0.55, 0.34, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_StopGlow"]
+albedo_color = Color(0.24, 0.82, 0.44, 0.48)
+transparency = 1
+emission_enabled = true
+emission = Color(0.24, 0.86, 0.46, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_TreeBark"]
+albedo_color = Color(0.28, 0.22, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_TreeLeaf"]
+albedo_color = Color(0.25, 0.36, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="BusShape"]
+size = Vector3(2.0, 2.4, 4.8)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Mat_Soil")
+size = Vector3(56, 0.4, 120)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(56, 0.4, 120)
+
+[sub_resource type="BoxMesh" id="RoadMesh"]
+material = SubResource("Mat_Road")
+size = Vector3(11.0, 0.05, 112)
+
+[sub_resource type="BoxMesh" id="LaneDash"]
+material = SubResource("Mat_Stripe")
+size = Vector3(0.22, 0.06, 4.5)
+
+[sub_resource type="BoxMesh" id="StopPadMesh"]
+material = SubResource("Mat_StopGlow")
+size = Vector3(4.8, 0.09, 6.2)
+
+[sub_resource type="BoxMesh" id="BuildingMesh1"]
+material = SubResource("Mat_Shop1")
+size = Vector3(5.6, 3.8, 9.0)
+
+[sub_resource type="BoxMesh" id="BuildingMesh2"]
+material = SubResource("Mat_Shop2")
+size = Vector3(5.6, 3.5, 8.5)
+
+[sub_resource type="BoxMesh" id="BuildingMesh3"]
+material = SubResource("Mat_Shop3")
+size = Vector3(5.6, 4.0, 9.5)
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("Mat_TreeBark")
+top_radius = 0.24
+bottom_radius = 0.32
+height = 2.8
+
+[sub_resource type="SphereMesh" id="CrownMesh"]
+material = SubResource("Mat_TreeLeaf")
+radius = 1.9
+height = 2.7
+
+[sub_resource type="BoxShape3D" id="RoadGuardSide"]
+size = Vector3(1.0, 3.0, 114)
+
+[sub_resource type="BoxShape3D" id="RoadGuardEnd"]
+size = Vector3(16.0, 3.0, 1.0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_DriveHUD"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.1, 0.09, 0.88)
+border_width_left = 3
+border_color = Color(0.90, 0.70, 0.22, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_DriveModal"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.08, 0.1, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.90, 0.70, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="DanfoDrivingShift" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Drive")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_color = Color(1, 0.96, 0.87, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.2, -12)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="AsphaltRoad" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, -12)
+mesh = SubResource("RoadMesh")
+
+[node name="LaneDashes" type="Node3D" parent="."]
+
+[node name="Dash1" type="MeshInstance3D" parent="LaneDashes"]
+position = Vector3(0, 0.03, 20)
+mesh = SubResource("LaneDash")
+
+[node name="Dash2" type="MeshInstance3D" parent="LaneDashes"]
+position = Vector3(0, 0.03, 4)
+mesh = SubResource("LaneDash")
+
+[node name="Dash3" type="MeshInstance3D" parent="LaneDashes"]
+position = Vector3(0, 0.03, -12)
+mesh = SubResource("LaneDash")
+
+[node name="Dash4" type="MeshInstance3D" parent="LaneDashes"]
+position = Vector3(0, 0.03, -28)
+mesh = SubResource("LaneDash")
+
+[node name="Dash5" type="MeshInstance3D" parent="LaneDashes"]
+position = Vector3(0, 0.03, -44)
+mesh = SubResource("LaneDash")
+
+[node name="RoadBounds" type="StaticBody3D" parent="."]
+
+[node name="WestCurb" type="CollisionShape3D" parent="RoadBounds"]
+position = Vector3(-6.2, 1.5, -12)
+shape = SubResource("RoadGuardSide")
+
+[node name="EastCurb" type="CollisionShape3D" parent="RoadBounds"]
+position = Vector3(6.2, 1.5, -12)
+shape = SubResource("RoadGuardSide")
+
+[node name="NorthEnd" type="CollisionShape3D" parent="RoadBounds"]
+position = Vector3(0, 1.5, -62)
+shape = SubResource("RoadGuardEnd")
+
+[node name="SouthEnd" type="CollisionShape3D" parent="RoadBounds"]
+position = Vector3(0, 1.5, 34)
+shape = SubResource("RoadGuardEnd")
+
+[node name="StreetScenery" type="Node3D" parent="."]
+
+[node name="ShopW1" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(-10.5, 1.9, 14)
+mesh = SubResource("BuildingMesh1")
+
+[node name="ShopW2" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(-10.5, 1.75, -6)
+mesh = SubResource("BuildingMesh2")
+
+[node name="ShopW3" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(-10.5, 2.0, -28)
+mesh = SubResource("BuildingMesh3")
+
+[node name="SchoolGateBlock" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(-11.2, 1.9, -46)
+mesh = SubResource("BuildingMesh2")
+
+[node name="SchoolSign" type="Label3D" parent="StreetScenery/SchoolGateBlock"]
+position = Vector3(2.9, 0.9, 0)
+rotation = Vector3(0, 1.5708, 0)
+font_size = 34
+outline_size = 6
+pixel_size = 0.006
+text = "ILUPEJU PRIMARY SCHOOL — UNIT 001"
+shaded = false
+
+[node name="ShopE1" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(10.5, 2.0, 6)
+mesh = SubResource("BuildingMesh3")
+
+[node name="ShopE2" type="MeshInstance3D" parent="StreetScenery"]
+position = Vector3(10.5, 1.9, -20)
+mesh = SubResource("BuildingMesh1")
+
+[node name="Tree1" type="Node3D" parent="StreetScenery"]
+position = Vector3(8.5, 0, -4)
+
+[node name="Trunk" type="MeshInstance3D" parent="StreetScenery/Tree1"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="StreetScenery/Tree1"]
+position = Vector3(0, 3.5, 0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree2" type="Node3D" parent="StreetScenery"]
+position = Vector3(-8.5, 0, -37)
+
+[node name="Trunk" type="MeshInstance3D" parent="StreetScenery/Tree2"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="StreetScenery/Tree2"]
+position = Vector3(0, 3.5, 0)
+mesh = SubResource("CrownMesh")
+
+[node name="Stops" type="Node3D" parent="."]
+
+[node name="Stop1Marker" type="Node3D" parent="Stops"]
+position = Vector3(0, 0, 10)
+
+[node name="Pad" type="MeshInstance3D" parent="Stops/Stop1Marker"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("StopPadMesh")
+
+[node name="Label" type="Label3D" parent="Stops/Stop1Marker"]
+position = Vector3(-4.5, 2.6, 0)
+billboard = 1
+font_size = 34
+outline_size = 6
+pixel_size = 0.006
+text = "STOP 1: UNITY ROW\n(Board 3 Passengers)"
+shaded = false
+
+[node name="Stop2Marker" type="Node3D" parent="Stops"]
+visible = false
+position = Vector3(0, 0, -18)
+
+[node name="Pad" type="MeshInstance3D" parent="Stops/Stop2Marker"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("StopPadMesh")
+
+[node name="Label" type="Label3D" parent="Stops/Stop2Marker"]
+position = Vector3(-4.5, 2.6, 0)
+billboard = 1
+font_size = 34
+outline_size = 6
+pixel_size = 0.006
+text = "STOP 2: MARKET JUNCTION\n(Board 2 Passengers)"
+shaded = false
+
+[node name="Stop3Marker" type="Node3D" parent="Stops"]
+visible = false
+position = Vector3(0, 0, -46)
+
+[node name="Pad" type="MeshInstance3D" parent="Stops/Stop3Marker"]
+position = Vector3(0, 0.05, 0)
+mesh = SubResource("StopPadMesh")
+
+[node name="Label" type="Label3D" parent="Stops/Stop3Marker"]
+position = Vector3(-4.5, 2.6, 0)
+billboard = 1
+font_size = 34
+outline_size = 6
+pixel_size = 0.006
+text = "STOP 3: ILUPEJU SCHOOL GATE\n(Drop Off Passengers)"
+shaded = false
+
+[node name="Stop1Passengers" type="Node3D" parent="Stops"]
+
+[node name="P1" parent="Stops/Stop1Passengers" instance=ExtResource("3_npc")]
+position = Vector3(-4.8, 0, 9.2)
+show_name_label = false
+interactable = false
+shirt_color = Color(0.56, 0.16, 0.24, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+initial_facing_yaw = 1.5708
+
+[node name="P2" parent="Stops/Stop1Passengers" instance=ExtResource("3_npc")]
+position = Vector3(-4.8, 0, 10.6)
+show_name_label = false
+interactable = false
+shirt_color = Color(0.18, 0.28, 0.52, 1)
+fabric_pattern = &"adire_indigo"
+headwear = &"cap"
+initial_facing_yaw = 1.5708
+
+[node name="Stop2Passengers" type="Node3D" parent="Stops"]
+
+[node name="P3" parent="Stops/Stop2Passengers" instance=ExtResource("3_npc")]
+position = Vector3(-4.8, 0, -17.5)
+show_name_label = false
+interactable = false
+shirt_color = Color(0.84, 0.84, 0.78, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"fila"
+initial_facing_yaw = 1.5708
+
+[node name="P4" parent="Stops/Stop2Passengers" instance=ExtResource("3_npc")]
+position = Vector3(-4.8, 0, -19.0)
+show_name_label = false
+interactable = false
+shirt_color = Color(0.48, 0.18, 0.56, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"gele"
+initial_facing_yaw = 1.5708
+
+[node name="DanfoVehicle" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0, 26)
+
+[node name="Collision" type="CollisionShape3D" parent="DanfoVehicle"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("BusShape")
+
+[node name="DanfoVisual" parent="DanfoVehicle" instance=ExtResource("2_danfo")]
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+position = Vector3(0, 4.1, 35.2)
+fov = 56.0
+current = true
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("4_audio")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="HUD" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="PanelContainer" parent="HUDLayer/HUD"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 560.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_DriveHUD")
+
+[node name="VBox" type="VBoxContainer" parent="HUDLayer/HUD/TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ShiftStatusLabel" type="Label" parent="HUDLayer/HUD/TopLeft/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.36, 1)
+theme_override_font_sizes/font_size = 16
+text = "NEXT STOP (1/3): Unity Row Stop"
+
+[node name="ShiftStatsLabel" type="Label" parent="HUDLayer/HUD/TopLeft/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.90, 1)
+theme_override_font_sizes/font_size = 13
+text = "Speed: 0 km/h  •  Passengers: 0  •  Comfort: 100%"
+
+[node name="CalloutPanel" type="PanelContainer" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -540.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 86.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_DriveHUD")
+
+[node name="CalloutLabel" type="Label" parent="HUDLayer/HUD/CalloutPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StopPromptLabel" type="Label" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -76.0
+offset_right = 320.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98, 0.95, 0.80, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "Press E — Board Passengers"
+horizontal_alignment = 1
+
+[node name="SummaryOverlay" type="Control" parent="HUDLayer/HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="HUDLayer/HUD/SummaryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.04, 0.72)
+
+[node name="Center" type="CenterContainer" parent="HUDLayer/HUD/SummaryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="HUDLayer/HUD/SummaryOverlay/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_DriveModal")
+
+[node name="VBox" type="VBoxContainer" parent="HUDLayer/HUD/SummaryOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HUDLayer/HUD/SummaryOverlay/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.80, 0.36, 1)
+theme_override_font_sizes/font_size = 26
+text = "Danfo Shift Complete!"
+horizontal_alignment = 1
+
+[node name="SummaryBodyLabel" type="Label" parent="HUDLayer/HUD/SummaryOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DriveAgainButton" type="Button" parent="HUDLayer/HUD/SummaryOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Drive Another Shift"
+
+[node name="ToPollingUnitButton" type="Button" parent="HUDLayer/HUD/SummaryOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Head to Polling Unit 001 Story"
+
+[node name="BackTitleButton" type="Button" parent="HUDLayer/HUD/SummaryOverlay/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Return to Title Screen"

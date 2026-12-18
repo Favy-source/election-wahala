@@ -67,7 +67,7 @@ static func find_response(conversation: Dictionary, node_id: StringName, respons
 static func validate(data: Dictionary, expected_id: StringName) -> PackedStringArray:
 	var errors := PackedStringArray()
 
-	if typeof(data.get("schema_version")) != TYPE_FLOAT or int(data.schema_version) != SCHEMA_VERSION:
+	if typeof(data.get("schema_version")) != TYPE_FLOAT or data.schema_version != float(SCHEMA_VERSION):
 		errors.append("schema_version must be %d." % SCHEMA_VERSION)
 	if data.get("conversation_id") != String(expected_id):
 		errors.append("conversation_id must match the file name '%s'." % expected_id)

@@ -1,6 +1,9 @@
 extends Node3D
 ## Provisional civilian presentation only: the parent body owns input and physics.
 
+const FabricTexturesScript := preload("res://scripts/characters/fabric_textures.gd")
+const CharacterAccessoriesScript := preload("res://scripts/characters/character_accessories.gd")
+
 @export var locomotion_enabled: bool = true
 @export var hide_when_camera_close: bool = false
 @export_range(0.0, 0.5, 0.01) var animation_blend_time: float = 0.12
@@ -10,6 +13,12 @@ extends Node3D
 @export var shirt_color: Color = Color(0.24, 0.37, 0.40, 1.0)
 @export var trousers_color: Color = Color(0.20, 0.24, 0.28, 1.0)
 @export var shoe_color: Color = Color(0.08, 0.085, 0.08, 1.0)
+@export var accent_color: Color = Color(0.88, 0.72, 0.26, 1.0)
+@export var fabric_pattern: StringName = &"solid"
+@export var headwear: StringName = &"none"
+@export var eyewear: StringName = &"none"
+@export var body_accessory: StringName = &"none"
+@export var build_preset: StringName = &"average"
 
 const MOVEMENT_THRESHOLD: float = 0.08
 const RUN_THRESHOLD: float = 6.5
@@ -29,7 +38,9 @@ var _camera_model_hidden: bool = false
 func _ready() -> void:
 	_body = _find_body()
 	_animation_player = _find_animation_player(_model)
+	_apply_build_scale()
 	_apply_palette(_model)
+	_apply_accessories()
 	if _animation_player == null:
 		push_warning("Civilian visual has no AnimationPlayer; its model remains static.")
 	else:
@@ -126,7 +137,61 @@ func _face_velocity(world_velocity: Vector3, delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, desired_yaw, minf(facing_turn_speed * delta, 1.0))
 
 
+func apply_appearance(
+	new_skin: Color,
+	new_shirt: Color,
+	new_trousers: Color,
+	new_shoes: Color,
+	new_pattern: StringName = &"solid",
+	new_accent: Color = Color(0.88, 0.72, 0.26, 1.0),
+	new_headwear: StringName = &"none",
+	new_eyewear: StringName = &"none",
+	new_body_acc: StringName = &"none",
+	new_build: StringName = &"average"
+) -> void:
+	skin_color = new_skin
+	shirt_color = new_shirt
+	trousers_color = new_trousers
+	shoe_color = new_shoes
+	fabric_pattern = new_pattern
+	accent_color = new_accent
+	headwear = new_headwear
+	eyewear = new_eyewear
+	body_accessory = new_body_acc
+	build_preset = new_build
+	if _model != null:
+		_apply_build_scale()
+		_apply_palette(_model)
+		_apply_accessories()
+
+
+func _apply_build_scale() -> void:
+	if _model == null:
+		return
+	match build_preset:
+		&"petite":
+			_model.scale = Vector3(0.93, 0.93, 0.93)
+		&"tall":
+			_model.scale = Vector3(1.02, 1.07, 1.02)
+		&"broad":
+			_model.scale = Vector3(1.10, 1.01, 1.08)
+		_:
+			_model.scale = Vector3.ONE
+
+
+func _apply_accessories() -> void:
+	if _model == null:
+		return
+	if headwear == &"none" and eyewear == &"none" and body_accessory == &"none":
+		# Keep default visual mesh count strictly unchanged when no accessories are active.
+		CharacterAccessoriesScript.apply_accessories(_model, &"none", &"none", &"none", shirt_color, accent_color, fabric_pattern)
+		return
+	CharacterAccessoriesScript.apply_accessories(_model, headwear, eyewear, body_accessory, shirt_color, accent_color, fabric_pattern)
+
+
 func _apply_palette(node: Node) -> void:
+	if node is BoneAttachment3D:
+		return
 	if node is MeshInstance3D:
 		var mesh_instance := node as MeshInstance3D
 		if mesh_instance.mesh != null:
@@ -146,7 +211,15 @@ func _apply_palette(node: Node) -> void:
 					"Eye":
 						local_material.albedo_color = Color(0.10, 0.075, 0.05, 1.0)
 					"LightBrown":
-						local_material.albedo_color = shirt_color
+						var tex := FabricTexturesScript.get_pattern_texture(fabric_pattern, shirt_color, accent_color)
+						if tex != null:
+							local_material.albedo_color = Color.WHITE
+							local_material.albedo_texture = tex
+							local_material.uv1_triplanar = true
+							local_material.uv1_scale = Vector3(4.5, 4.5, 4.5)
+						else:
+							local_material.albedo_texture = null
+							local_material.albedo_color = shirt_color
 					"LightBlue":
 						local_material.albedo_color = trousers_color
 					"Red_Dark":

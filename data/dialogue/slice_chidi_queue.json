@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_chidi_queue",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Neighbour & Conductor)"
+		}
+	},
+	"start_node": "waiting",
+	"nodes": {
+		"waiting": {
+			"speaker": "chidi",
+			"text": "This queue is moving like Third Mainland Bridge on Friday evening — and our self-appointed Queue Chairman keeps yelling 'Shift forward, don't leave space for spirit!' At least Bisi brought a cooler with chilled pure water and Gala. Did Tunde try his fast-lane story on you too?",
+			"responses": [
+				{
+					"id": "laugh_wait",
+					"text": "Always somebody trying to sell a shortcut. We'll wait our turn.",
+					"next": "agreed"
+				},
+				{
+					"id": "keep_moving",
+					"text": "I'm checking around the compound while we wait.",
+					"end": true
+				}
+			]
+		},
+		"agreed": {
+			"speaker": "chidi",
+			"text": "That's the spirit. Once Mrs. Akinola finishes sorting that register, we'll be out of here before afternoon.",
+			"responses": [
+				{
+					"id": "done_chat",
+					"text": "Fingers crossed.",
+					"end": true
+				}
+			]
+		}
+	}
+}

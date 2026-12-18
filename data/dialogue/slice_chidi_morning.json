@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_chidi_morning",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Neighbour & Conductor)"
+		}
+	},
+	"start_node": "greeting",
+	"nodes": {
+		"greeting": {
+			"speaker": "chidi",
+			"text": "Ah, you made it! One uncle already appointed himself 'Queue Chairman' at 6:45 AM and started writing biro numbers on our hands — I got you No. 14 before the sun started showing us pepper. Even the boys outside dropped their slippers-goalpost football match when the materials arrived! By the way, did you hear that gist flying around on WhatsApp?",
+			"responses": [
+				{
+					"id": "ask_rumour",
+					"text": "Which gist again? Tell me.",
+					"next": "rumour_line"
+				},
+				{
+					"id": "ready_to_check_in",
+					"text": "I'm fine — let's check in with Mrs. Akinola first.",
+					"next": "check_in_reply"
+				}
+			]
+		},
+		"rumour_line": {
+			"speaker": "chidi",
+			"text": "One passenger swore Unit 001 moved to the market junction this morning. Doesn't look like it to me, since the canopy is right here — maybe check the school noticeboard or ask Mrs. Akinola so we know for sure.",
+			"responses": [
+				{
+					"id": "ready_to_check_in",
+					"text": "Good catch. I'll verify at the noticeboard or canopy.",
+					"end": true
+				}
+			]
+		},
+		"check_in_reply": {
+			"speaker": "chidi",
+			"text": "Sharp. Mrs. Akinola is at the table under the canopy. Oh, and mind that guy Tunde hanging near the gate — he's already telling people he has a 'fast lane'.",
+			"responses": [
+				{
+					"id": "close_chidi",
+					"text": "Noted. See you in a minute.",
+					"end": true
+				}
+			]
+		}
+	}
+}

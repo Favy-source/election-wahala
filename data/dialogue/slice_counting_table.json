@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_counting_table",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 7 taste: stepping up to Mrs. Akinola's phone-torchlit counting table to compare witnessed counts against a conflicting WhatsApp forward.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Torchlit Counting Table)"
+		}
+	},
+	"start_node": "invite_verify",
+	"nodes": {
+		"invite_verify": {
+			"speaker": "mrs_akinola",
+			"text": "Hold your phone torch steady — sorting is done and we just read the totals aloud. Wait: someone in the crowd just received a WhatsApp forward claiming totally different numbers for Unit 001. Want to inspect our signed sheet against what everyone just witnessed?",
+			"responses": [
+				{
+					"id": "inspect_records",
+					"text": "Inspect the witnessed count, signed sheet, and viral forward.",
+					"end": true
+				},
+				{
+					"id": "skip_counting",
+					"text": "Not right now — I'll step back.",
+					"end": true
+				}
+			]
+		}
+	}
+}

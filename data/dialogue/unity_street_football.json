@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "unity_street_football",
+	"content_status": "proposed",
+	"notes": "PROPOSED Unity Row morning intro: relatable Nigerian election-day empty-road street football banter.",
+	"speakers": {
+		"player_youth": {
+			"display_name": "Kola (Unity Row Street Football)"
+		}
+	},
+	"start_node": "pitch_chat",
+	"nodes": {
+		"pitch_chat": {
+			"speaker": "player_youth",
+			"text": "No cars on Unity Row yet — slipper goalposts are up and it's 2–2! The second anybody shouts that polling materials reached the school, we drop the ball and sprint!",
+			"responses": [
+				{
+					"id": "cheer_match",
+					"text": "Laugh and cheer them on — don't miss accreditation!",
+					"end": true
+				}
+			]
+		}
+	}
+}

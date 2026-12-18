@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_chidi_incident_safe",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Neighbour & Conductor)"
+		}
+	},
+	"start_node": "catching_breath",
+	"nodes": {
+		"catching_breath": {
+			"speaker": "chidi",
+			"text": "My heart is still racing, o. Listen — the street sounds quiet again. Mrs. Akinola is waving people back slowly.",
+			"responses": [
+				{
+					"id": "close_safe",
+					"text": "Glad you're alright, Chidi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

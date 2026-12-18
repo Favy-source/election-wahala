@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "unity_bisi_keke",
+	"content_status": "proposed",
+	"notes": "PROPOSED Unity Row morning intro: meeting Bisi outside her tailoring shop with her cooler and a waiting keke.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Outside Her Tailoring Shop)"
+		}
+	},
+	"start_node": "shopfront",
+	"nodes": {
+		"shopfront": {
+			"speaker": "bisi",
+			"text": "Good morning! I just locked the tailoring shutter and packed chilled pure water and Gala in my cooler for the sun. Want to split this keke with me to Ilupeju Primary School for ₦400?",
+			"responses": [
+				{
+					"id": "share_keke",
+					"text": "Pay ₦400 and share the keke ride with Bisi.",
+					"end": true
+				},
+				{
+					"id": "chat_stay",
+					"text": "I'll see you at the school gate shortly, Bisi!",
+					"end": true
+				}
+			]
+		}
+	}
+}

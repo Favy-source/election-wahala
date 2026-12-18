@@ -4,8 +4,13 @@ const WALK_SPEED: float = 5.0
 const RUN_SPEED: float = 8.0
 const GRAVITY: float = 9.8
 const MOUSE_SENSITIVITY: float = 0.003
+const GAMEPAD_LOOK_SPEED: float = 2.4
 const MIN_CAMERA_PITCH: float = -PI / 3.0 # 60 degrees down.
 const MAX_CAMERA_PITCH: float = PI / 6.0 # 30 degrees up.
+
+@export var respawn_marker_path: NodePath
+@export var respawn_position: Vector3 = Vector3(0.0, 1.0, 0.0)
+@export_range(0.0005, 0.01, 0.0005) var mouse_sensitivity: float = MOUSE_SENSITIVITY
 
 var _movement_input_enabled: bool = true
 var _look_input_enabled: bool = true
@@ -31,15 +36,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotation.y = wrapf(
-			camera_pivot.rotation.y - event.screen_relative.x * MOUSE_SENSITIVITY,
+			camera_pivot.rotation.y - event.screen_relative.x * mouse_sensitivity,
 			-PI, PI
 		)
 		spring_arm.rotation.x = clampf(
-			spring_arm.rotation.x - event.screen_relative.y * MOUSE_SENSITIVITY,
+			spring_arm.rotation.x - event.screen_relative.y * mouse_sensitivity,
 			MIN_CAMERA_PITCH, MAX_CAMERA_PITCH
 		)
 
 func _physics_process(delta: float) -> void:
+	if _look_input_enabled and InputMap.has_action(&"look_left"):
+		var look_vec := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		if look_vec.length_squared() > 0.001:
+			camera_pivot.rotation.y = wrapf(
+				camera_pivot.rotation.y - look_vec.x * GAMEPAD_LOOK_SPEED * delta,
+				-PI, PI
+			)
+			spring_arm.rotation.x = clampf(
+				spring_arm.rotation.x - look_vec.y * GAMEPAD_LOOK_SPEED * delta,
+				MIN_CAMERA_PITCH, MAX_CAMERA_PITCH
+			)
+
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 
@@ -66,7 +83,11 @@ func _physics_process(delta: float) -> void:
 
 	# Return to the platform if you fall off its edge.
 	if position.y < -10.0:
-		position = Vector3(0.0, 1.0, 0.0)
+		var marker := get_node_or_null(respawn_marker_path) as Node3D
+		if marker != null:
+			global_position = marker.global_position
+		else:
+			position = respawn_position
 		velocity = Vector3.ZERO
 
 func is_movement_input_enabled() -> bool:

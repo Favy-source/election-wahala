@@ -1,0 +1,109 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/arrival_overlay.gd" id="1_arrival"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Arrival"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 26.0
+bg_color = Color(0.08, 0.1, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.86, 0.68, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ArrivalOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_arrival")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.72)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(660, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Arrival")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Eyebrow" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.78, 0.36, 1)
+theme_override_font_sizes/font_size = 13
+text = "UNITY ROW → ILUPEJU COMMUNITY PRIMARY SCHOOL"
+
+[node name="HeaderLabel" type="Label" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 26
+text = "7:15 AM  •  Election Morning"
+autowrap_mode = 3
+
+[node name="StoryLabel" type="Label" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 17
+text = "How are you getting to Polling Unit 001?"
+autowrap_mode = 3
+
+[node name="ChoicesBox" type="VBoxContainer" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DanfoButton" type="Button" parent="Center/Card/VBox/ChoicesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 0
+text = "  Board Mr. Sanni’s Yellow Danfo (₦500) — Fast ride with Chidi calling stops"
+
+[node name="KekeButton" type="Button" parent="Center/Card/VBox/ChoicesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 0
+text = "  Share a Keke with Bisi (₦400) — Help her carry the chilled cooler"
+
+[node name="TrekButton" type="Button" parent="Center/Card/VBox/ChoicesBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+alignment = 0
+text = "  Trek Unity Row (₦0) — Save your cash & pass the street football match"
+
+[node name="EnterCourtyardButton" type="Button" parent="Center/Card/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Step Into Polling Unit 001 →"

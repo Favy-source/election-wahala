@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_akinola_queue",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (Presiding Officer)"
+		}
+	},
+	"start_node": "still_sorting",
+	"nodes": {
+		"still_sorting": {
+			"speaker": "mrs_akinola",
+			"text": "Almost ready — thank you for your patience. Two pages stuck together in the register, nothing more.",
+			"responses": [
+				{
+					"id": "wait_patiently",
+					"text": "No rush, Ma. I'll wait my turn.",
+					"next": "line_ready"
+				},
+				{
+					"id": "report_tunde_now",
+					"text": "Ma, Tunde near the gate is asking voters for ₦1,500 to jump the queue.",
+					"next": "reported_reply"
+				}
+			]
+		},
+		"reported_reply": {
+			"speaker": "mrs_akinola",
+			"text": "Again?! Thank you for speaking up. Nobody buys a place at my table. Step forward — the register is sorted and we are starting accreditation right now.",
+			"responses": [
+				{
+					"id": "finish_report",
+					"text": "Thank you, Ma.",
+					"end": true
+				}
+			]
+		},
+		"line_ready": {
+			"speaker": "mrs_akinola",
+			"text": "Alright everyone — the list is clear! Come back to the table whenever you're ready for accreditation.",
+			"responses": [
+				{
+					"id": "finish_wait",
+					"text": "Great, right away.",
+					"end": true
+				}
+			]
+		}
+	}
+}

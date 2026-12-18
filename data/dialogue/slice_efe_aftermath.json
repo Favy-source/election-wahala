@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "slice_efe_aftermath",
+	"content_status": "proposed",
+	"notes": "PROPOSED vertical-slice dialogue for Election Wahala: The People's Story. Fictional Polling Unit 001 at Ilupeju Community Primary School. Needs owner cultural, Nigerian English/Pidgin, and tone review before final release.",
+	"speakers": {
+		"efe": {
+			"display_name": "Efe (Ward Organiser — People's Tomorrow)"
+		}
+	},
+	"start_node": "after",
+	"nodes": {
+		"after": {
+			"speaker": "efe",
+			"text": "That scare outside was completely uncalled for. Nobody should have to risk their neck just to stand in a schoolyard. Take care of yourself on the way back.",
+			"responses": [
+				{
+					"id": "close_efe_a",
+					"text": "You too, Efe.",
+					"end": true
+				}
+			]
+		}
+	}
+}
