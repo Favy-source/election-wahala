@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "nasarawa_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Nasarawa State polling venue desk (Lafia GRA & Mararaba Strip).",
+	"speakers": { "observer": { "display_name": "Danladi (Nasarawa Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Lafia's polling venues! Both Lafia GRA Civic Hall (PU 001, NE) and Mararaba Square Annex (PU 002, SE) are active today. Ready for Story Election Day or Live Multiplayer in Nasarawa?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_nasarawa", "text": "Enter Live Multiplayer in Nasarawa (Lafia) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Nasarawa State Playground", "end": true }
+			]
+		}
+	}
+}

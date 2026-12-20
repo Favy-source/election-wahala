@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "bayelsa_ekeki_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ekeki / Tombia Motor & Jetty Park travel hub inside Bayelsa State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Preye (Ekeki Park, Yenagoa)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ibaa! Ekeki Park & Oxbow Jetty, Yenagoa — ALL 6 South-South states and ALL 17 Southern Nigerian states are now LIVE! Coaches connect you straight to Rivers, Delta, Edo, Lagos, and every live state. Where to?",
+			"responses": [
+				{ "id": "travel_to_rivers", "text": "Board the Yenagoa → Rivers (Port Harcourt) Express →", "end": true },
+				{ "id": "travel_to_delta", "text": "Board the Yenagoa → Delta (Warri / Asaba) Coach →", "end": true },
+				{ "id": "travel_to_edo", "text": "Board the Yenagoa → Edo (Benin City) Coach →", "end": true },
+				{ "id": "travel_to_lagos", "text": "Board the Yenagoa → Lagos Luxury Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_bayelsa", "text": "Stay and explore Oxbow Lake, Melford Okilo & Swali Market.", "end": true }
+			]
+		}
+	}
+}

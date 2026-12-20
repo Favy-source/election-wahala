@@ -1,0 +1,40 @@
+{
+	"schema_version": 1,
+	"conversation_id": "lagos_interstate_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ojuelegba Motor Park & Interstate Hub travel desk inside the Lagos Playground.",
+	"speakers": {
+		"conductor": {
+			"display_name": "Ojuelegba Park Dispatcher (Lagos Hub)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "conductor",
+			"text": "Oya! Ojuelegba Motor Park! Buses loading for Abuja, Abia, Imo, Rivers, Kano, and all 36 States + FCT! Or you can hop behind the wheel of Mr. Sanni's yellow danfo for a 3-stop Lagos shift right now.",
+			"responses": [
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Lagos → FCT Abuja Express Coach now →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "launch_danfo_shift",
+					"text": "Take Mr. Sanni's yellow danfo for a 3-Stop Driving Shift →",
+					"end": true
+				},
+				{
+					"id": "stay_in_lagos",
+					"text": "I'm staying to explore Marina, Balogun Market, and Lagos polling venues.",
+					"end": true
+				}
+			]
+		}
+	}
+}

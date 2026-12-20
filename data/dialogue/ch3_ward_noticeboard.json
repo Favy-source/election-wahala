@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch3_ward_noticeboard",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 3 official Ward 04 Noticeboard debunking the Unit 001 relocation rumour.",
+	"speakers": {
+		"board": {
+			"display_name": "Official Ward 04 Noticeboard"
+		}
+	},
+	"start_node": "read_board",
+	"nodes": {
+		"read_board": {
+			"speaker": "board",
+			"text": "OFFICIAL WARD 04 ELECTION NOTICE (FICTIONAL): Polling Unit 001 remains at ILUPEJU COMMUNITY PRIMARY SCHOOL (Gate opens 8:00 AM). Reports of relocation to the Expressway are FALSE. Bring your voter card; voting is free and secret.",
+			"responses": [
+				{
+					"id": "debunk_rumour_fact",
+					"text": "Snap a clear photo of the notice to calm Bisi and the Unity Row group chat.",
+					"next": "debunked"
+				},
+				{
+					"id": "just_note_time",
+					"text": "Note the 8:00 AM opening time and step back.",
+					"end": true
+				}
+			]
+		},
+		"debunked": {
+			"speaker": "board",
+			"text": "You send the clear photo to Unity Row's group chat. Within seconds, Bisi and Chidi reply with relief — the fake Expressway rumour stops dead in its tracks.",
+			"responses": [
+				{
+					"id": "close_debunked",
+					"text": "Facts first. Ready for tomorrow.",
+					"end": true
+				}
+			]
+		}
+	}
+}

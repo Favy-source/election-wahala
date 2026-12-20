@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "borno_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Borno State multi-unit polling venue desk (GRA Shehu Laminu & Monday Market Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Modu (Borno Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Maiduguri's live polling venues! Both GRA Shehu Laminu Hall (PU 001, NE) and Monday Market Square (PU 002, SE) are active in Borno State. Ready to play the Story Election Day chapter or jump into Live Multiplayer right here in Maiduguri?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_borno",
+					"text": "Enter Live Multiplayer in Borno (Maiduguri) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_borno",
+					"text": "Keep roaming Borno State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

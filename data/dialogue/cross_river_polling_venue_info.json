@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "cross_river_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Cross River State multi-unit polling venue desk (Marian / State Housing & Watt Market Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Effiong (Cross River Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Calabar's live polling venues! Both State Housing / Marian Hall (PU 001, NE) and Watt Market / Millennium Square (PU 002, SE) are active today. Play the Story Election Day chapter or jump into Live Multiplayer in Calabar?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_cross_river",
+					"text": "Enter Live Multiplayer in Cross River (Calabar) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_cross_river",
+					"text": "Keep roaming Cross River Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

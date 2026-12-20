@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "edo_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Edo State multi-unit polling venue desk (GRA Sapele Road & King's Square / Oba Market).",
+	"speakers": {
+		"observer": {
+			"display_name": "Ehis (Edo Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Benin City's live polling venues! Both GRA Sapele Road Hall (PU 001, NE) and King's Square / Oba Market (PU 002, SE) are active in Edo State. Ready to play the Story Election Day chapter or jump into Live Multiplayer in Benin City?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_edo",
+					"text": "Enter Live Multiplayer in Edo (Benin City) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_edo",
+					"text": "Keep roaming Edo State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

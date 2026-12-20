@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kwara_challenge_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Challenge Interstate Motor Park travel hub inside Kwara State (Ilorin) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Suleiman (Challenge Park, Ilorin)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ẹ káàbọ̀! Challenge Interstate Park, Ilorin — Gateway between North and South-West! Kwara Express coaches depart hourly to Oyo (Ibadan), FCT Abuja, Lagos, Kaduna, and every live state on the Nigeria World Map. Where to?",
+			"responses": [
+				{
+					"id": "travel_to_oyo",
+					"text": "Board the Ilorin → Oyo (Ibadan) Express →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Ilorin → FCT Abuja Executive Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Ilorin → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_kaduna",
+					"text": "Board the Ilorin → Kaduna Express Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_kwara",
+					"text": "I'm staying to explore Ilorin Harmony Plaza, Taiwo Road & Oja Oba.",
+					"end": true
+				}
+			]
+		}
+	}
+}

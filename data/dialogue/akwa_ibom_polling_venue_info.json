@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "akwa_ibom_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Akwa Ibom State multi-unit polling venue desk (Ewet Housing & Ibom Plaza/Itam Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Ekemini (Akwa Ibom Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Uyo's live polling venues! Both Ewet Housing Civic Hall (PU 001, NE) and Ibom Plaza / Itam Square (PU 002, SE) are active in Akwa Ibom. Ready to play the Story Election Day chapter or jump into Live Multiplayer in Uyo?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_akwa_ibom",
+					"text": "Enter Live Multiplayer in Akwa Ibom (Uyo) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_akwa_ibom",
+					"text": "Keep roaming Akwa Ibom State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

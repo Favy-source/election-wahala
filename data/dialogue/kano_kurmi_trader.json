@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kano_kurmi_trader",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kurmi Market merchant dialogue inside Kano State Playground.",
+	"speakers": {
+		"sani": {
+			"display_name": "Mallam Sani (Kurmi Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "sani",
+			"text": "Barka da zuwa Kurmi Market! For over five hundred years, traders from across the Sahel and southern Nigeria have met right here for Kofar Mata indigo cloth, leatherwork, spiced Kilishi, and chilled Fura da Nono. What can I wrap for you?",
+			"responses": [
+				{
+					"id": "buy_kilishi_fura",
+					"text": "Buy spiced Kano Kilishi & chilled Fura da Nono (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_indigo_cap",
+					"text": "Buy an authentic Kofar Mata Indigo Cap (₦550)",
+					"end": true
+				},
+				{
+					"id": "ask_kano_vibe",
+					"text": "What is election morning like here in Kano?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Kurmi Market — nagode, Mallam Sani!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "sani",
+			"text": "Kano has one of the biggest voter turnouts in all of Nigeria! Before sunrise, Adaidaita Sahu tricycles clear off Zoo Road, everyone lines up peacefully at Nassarawa GRA and Sabon Gari with their radios on, and citizens listen closely until every tally is declared.",
+			"responses": [
+				{
+					"id": "buy_kilishi_fura",
+					"text": "What a heritage — let me get that Kilishi & Fura da Nono (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Nagode Mallam! See you at the polling unit.",
+					"end": true
+				}
+			]
+		}
+	}
+}

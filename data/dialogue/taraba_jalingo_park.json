@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "taraba_jalingo_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Jalingo Express Motor Park inside Taraba State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Danbaba (Jalingo Park, Taraba)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Welcome to Jalingo Express Park! Taraba Mambilla coaches connect directly to Adamawa (Yola), Gombe, Benue (Makurdi), Plateau (Jos), and every single state in Nigeria. Where are you travelling?",
+			"responses": [
+				{ "id": "travel_to_adamawa", "text": "Board the Jalingo → Adamawa (Yola) Express →", "end": true },
+				{ "id": "travel_to_gombe", "text": "Board the Jalingo → Gombe Coach →", "end": true },
+				{ "id": "travel_to_benue", "text": "Board the Jalingo → Benue (Makurdi) Express →", "end": true },
+				{ "id": "travel_to_plateau", "text": "Board the Jalingo → Plateau (Jos) Highland Bus →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_taraba", "text": "Stay and explore Jalingo, River Taraba & Mambilla Plateau.", "end": true }
+			]
+		}
+	}
+}

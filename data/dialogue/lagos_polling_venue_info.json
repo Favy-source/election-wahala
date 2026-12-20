@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "lagos_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Lagos Playground polling venue info & quick entry to Election Day / Multiplayer.",
+	"speakers": {
+		"officer": {
+			"display_name": "Lagos Ward Civic Officer"
+		}
+	},
+	"start_node": "venue",
+	"nodes": {
+		"venue": {
+			"speaker": "officer",
+			"text": "Welcome to this Lagos Ward polling venue! You can inspect the canopy and explore all five Lagos districts freely, jump into the full Polling Unit 001 Election Day story, or open Live Multiplayer with real players.",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Polling Unit 001 Election Day Story →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_lagos",
+					"text": "Open Live Multiplayer Election World →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_lagos",
+					"text": "Keep exploring the Lagos city playground.",
+					"end": true
+				}
+			]
+		}
+	}
+}

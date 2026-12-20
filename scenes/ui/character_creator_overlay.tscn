@@ -276,7 +276,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Step Onto Unity Row →"
+text = "Begin Chapter 1 (Before the Posters) →"
 
 [node name="TurntableBar" type="HBoxContainer" parent="."]
 layout_mode = 1

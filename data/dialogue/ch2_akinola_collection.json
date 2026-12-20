@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch2_akinola_collection",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 2 PVC collection desk resolution (Story Bible C2-04).",
+	"speakers": {
+		"mrs_akinola": {
+			"display_name": "Mrs. Akinola (PVC Collection Desk 1)"
+		}
+	},
+	"start_node": "desk",
+	"nodes": {
+		"desk": {
+			"speaker": "mrs_akinola",
+			"text": "Next in line! Let me check your fictional collection slip against the Ward register... yes, your card is right here in the Unit 001 tray. No fee is ever charged for collecting your card.",
+			"responses": [
+				{
+					"id": "collect_pvc_card",
+					"text": "Sign the register and collect your fictional PVC card.",
+					"next": "collected"
+				},
+				{
+					"id": "defer_collection",
+					"text": "I need to rush back to work — I'll defer collection for now.",
+					"next": "deferred"
+				}
+			]
+		},
+		"collected": {
+			"speaker": "mrs_akinola",
+			"text": "Here is your voter card! Keep it safe — the Ward 04 Campaign Town Hall is this evening before Election Day at Ilupeju Primary School (Unit 001).",
+			"responses": [
+				{
+					"id": "proceed_to_election_day",
+					"text": "Continue to Chapter 3: Ward 04 Campaign Town Hall →",
+					"end": true
+				}
+			]
+		},
+		"deferred": {
+			"speaker": "mrs_akinola",
+			"text": "Understood — I've marked your slip as deferred so you can return later. Your life in the neighbourhood still continues either way.",
+			"responses": [
+				{
+					"id": "proceed_to_election_day",
+					"text": "Continue to Chapter 3: Ward 04 Campaign Town Hall →",
+					"end": true
+				}
+			]
+		}
+	}
+}

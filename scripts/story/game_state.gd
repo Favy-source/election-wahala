@@ -156,6 +156,16 @@ var eyewear_preset: StringName = &"none"
 var build_preset: StringName = &"average"
 var personal_priority: StringName = &"livelihood"
 var transport_choice: StringName = &""
+var pvc_status: StringName = &"pending_collection"
+var errand_completed: bool = false
+var dara_message_read: bool = false
+var town_hall_attended: bool = false
+var stomach_infra_choice: StringName = &"none"
+var rumour_fact_checked: bool = false
+var ch3_role_choice: StringName = &"independent"
+var ch5_news_read: bool = false
+var ch5_community_action: StringName = &"none"
+var ch5_story_completed: bool = false
 
 var phase: StringName = PHASE_MORNING
 var cash_naira: int = STARTING_CASH
@@ -184,6 +194,16 @@ func reset() -> void:
 	build_preset = &"average"
 	personal_priority = &"livelihood"
 	transport_choice = &""
+	pvc_status = &"pending_collection"
+	errand_completed = false
+	dara_message_read = false
+	town_hall_attended = false
+	stomach_infra_choice = &"none"
+	rumour_fact_checked = false
+	ch3_role_choice = &"independent"
+	ch5_news_read = false
+	ch5_community_action = &"none"
+	ch5_story_completed = false
 	phase = PHASE_MORNING
 	cash_naira = STARTING_CASH
 	vote_status = &"not_voted"
@@ -483,6 +503,16 @@ func to_dictionary() -> Dictionary:
 		"build_preset": String(build_preset),
 		"personal_priority": String(personal_priority),
 		"transport_choice": String(transport_choice),
+		"pvc_status": String(pvc_status),
+		"errand_completed": errand_completed,
+		"dara_message_read": dara_message_read,
+		"town_hall_attended": town_hall_attended,
+		"stomach_infra_choice": String(stomach_infra_choice),
+		"rumour_fact_checked": rumour_fact_checked,
+		"ch3_role_choice": String(ch3_role_choice),
+		"ch5_news_read": ch5_news_read,
+		"ch5_community_action": String(ch5_community_action),
+		"ch5_story_completed": ch5_story_completed,
 		"phase": String(phase),
 		"cash_naira": cash_naira,
 		"vote_status": String(vote_status),
@@ -523,6 +553,16 @@ func from_dictionary(data: Dictionary) -> bool:
 	var loaded_prio := StringName(String(data.get("personal_priority", "livelihood")))
 	personal_priority = loaded_prio if PRIORITY_PRESETS.has(loaded_prio) else &"livelihood"
 	transport_choice = StringName(String(data.get("transport_choice", "")))
+	pvc_status = StringName(String(data.get("pvc_status", "pending_collection")))
+	errand_completed = bool(data.get("errand_completed", false))
+	dara_message_read = bool(data.get("dara_message_read", false))
+	town_hall_attended = bool(data.get("town_hall_attended", false))
+	stomach_infra_choice = StringName(String(data.get("stomach_infra_choice", "none")))
+	rumour_fact_checked = bool(data.get("rumour_fact_checked", false))
+	ch3_role_choice = StringName(String(data.get("ch3_role_choice", "independent")))
+	ch5_news_read = bool(data.get("ch5_news_read", false))
+	ch5_community_action = StringName(String(data.get("ch5_community_action", "none")))
+	ch5_story_completed = bool(data.get("ch5_story_completed", false))
 	phase = loaded_phase
 	cash_naira = maxi(0, int(data.get("cash_naira", STARTING_CASH)))
 	vote_status = StringName(String(data.get("vote_status", "not_voted")))
@@ -618,6 +658,32 @@ func build_epilogue_summary() -> Dictionary:
 	var origin_label := String(ORIGINS.get(origin, ORIGINS[&"local_resident"]).label)
 	var prio_label := String(PRIORITY_PRESETS.get(personal_priority, "Steady Livelihood"))
 	bullets.append("Citizen: %s (%s • Priority: %s)." % [citizen_name, origin_label, prio_label])
+	if errand_completed:
+		bullets.append("Chapter 1 Livelihood: Collected ₦1,200 owed for your work through Mariam's counter on Unity Row.")
+	if pvc_status == &"card_collected":
+		bullets.append("Chapter 2 PVC Collection: Verified your fictional register status and collected your voter card in person at the Ward Civic Centre.")
+	elif pvc_status == &"deferred":
+		bullets.append("Chapter 2 PVC Collection: Deferred card collection after queue delays.")
+	if town_hall_attended:
+		bullets.append("Chapter 3 Ward 04 Town Hall: Attended the golden-hour community Q&A before election day.")
+	if stomach_infra_choice == &"refused":
+		bullets.append("Campaign Eve: Refused Tunde's ₦2,000 'transport money' handout — kept your civic independence.")
+	elif stomach_infra_choice == &"chop_and_clean_mouth":
+		bullets.append("Campaign Eve: Took Tunde's ₦2,000 'transport money' ('chop and clean mouth') while keeping your ballot strictly secret.")
+	elif stomach_infra_choice == &"pressed_issues":
+		bullets.append("Campaign Eve: Challenged Tunde in front of neighbours over Unity Row's broken drainage crossing.")
+	if rumour_fact_checked:
+		bullets.append("Information Hygiene: Cross-checked the official Ward 04 noticeboard and debunked the viral WhatsApp Unit 001 relocation rumour.")
+	if ch3_role_choice == &"civic_observer":
+		bullets.append("Civic Role: Volunteered as an independent Ward 04 Citizen Observer.")
+	elif ch3_role_choice == &"voter_ed_helper":
+		bullets.append("Civic Role: Assisted Efe's Ward 04 voter-education desk ahead of polls (+₦800 stipend).")
+	if ch5_news_read:
+		bullets.append("Chapter 5 Morning After: Checked 'The Lagos Pulse' and street radio on Monday morning as everyday life resumed on Unity Row.")
+	if ch5_community_action == &"drainage_action":
+		bullets.append("Aftermath Follow-Through: Joined Bisi and neighbours to organize a Unity Row community drainage fix after the vote.")
+	elif ch5_community_action == &"steady_hustle":
+		bullets.append("Aftermath Follow-Through: Focused on steady personal livelihood and neighbourhood peace as shops reopened.")
 	if transport_choice == &"danfo":
 		bullets.append("Morning journey: Rode Mr. Sanni's yellow danfo to the school gate (₦500).")
 	elif transport_choice == &"keke":

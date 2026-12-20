@@ -6,6 +6,7 @@ extends Node3D
 ## Mr. Sanni's yellow danfo with Chidi calling stops), and travel to Unit 001.
 
 const PlayerControls := preload("res://player.gd")
+const EnvTex := preload("res://scripts/world/environment_textures.gd")
 const POLLING_SCENE_PATH := "res://scenes/world/election_day_slice.tscn"
 
 var state: ElectionGameState
@@ -37,6 +38,7 @@ func _ready() -> void:
 	else:
 		state = ElectionGameState.new()
 
+	_apply_street_art_polish()
 	_apply_player_appearance()
 	_player.respawn_position = Vector3(-1.5, 1.0, 7.2)
 	_player.camera_pivot.rotation.y = 0.0
@@ -62,7 +64,53 @@ func _ready() -> void:
 
 	_refresh_targets()
 	_sync_controls()
-	_slice_ui.show_toast("7:15 AM on Unity Row — grab your voter card before heading to Polling Unit 001.")
+	if state.pvc_status == &"card_collected":
+		_slice_ui.show_toast("7:15 AM on Unity Row — your freshly collected PVC is on your doorstep table, ready for Unit 001.")
+	else:
+		_slice_ui.show_toast("7:15 AM on Unity Row — grab your voter card before heading to Polling Unit 001.")
+
+
+func _apply_street_art_polish() -> void:
+	EnvTex.apply_material_texture(($Ground/Mesh.mesh as PrimitiveMesh).material as StandardMaterial3D, &"soil", Color(0.50, 0.45, 0.37, 1.0), 0.35)
+	EnvTex.apply_material_texture(($AsphaltRoad.mesh as PrimitiveMesh).material as StandardMaterial3D, &"asphalt", Color(0.24, 0.25, 0.26, 1.0), 0.45)
+	EnvTex.apply_material_texture(($CompoundDoorstep/HomeBlock/Mesh.mesh as PrimitiveMesh).material as StandardMaterial3D, &"plaster", Color(0.72, 0.67, 0.58, 1.0), 0.4)
+	EnvTex.apply_material_texture(($CompoundDoorstep/VerandaRoof.mesh as PrimitiveMesh).material as StandardMaterial3D, &"zinc_roof", Color(0.50, 0.52, 0.55, 1.0), 0.75)
+	EnvTex.apply_material_texture(($Shops/BisiShop/Mesh.mesh as PrimitiveMesh).material as StandardMaterial3D, &"plaster", Color(0.22, 0.46, 0.44, 1.0), 0.45)
+
+	# Fictional neighbourhood & campaign posters on Unity Row facades (non-real parties only)
+	var posters := Node3D.new()
+	posters.name = "StreetPosters"
+	add_child(posters)
+	_spawn_wall_poster(posters, Vector3(-3.16, 1.9, 9.2), PI * 0.5, Color(0.12, 0.44, 0.28, 1.0), "CIVIC NOTICE\nVOTE PEACEFULLY\nUNIT 001 OPENS 8 AM")
+	_spawn_wall_poster(posters, Vector3(-3.06, 1.85, -3.5), PI * 0.5, Color(0.76, 0.32, 0.16, 1.0), "PEOPLE'S TOMORROW\nFIX UNITY ROW\nDRAINAGE CROSSING")
+	_spawn_wall_poster(posters, Vector3(-3.16, 1.85, 4.0), PI * 0.5, Color(0.18, 0.34, 0.58, 1.0), "COMMON GROUND\nCLEAN MARKETS,\nSTEADY POWER")
+
+
+func _spawn_wall_poster(parent: Node3D, pos: Vector3, rot_y: float, bg_color: Color, text: String) -> void:
+	var holder := Node3D.new()
+	holder.position = pos
+	holder.rotation.y = rot_y
+	parent.add_child(holder)
+
+	var board := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(1.15, 0.85, 0.04)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = bg_color
+	mat.roughness = 0.88
+	box.material = mat
+	board.mesh = box
+	holder.add_child(board)
+
+	var lbl := Label3D.new()
+	lbl.position = Vector3(0.0, 0.0, 0.03)
+	lbl.text = text
+	lbl.font_size = 24
+	lbl.outline_size = 5
+	lbl.pixel_size = 0.0042
+	lbl.shaded = false
+	lbl.modulate = Color(0.98, 0.96, 0.88, 1.0)
+	holder.add_child(lbl)
 
 
 func _apply_player_appearance() -> void:

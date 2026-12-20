@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "adamawa_jimeta_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Jimeta Ultra-Modern Market trader dialogue inside Adamawa State (Yola) Playground.",
+	"speakers": { "aishatu": { "display_name": "Aishatu (Jimeta Market, Yola)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "aishatu",
+			"text": "Jabbama! Welcome to Yola — Land of Beauty beneath the Mandara Hills beside River Benue! Taste our fresh Yola Masa with Miyan Taushe, or cool down with creamy Fulani Fura da Nono & wild Mandara honey!",
+			"responses": [
+				{ "id": "buy_yola_masa", "text": "Order Warm Yola Masa & Miyan Taushe (₦450)", "end": true },
+				{ "id": "buy_mandara_honey", "text": "Buy Creamy Fura da Nono & Mandara Honey (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Mandara Hills & River Benue — useko!", "end": true }
+			]
+		}
+	}
+}

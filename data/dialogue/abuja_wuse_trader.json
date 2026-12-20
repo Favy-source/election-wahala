@@ -1,0 +1,51 @@
+{
+	"schema_version": 1,
+	"conversation_id": "abuja_wuse_trader",
+	"content_status": "proposed",
+	"notes": "PROPOSED Wuse Market trader inside FCT Abuja Playground.",
+	"speakers": {
+		"halima": {
+			"display_name": "Alhaja Halima (Wuse Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "halima",
+			"text": "Welcome my dear! Wuse Market never sleeps — civil servants from CBD, drivers from Utako, and voters from Wuse Zone 3 all stop here before heading to the polling units. Care for chilled Kunu Zaki and hot peppered Suya?",
+			"responses": [
+				{
+					"id": "buy_kunu_suya",
+					"text": "Buy chilled Kunu Zaki & Suya (₦400)",
+					"end": true
+				},
+				{
+					"id": "ask_abuja_vibe",
+					"text": "How does election day feel here in FCT Abuja?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just exploring Wuse Market, thank you!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "halima",
+			"text": "People from every single state in Nigeria live side by side in Abuja! On election morning the wide expressways go quiet, neighbours compare notes at Wuse Zone 3 and Garki Area 11, and everyone watches the count under Aso Rock.",
+			"responses": [
+				{
+					"id": "buy_kunu_suya",
+					"text": "That's the real Abuja spirit — let me get that Kunu & Suya (₦400)",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Thanks Alhaja, see you at the polling unit!",
+					"end": true
+				}
+			]
+		}
+	}
+}

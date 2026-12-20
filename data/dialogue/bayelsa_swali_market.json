@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "bayelsa_swali_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Swali Creek Market trader dialogue inside Bayelsa State (Yenagoa) Playground.",
+	"speakers": { "tari": { "display_name": "Tari (Swali Creek Market, Yenagoa)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "tari",
+			"text": "Ibaa! Welcome to Yenagoa — Glory of All Lands, completing ALL 17 Southern Nigerian States! Right off Oxbow Lake & Swali Creek I've got steaming Bayelsa Kekefia & Fisherman Soup plus smoked river catfish with plantain. What would you like?",
+			"responses": [
+				{ "id": "buy_kekefia_soup", "text": "Order Bayelsa Kekefia & Fresh Fisherman Soup (₦500)", "end": true },
+				{ "id": "buy_swali_catfish", "text": "Order Smoked Niger Delta Catfish & Plantain (₦450)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Oxbow Lake Waterfront — seriyai, Tari!", "end": true }
+			]
+		}
+	}
+}

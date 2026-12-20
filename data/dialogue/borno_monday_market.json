@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "borno_monday_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Monday Market Kanuri artisan dialogue inside Borno State (Maiduguri) Playground.",
+	"speakers": {
+		"zara": {
+			"display_name": "Ya Zara (Monday Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "zara",
+			"text": "Wushe wushe! Welcome to Monday Market in Maiduguri! From handcrafted Kanuri Turaren Wuta incense and sweet dates to spiced dried fish from Lake Chad, our market has welcomed travellers from across West Africa for generations. What would you like?",
+			"responses": [
+				{
+					"id": "buy_turaren_wuta",
+					"text": "Buy fragrant Kanuri Turaren Wuta & sweet Dates (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_lake_chad_fish",
+					"text": "Order spiced Lake Chad Fish & chilled Fura (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_maiduguri_vibe",
+					"text": "How does Maiduguri come together on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just soaking in Monday Market — ushe, Ya Zara!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "zara",
+			"text": "Maiduguri is a resilient, proud city! Under the shade of our Neem avenues along Shehu Laminu Way, elders and youth stand side by side at the polling units, verify every sheet with calm patience, and protect the peace of the whole community.",
+			"responses": [
+				{
+					"id": "buy_turaren_wuta",
+					"text": "Inspiring — pack that Kanuri Turaren Wuta & Dates (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Ushe, Ya Zara! See you at the polling unit.",
+					"end": true
+				}
+			]
+		}
+	}
+}

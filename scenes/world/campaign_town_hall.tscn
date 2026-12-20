@@ -1,0 +1,424 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/campaign_town_hall.gd" id="1_root"]
+[ext_resource type="Script" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player_human_visual.tscn" id="3_pvis"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="4_npc"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="5_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="6_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/interaction_controller.tscn" id="7_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slice_ui.tscn" id="8_ui"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="9_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Ch3"]
+sky_top_color = Color(0.28, 0.44, 0.68, 1)
+sky_horizon_color = Color(0.95, 0.68, 0.42, 1)
+ground_bottom_color = Color(0.36, 0.28, 0.20, 1)
+ground_horizon_color = Color(0.92, 0.66, 0.40, 1)
+
+[sub_resource type="Sky" id="Sky_Ch3"]
+sky_material = SubResource("SkyMat_Ch3")
+
+[sub_resource type="Environment" id="Env_Ch3"]
+background_mode = 2
+sky = SubResource("Sky_Ch3")
+ambient_light_source = 2
+ambient_light_color = Color(0.92, 0.80, 0.66, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Soil"]
+albedo_color = Color(0.49, 0.43, 0.35, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Plaster"]
+albedo_color = Color(0.71, 0.65, 0.56, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_Tile"]
+albedo_color = Color(0.64, 0.62, 0.57, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Zinc"]
+albedo_color = Color(0.48, 0.50, 0.53, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.40, 0.27, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Speaker"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_GreenTrim"]
+albedo_color = Color(0.14, 0.44, 0.30, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_RicePack"]
+albedo_color = Color(0.90, 0.88, 0.82, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_NoticeFrame"]
+albedo_color = Color(0.16, 0.36, 0.26, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(34, 0.4, 30)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Mat_Soil")
+size = Vector3(34, 0.4, 30)
+
+[sub_resource type="BoxMesh" id="HallWallMesh"]
+material = SubResource("Mat_Plaster")
+size = Vector3(14.0, 4.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="HallWallShape"]
+size = Vector3(14.0, 4.6, 1.2)
+
+[sub_resource type="BoxMesh" id="StageFloorMesh"]
+material = SubResource("Mat_Tile")
+size = Vector3(13.6, 0.24, 4.2)
+
+[sub_resource type="BoxMesh" id="CanopyRoofMesh"]
+material = SubResource("Mat_Zinc")
+size = Vector3(14.2, 0.12, 4.8)
+
+[sub_resource type="BoxMesh" id="PillarMesh"]
+material = SubResource("Mat_GreenTrim")
+size = Vector3(0.28, 3.6, 0.28)
+
+[sub_resource type="BoxMesh" id="PodiumMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(1.1, 1.15, 0.72)
+
+[sub_resource type="BoxMesh" id="SpeakerBoxMesh"]
+material = SubResource("Mat_Speaker")
+size = Vector3(0.62, 1.05, 0.52)
+
+[sub_resource type="BoxMesh" id="BenchMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(3.4, 0.45, 0.55)
+
+[sub_resource type="BoxShape3D" id="BenchShape"]
+size = Vector3(3.4, 0.45, 0.55)
+
+[sub_resource type="BoxMesh" id="StandTableMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(2.2, 0.82, 0.9)
+
+[sub_resource type="BoxShape3D" id="StandTableShape"]
+size = Vector3(2.2, 0.82, 0.9)
+
+[sub_resource type="BoxMesh" id="RiceMesh"]
+material = SubResource("Mat_RicePack")
+size = Vector3(0.42, 0.26, 0.34)
+
+[sub_resource type="BoxMesh" id="NoticeBoardMesh"]
+material = SubResource("Mat_NoticeFrame")
+size = Vector3(2.2, 1.4, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoundaryNS"]
+size = Vector3(32, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoundaryEW"]
+size = Vector3(0.6, 3, 28)
+
+[node name="CampaignTownHall" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Ch3")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.454519, 0.454519, 0, 0.707107, 0.707107, -0.642788, -0.541675, 0.541675, 0, 12, 0)
+light_color = Color(1, 0.87, 0.66, 1)
+light_energy = 1.12
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.2, 1)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="North" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 1.5, -8.5)
+shape = SubResource("BoundaryNS")
+
+[node name="South" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 1.5, 12.8)
+shape = SubResource("BoundaryNS")
+
+[node name="West" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(-13.5, 1.5, 2)
+shape = SubResource("BoundaryEW")
+
+[node name="East" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(13.5, 1.5, 2)
+shape = SubResource("BoundaryEW")
+
+[node name="TownHallStage" type="Node3D" parent="."]
+
+[node name="HallWall" type="StaticBody3D" parent="TownHallStage"]
+position = Vector3(0, 2.3, -6.9)
+
+[node name="Collision" type="CollisionShape3D" parent="TownHallStage/HallWall"]
+shape = SubResource("HallWallShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="TownHallStage/HallWall"]
+mesh = SubResource("HallWallMesh")
+
+[node name="HallSign" type="Label3D" parent="TownHallStage"]
+position = Vector3(0, 4.18, -6.22)
+font_size = 44
+outline_size = 8
+pixel_size = 0.0068
+text = "WARD 04 COMMUNITY TOWN HALL"
+shaded = false
+
+[node name="StageFloor" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(0, 0.12, -4.2)
+mesh = SubResource("StageFloorMesh")
+
+[node name="CanopyRoof" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(0, 3.65, -4.1)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("CanopyRoofMesh")
+
+[node name="PillarL" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(-6.2, 1.8, -2.0)
+mesh = SubResource("PillarMesh")
+
+[node name="PillarR" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(6.2, 1.8, -2.0)
+mesh = SubResource("PillarMesh")
+
+[node name="Podium" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(0, 0.72, -3.1)
+mesh = SubResource("PodiumMesh")
+
+[node name="SpeakerLeft" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(-4.8, 0.78, -2.9)
+mesh = SubResource("SpeakerBoxMesh")
+
+[node name="SpeakerRight" type="MeshInstance3D" parent="TownHallStage"]
+position = Vector3(4.8, 0.78, -2.9)
+mesh = SubResource("SpeakerBoxMesh")
+
+[node name="Benches" type="Node3D" parent="."]
+
+[node name="BenchW1" type="StaticBody3D" parent="Benches"]
+position = Vector3(-2.6, 0.22, 1.8)
+
+[node name="Collision" type="CollisionShape3D" parent="Benches/BenchW1"]
+shape = SubResource("BenchShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Benches/BenchW1"]
+mesh = SubResource("BenchMesh")
+
+[node name="BenchE1" type="StaticBody3D" parent="Benches"]
+position = Vector3(2.6, 0.22, 1.8)
+
+[node name="Collision" type="CollisionShape3D" parent="Benches/BenchE1"]
+shape = SubResource("BenchShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Benches/BenchE1"]
+mesh = SubResource("BenchMesh")
+
+[node name="BenchW2" type="StaticBody3D" parent="Benches"]
+position = Vector3(-2.6, 0.22, 4.4)
+
+[node name="Collision" type="CollisionShape3D" parent="Benches/BenchW2"]
+shape = SubResource("BenchShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Benches/BenchW2"]
+mesh = SubResource("BenchMesh")
+
+[node name="BenchE2" type="StaticBody3D" parent="Benches"]
+position = Vector3(2.6, 0.22, 4.4)
+
+[node name="Collision" type="CollisionShape3D" parent="Benches/BenchE2"]
+shape = SubResource("BenchShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Benches/BenchE2"]
+mesh = SubResource("BenchMesh")
+
+[node name="GiftStand" type="StaticBody3D" parent="."]
+position = Vector3(-7.6, 0.41, 2.8)
+rotation = Vector3(0, 0.45, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="GiftStand"]
+shape = SubResource("StandTableShape")
+
+[node name="TableMesh" type="MeshInstance3D" parent="GiftStand"]
+mesh = SubResource("StandTableMesh")
+
+[node name="Rice1" type="MeshInstance3D" parent="GiftStand"]
+position = Vector3(-0.55, 0.54, 0)
+mesh = SubResource("RiceMesh")
+
+[node name="Rice2" type="MeshInstance3D" parent="GiftStand"]
+position = Vector3(0.0, 0.54, 0)
+mesh = SubResource("RiceMesh")
+
+[node name="Rice3" type="MeshInstance3D" parent="GiftStand"]
+position = Vector3(0.55, 0.54, 0)
+mesh = SubResource("RiceMesh")
+
+[node name="StandLabel" type="Label3D" parent="GiftStand"]
+position = Vector3(0, 1.35, 0)
+billboard = 1
+font_size = 28
+outline_size = 6
+pixel_size = 0.0052
+text = "CAMPAIGN GIFT STAND\n(RICE & 'TRANSPORT MONEY')"
+shaded = false
+
+[node name="WardNoticeboard" type="Node3D" parent="."]
+position = Vector3(7.6, 0, 2.2)
+rotation = Vector3(0, -0.55, 0)
+
+[node name="BoardMesh" type="MeshInstance3D" parent="WardNoticeboard"]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("NoticeBoardMesh")
+
+[node name="BoardTitle" type="Label3D" parent="WardNoticeboard"]
+position = Vector3(0, 1.72, 0.09)
+font_size = 24
+outline_size = 5
+pixel_size = 0.0046
+text = "OFFICIAL WARD 04 NOTICE\nUNIT 001: ILUPEJU PRIMARY\nOPENS 8:00 AM"
+shaded = false
+
+[node name="NoticeboardTarget" type="Node3D" parent="WardNoticeboard"]
+script = ExtResource("5_target")
+target_id = &"ch3_ward_noticeboard"
+conversation_id = &"ch3_ward_noticeboard"
+display_name = "Official Ward 04 Noticeboard"
+interaction_offset = Vector3(0, 1.4, 0.5)
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="MrsOkafor" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(0, 0.24, -4.1)
+npc_id = &"mrs_okafor"
+display_name = "Mrs. Okafor (Town Hall PA)"
+role_subtitle = "Community Moderator"
+default_conversation_id = &"ch3_town_hall_mic"
+shirt_color = Color(0.56, 0.22, 0.34, 1)
+accent_color = Color(0.94, 0.78, 0.28, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"gele"
+eyewear = &"glasses"
+
+[node name="TundeStand" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(-6.4, 0, 3.8)
+npc_id = &"tunde_ch3"
+display_name = "Tunde 'Chairman'"
+role_subtitle = "Campaign Gift Stand"
+default_conversation_id = &"ch3_stomach_infra"
+shirt_color = Color(0.18, 0.36, 0.62, 1)
+accent_color = Color(0.94, 0.76, 0.22, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"cap"
+initial_facing_yaw = 0.9
+
+[node name="BisiPhone" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(5.8, 0, 3.4)
+npc_id = &"bisi_ch3"
+display_name = "Bisi (WhatsApp Alert)"
+role_subtitle = "Unity Row Neighbour"
+default_conversation_id = &"ch3_viral_rumour"
+shirt_color = Color(0.76, 0.32, 0.24, 1)
+accent_color = Color(0.95, 0.78, 0.26, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+initial_facing_yaw = -0.8
+
+[node name="EfeExit" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(3.2, 0, 8.6)
+npc_id = &"efe_ch3"
+display_name = "Efe (Exit to Election Morning)"
+role_subtitle = "Ward 04 Civic Desk"
+default_conversation_id = &"ch3_eve_departure"
+shirt_color = Color(0.14, 0.44, 0.30, 1)
+accent_color = Color(0.92, 0.78, 0.26, 1)
+fabric_pattern = &"adire_waves"
+eyewear = &"glasses"
+initial_facing_yaw = -2.6
+
+[node name="Audience1" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(-2.8, 0, 0.8)
+npc_id = &"aud_1"
+display_name = "Ward 04 Resident"
+show_name_label = false
+interactable = false
+shirt_color = Color(0.24, 0.46, 0.44, 1)
+headwear = &"fila"
+initial_facing_yaw = 3.14
+
+[node name="Audience2" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(2.4, 0, 0.8)
+npc_id = &"aud_2"
+display_name = "Ward 04 Resident"
+show_name_label = false
+interactable = false
+shirt_color = Color(0.68, 0.50, 0.22, 1)
+headwear = &"headtie"
+initial_facing_yaw = 3.14
+
+[node name="Audience3" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(-1.8, 0, 3.4)
+npc_id = &"aud_3"
+display_name = "Ward 04 Resident"
+show_name_label = false
+interactable = false
+shirt_color = Color(0.22, 0.32, 0.54, 1)
+fabric_pattern = &"adire_waves"
+initial_facing_yaw = 3.14
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1.0, 9.2)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="CharacterVisual" parent="Player" instance=ExtResource("3_pvis")]
+position = Vector3(0, -1, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+spring_length = 4.5
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("9_audio")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="DialoguePanel" parent="DialogueLayer" instance=ExtResource("6_dialogue")]
+
+[node name="InteractionController" parent="." instance=ExtResource("7_interaction")]
+player_path = NodePath("../Player")
+camera_path = NodePath("../Player/CameraPivot/SpringArm3D/Camera3D")
+dialogue_panel_path = NodePath("../DialogueLayer/DialoguePanel")
+facing_bias = 0.65
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="SliceUI" parent="UILayer" instance=ExtResource("8_ui")]

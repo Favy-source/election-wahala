@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "katsina_central_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Katsina Central & Chake Market trader dialogue.",
+	"speakers": { "hadiza": { "display_name": "Hajiya Hadiza (Katsina Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "hadiza",
+			"text": "Barka da zuwa Katsina — Home of Hospitality under the ancient Gobarau Minaret! Enjoy our rich Tuwon Masara with Miyan Taushe, or cool off with fresh Katsina Fura da Nono and spiced dates!",
+			"responses": [
+				{ "id": "buy_katsina_tuwo", "text": "Order Tuwon Masara & Miyan Taushe (₦450)", "end": true },
+				{ "id": "buy_katsina_fura", "text": "Enjoy Chilled Katsina Fura da Nono & Dates (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Gobarau Minaret — nagode, Hajiya!", "end": true }
+			]
+		}
+	}
+}

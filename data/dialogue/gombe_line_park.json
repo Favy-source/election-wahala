@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "gombe_line_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Gombe Line Motor Park inside Gombe State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Iliya (Gombe Line Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Sannu! Gombe Line Motor Park — the central hub of North-East Nigeria! Direct coaches run to Bauchi, Adamawa, Borno, Yobe, and every single live state across Nigeria. Where to?",
+			"responses": [
+				{ "id": "travel_to_bauchi", "text": "Board the Gombe → Bauchi Express →", "end": true },
+				{ "id": "travel_to_adamawa", "text": "Board the Gombe → Adamawa (Yola) Coach →", "end": true },
+				{ "id": "travel_to_borno", "text": "Board the Gombe → Borno (Maiduguri) Express →", "end": true },
+				{ "id": "travel_to_yobe", "text": "Board the Gombe → Yobe (Damaturu) Bus →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_gombe", "text": "Stay and explore Gombe Jewel Plaza & Tangale Peak.", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "osun_old_garage_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Old Garage / Olaiya Interstate Park travel hub inside Osun State (Osogbo) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Segun (Old Garage Park, Osogbo)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ẹ káàbọ̀! Old Garage & Olaiya Terminal, Osogbo — Osun State! Virtue Express coaches connect straight to Oyo (Ibadan), Lagos, Ogun (Abeokuta), Kwara (Ilorin), and all 19 live playgrounds on the 36-State + FCT Nigeria Map. Where to?",
+			"responses": [
+				{
+					"id": "travel_to_oyo",
+					"text": "Board the Osogbo → Oyo (Ibadan) Shuttle →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Osogbo → Lagos Express Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_ogun",
+					"text": "Board the Osogbo → Ogun (Abeokuta) Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_kwara",
+					"text": "Board the Osogbo → Kwara (Ilorin) Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_osun",
+					"text": "I'm staying to explore Osun Grove Edge, Olaiya Square & Oja Oba.",
+					"end": true
+				}
+			]
+		}
+	}
+}

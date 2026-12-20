@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "niger_abdulsalami_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Abdulsalami Motor Park inside Niger State (Minna) Playground.",
+	"speakers": { "dispatcher": { "display_name": "Ibrahim (Abdulsalami Park, Minna)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Barka da zuwa! Abdulsalami Motor Park, Minna — completing 100% of North-Central Nigeria! Niger Power Express coaches connect you directly to FCT Abuja (past Zuma Rock!), Kwara, Kaduna, and Kogi. Where to?",
+			"responses": [
+				{ "id": "travel_to_abuja", "text": "Board the Minna → FCT Abuja (Zuma Rock Highway) →", "end": true },
+				{ "id": "travel_to_kwara", "text": "Board the Minna → Kwara (Ilorin) Express →", "end": true },
+				{ "id": "travel_to_kaduna", "text": "Board the Minna → Kaduna Northern Coach →", "end": true },
+				{ "id": "travel_to_kogi", "text": "Board the Minna → Kogi (Lokoja) Express →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_niger", "text": "Stay and explore Minna, Zuma Rock & Kure Market.", "end": true }
+			]
+		}
+	}
+}

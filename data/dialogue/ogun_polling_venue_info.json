@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ogun_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ogun State multi-unit polling venue desk (Oke-Mosan Civic Hall & Kuto/Itoku Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Bamidele (Ogun Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Abeokuta's live polling venues! Both Oke-Mosan Civic Hall (PU 001, NE) and Kuto & Itoku Square (PU 002, SE) are active in Ogun State. Ready to play the Story Election Day chapter or jump into Live Multiplayer in Ogun?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_ogun",
+					"text": "Enter Live Multiplayer in Ogun (Abeokuta) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_ogun",
+					"text": "Keep roaming Ogun State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

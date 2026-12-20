@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "abuja_utako_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Utako Interstate Motor Park travel hub inside FCT Abuja Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Mallam Yusuf (Utako Interstate Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Sannu! Welcome to Utako Interstate Terminal, FCT Abuja! Our green-and-white express coaches depart straight for Lagos, with Abia, Imo, Rivers, Kano, and the remaining states joining our national route network one by one.",
+			"responses": [
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Abuja → Lagos Express Coach now →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_abuja",
+					"text": "I'm staying to explore Aso Rock's skyline, Eagle Square, and Wuse Market.",
+					"end": true
+				}
+			]
+		}
+	}
+}

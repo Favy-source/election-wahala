@@ -1,0 +1,84 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch3_town_hall_mic",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 3 Ward 04 Community Town Hall PA Microphone Q&A.",
+	"speakers": {
+		"okafor": {
+			"display_name": "Mrs. Okafor (Ward 04 Town Hall Moderator)"
+		}
+	},
+	"start_node": "podium",
+	"nodes": {
+		"podium": {
+			"speaker": "okafor",
+			"text": "Good evening, Ward 04! Representatives from People's Tomorrow, Common Ground Movement, and Forward Together Party are here tonight. The community microphone is open — what single issue matters most to your street?",
+			"responses": [
+				{
+					"id": "ask_drainage_power",
+					"text": "Ask about Unity Row's broken drainage slab and steady neighbourhood electricity.",
+					"next": "ans_drainage"
+				},
+				{
+					"id": "ask_market_levies",
+					"text": "Ask how small traders like Bisi and Mariam will be protected from double market levies.",
+					"next": "ans_market"
+				},
+				{
+					"id": "ask_peaceful_polls",
+					"text": "Ask every party to commit publicly to peaceful, intimidation-free voting at Unit 001.",
+					"next": "ans_peace"
+				},
+				{
+					"id": "observe_quietly",
+					"text": "Stay quiet in the crowd and listen without taking the microphone.",
+					"next": "ans_quiet"
+				}
+			]
+		},
+		"ans_drainage": {
+			"speaker": "okafor",
+			"text": "The crowd erupts in agreement! Every panelist scrambles to scribble notes — now Ward 04 has their drainage and transformer timeline on the public record before election day.",
+			"responses": [
+				{
+					"id": "finish_town_hall",
+					"text": "Step back from the podium.",
+					"end": true
+				}
+			]
+		},
+		"ans_market": {
+			"speaker": "okafor",
+			"text": "Traders along the benches clap loudly! The panelists promise transparent single-receipt stall levies — and Bisi gives you an approving nod from the side.",
+			"responses": [
+				{
+					"id": "finish_town_hall_market",
+					"text": "Step back from the podium.",
+					"end": true
+				}
+			]
+		},
+		"ans_peace": {
+			"speaker": "okafor",
+			"text": "A hush falls over the square before neighbours burst into applause. All three fictional party agents raise their hands to pledge a calm morning at Ilupeju Primary School.",
+			"responses": [
+				{
+					"id": "finish_town_hall_peace",
+					"text": "Step back from the podium.",
+					"end": true
+				}
+			]
+		},
+		"ans_quiet": {
+			"speaker": "okafor",
+			"text": "You listen carefully from the benches, comparing promises against what you've actually seen on Unity Row. Sometimes watching closely tells you more than any speech.",
+			"responses": [
+				{
+					"id": "finish_town_hall_quiet",
+					"text": "Head back into the square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

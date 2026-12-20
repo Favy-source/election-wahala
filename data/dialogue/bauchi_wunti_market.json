@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "bauchi_wunti_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Wunti & Bauchi Central Market trader dialogue.",
+	"speakers": { "hafsat": { "display_name": "Hafsat (Wunti Market, Bauchi)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "hafsat",
+			"text": "Barka da zuwa Bauchi — Pearl of Tourism & gateway to Yankari Game Reserve! Try our smoky Bauchi Balangu & spiced kilishi, or pure Yankari savannah wild honey & sweet dates!",
+			"responses": [
+				{ "id": "buy_bauchi_balangu", "text": "Order Smoky Bauchi Balangu & Kilishi (₦450)", "end": true },
+				{ "id": "buy_yankari_honey", "text": "Buy Pure Yankari Savannah Wild Honey (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Wunti Gate & ATB Square — nagode!", "end": true }
+			]
+		}
+	}
+}

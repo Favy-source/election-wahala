@@ -187,59 +187,121 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Card" type="PanelContainer" parent="TitleScreen/Center"]
-custom_minimum_size = Vector2(540, 0)
+custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_Modal")
 
 [node name="VBox" type="VBoxContainer" parent="TitleScreen/Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 7
 
 [node name="Title" type="Label" parent="TitleScreen/Center/Card/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.9, 0.75, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 28
 text = "ELECTION WAHALA"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="TitleScreen/Center/Card/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.93, 0.92, 0.87, 1)
-theme_override_font_sizes/font_size = 17
-text = "The People’s Story — Polling Unit 001 (Playable Vertical Slice)"
+theme_override_font_sizes/font_size = 15
+text = "The People’s Story — Chapters 1–5, Election Day & Multiplayer"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Tagline" type="Label" parent="TitleScreen/Center/Card/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.82, 0.78, 1)
-theme_override_font_sizes/font_size = 14
-text = "Live an election morning as an ordinary citizen in a fictional Lagos school compound. Stay independent or explore politics — every choice shapes your day."
+theme_override_font_sizes/font_size = 13
+text = "Live everyday Lagos life through election day as an ordinary citizen. Stay independent or explore politics — every choice shapes your story."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="NewGameButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
-text = "Start New Election Day"
+text = "Start New Story (Create Your Citizen → Ch. 1–3 & Election Day)"
 
 [node name="ContinueButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 disabled = true
 text = "Continue Saved Day"
 
 [node name="DanfoShiftButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 42)
+custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 text = "Livelihood Mode: Danfo Driving Shift (3 Stops)"
 
+[node name="MultiplayerRoomButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Multiplayer: Election Room (Host / Join LAN)"
+
+[node name="NigeriaMapButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Nigeria World Map (36 States + FCT — Lagos Live!)"
+
+[node name="ChapterSelectButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "Chapter Select (Jump to Any Scene)"
+
+[node name="ChapterSelectGrid" type="GridContainer" parent="TitleScreen/Center/Card/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 5
+columns = 3
+
+[node name="JumpCh1Button" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ch. 1: Home"
+
+[node name="JumpCh2Button" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ch. 2: PVC Centre"
+
+[node name="JumpCh3Button" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ch. 3: Town Hall"
+
+[node name="JumpUnityButton" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Unity Row AM"
+
+[node name="JumpUnit001Button" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Unit 001 (Direct)"
+
+[node name="JumpCh5Button" type="Button" parent="TitleScreen/Center/Card/VBox/ChapterSelectGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ch. 5: Morning After"
+
 [node name="ControlsButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
 text = "Controls"
 
@@ -248,14 +310,14 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.88, 0.72, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 text = "Keyboard: WASD/Arrows Walk • Shift Run • Mouse Look • E Interact • J Journal • Esc Pause\nGamepad: Left Stick Walk • Right Stick Look • A/Cross Interact • Y/Triangle Journal • Start Pause"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="TitleQuitButton" type="Button" parent="TitleScreen/Center/Card/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
 text = "Quit"
 
@@ -476,6 +538,22 @@ text = ""
 [node name="Buttons" type="HBoxContainer" parent="EpilogueOverlay/Center/Card/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="ContinueCh5Button" type="Button" parent="EpilogueOverlay/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue to Ch. 5: Morning After →"
+
+[node name="ContinueMultiplayerButton" type="Button" parent="EpilogueOverlay/Center/Card/VBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue Into Multiplayer World →"
 
 [node name="PlayAgainButton" type="Button" parent="EpilogueOverlay/Center/Card/VBox/Buttons"]
 unique_name_in_owner = true

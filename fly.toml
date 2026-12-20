@@ -1,0 +1,29 @@
+# Fly.io Deployment Config for Election Wahala Cloud Multiplayer & 37-State Collation
+# Deploy with: fly launch --copy-config && fly deploy
+app = "election-wahala-cloud"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  EW_HOST = "0.0.0.0"
+  PORT = "8780"
+  EW_DB_PATH = "/data/election_wahala_cloud.db"
+
+[http_service]
+  internal_port = 8780
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/health"
+
+[[mounts]]
+  source = "ew_cloud_data"
+  destination = "/data"

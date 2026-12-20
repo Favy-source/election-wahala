@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ebonyi_abakaliki_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Abakaliki Express Park travel hub inside Ebonyi State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Obinna (Abakaliki Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Nnọọ! Abakaliki Salt City Terminal — South-East is now 5 / 5 COMPLETE! Coaches run non-stop to Enugu, Cross River, Abia, Anambra, and every live state on the Nigeria Map. Where are you traveling?",
+			"responses": [
+				{ "id": "travel_to_enugu", "text": "Board the Abakaliki → Enugu (Coal City) Express →", "end": true },
+				{ "id": "travel_to_cross_river", "text": "Board the Abakaliki → Cross River (Calabar) Coach →", "end": true },
+				{ "id": "travel_to_abia", "text": "Board the Abakaliki → Abia (Umuahia) Shuttle →", "end": true },
+				{ "id": "travel_to_anambra", "text": "Board the Abakaliki → Anambra (Awka) Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_ebonyi", "text": "Stay and explore Salt City Flyover & Ochudo Square.", "end": true }
+			]
+		}
+	}
+}

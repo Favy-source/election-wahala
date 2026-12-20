@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "zamfara_gusau_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Gusau Motor Park inside Zamfara State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Kabiru (Gusau Motor Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Sannu! Gusau Motor Park — completing 100% of North-West Nigeria (7 / 7)! Zamfara Pride Express coaches connect directly to Sokoto, Katsina, Kaduna, and Kebbi. Where to?",
+			"responses": [
+				{ "id": "travel_to_sokoto", "text": "Board the Gusau → Sokoto Express →", "end": true },
+				{ "id": "travel_to_katsina", "text": "Board the Gusau → Katsina Coach →", "end": true },
+				{ "id": "travel_to_kaduna", "text": "Board the Gusau → Kaduna Highway Bus →", "end": true },
+				{ "id": "travel_to_kebbi", "text": "Board the Gusau → Kebbi Express →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_zamfara", "text": "Stay and explore Gusau & Kwatarkwashi Rock.", "end": true }
+			]
+		}
+	}
+}

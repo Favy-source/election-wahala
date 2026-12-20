@@ -1,0 +1,395 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/home_and_errand.gd" id="1_root"]
+[ext_resource type="Script" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player_human_visual.tscn" id="3_pvis"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="4_npc"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="5_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="6_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/interaction_controller.tscn" id="7_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slice_ui.tscn" id="8_ui"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="9_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Ch1"]
+sky_top_color = Color(0.36, 0.62, 0.82, 1)
+sky_horizon_color = Color(0.92, 0.87, 0.74, 1)
+ground_bottom_color = Color(0.45, 0.36, 0.25, 1)
+ground_horizon_color = Color(0.92, 0.87, 0.74, 1)
+
+[sub_resource type="Sky" id="Sky_Ch1"]
+sky_material = SubResource("SkyMat_Ch1")
+
+[sub_resource type="Environment" id="Env_Ch1"]
+background_mode = 2
+sky = SubResource("Sky_Ch1")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.86, 0.88, 1)
+ambient_light_energy = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Mat_Soil"]
+albedo_color = Color(0.54, 0.49, 0.41, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Tile"]
+albedo_color = Color(0.76, 0.74, 0.68, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Plaster"]
+albedo_color = Color(0.84, 0.80, 0.72, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.42, 0.29, 0.18, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Blanket"]
+albedo_color = Color(0.20, 0.44, 0.38, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Zinc"]
+albedo_color = Color(0.52, 0.54, 0.56, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_PhoneScreen"]
+albedo_color = Color(0.36, 0.84, 0.62, 1)
+emission_enabled = true
+emission = Color(0.36, 0.84, 0.62, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallCompound"]
+albedo_color = Color(0.68, 0.66, 0.60, 1)
+roughness = 0.96
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Mat_Soil")
+size = Vector3(30, 0.4, 24)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(30, 0.4, 24)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("Mat_Tile")
+size = Vector3(6.4, 0.06, 6.4)
+
+[sub_resource type="BoxMesh" id="RoomWallLong"]
+material = SubResource("Mat_Plaster")
+size = Vector3(6.4, 3.0, 0.24)
+
+[sub_resource type="BoxShape3D" id="RoomWallLongShape"]
+size = Vector3(6.4, 3.0, 0.24)
+
+[sub_resource type="BoxMesh" id="RoomWallBack"]
+material = SubResource("Mat_Plaster")
+size = Vector3(0.24, 3.0, 6.4)
+
+[sub_resource type="BoxShape3D" id="RoomWallBackShape"]
+size = Vector3(0.24, 3.0, 6.4)
+
+[sub_resource type="BoxMesh" id="RoomWallFrontSide"]
+material = SubResource("Mat_Plaster")
+size = Vector3(0.24, 3.0, 2.2)
+
+[sub_resource type="BoxShape3D" id="RoomWallFrontSideShape"]
+size = Vector3(0.24, 3.0, 2.2)
+
+[sub_resource type="BoxMesh" id="BedFrameMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(2.0, 0.45, 1.35)
+
+[sub_resource type="BoxMesh" id="BedBlanketMesh"]
+material = SubResource("Mat_Blanket")
+size = Vector3(1.9, 0.22, 1.28)
+
+[sub_resource type="BoxShape3D" id="BedShape"]
+size = Vector3(2.0, 0.7, 1.35)
+
+[sub_resource type="BoxMesh" id="DeskMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(1.2, 0.76, 0.65)
+
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(1.2, 0.76, 0.65)
+
+[sub_resource type="BoxMesh" id="PhoneMesh"]
+material = SubResource("Mat_PhoneScreen")
+size = Vector3(0.11, 0.02, 0.20)
+
+[sub_resource type="BoxMesh" id="WardrobeMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(1.1, 2.0, 0.62)
+
+[sub_resource type="BoxShape3D" id="WardrobeShape"]
+size = Vector3(1.1, 2.0, 0.62)
+
+[sub_resource type="BoxMesh" id="CounterMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(2.4, 0.95, 0.85)
+
+[sub_resource type="BoxShape3D" id="CounterShape"]
+size = Vector3(2.4, 0.95, 0.85)
+
+[sub_resource type="BoxMesh" id="ZincCanopyMesh"]
+material = SubResource("Mat_Zinc")
+size = Vector3(3.4, 0.1, 2.6)
+
+[sub_resource type="BoxMesh" id="CompoundWallNS"]
+material = SubResource("Mat_WallCompound")
+size = Vector3(24, 2.4, 0.35)
+
+[sub_resource type="BoxShape3D" id="CompoundWallNSShape"]
+size = Vector3(24, 2.4, 0.35)
+
+[sub_resource type="BoxMesh" id="GatePillarMesh"]
+material = SubResource("Mat_WallCompound")
+size = Vector3(0.6, 2.6, 0.6)
+
+[node name="HomeAndErrand" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Ch1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 12, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(2, -0.2, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="HomeInterior" type="Node3D" parent="."]
+position = Vector3(-4.5, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="HomeInterior"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="NorthWall" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(0, 1.5, -3.2)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/NorthWall"]
+shape = SubResource("RoomWallLongShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/NorthWall"]
+mesh = SubResource("RoomWallLong")
+
+[node name="SouthWall" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(0, 1.5, 3.2)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/SouthWall"]
+shape = SubResource("RoomWallLongShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/SouthWall"]
+mesh = SubResource("RoomWallLong")
+
+[node name="WestWall" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(-3.2, 1.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/WestWall"]
+shape = SubResource("RoomWallBackShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/WestWall"]
+mesh = SubResource("RoomWallBack")
+
+[node name="EastWallNorth" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(3.2, 1.5, -2.1)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/EastWallNorth"]
+shape = SubResource("RoomWallFrontSideShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/EastWallNorth"]
+mesh = SubResource("RoomWallFrontSide")
+
+[node name="EastWallSouth" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(3.2, 1.5, 2.1)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/EastWallSouth"]
+shape = SubResource("RoomWallFrontSideShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/EastWallSouth"]
+mesh = SubResource("RoomWallFrontSide")
+
+[node name="Bed" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(-1.7, 0.25, -1.9)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/Bed"]
+shape = SubResource("BedShape")
+
+[node name="Frame" type="MeshInstance3D" parent="HomeInterior/Bed"]
+mesh = SubResource("BedFrameMesh")
+
+[node name="Blanket" type="MeshInstance3D" parent="HomeInterior/Bed"]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("BedBlanketMesh")
+
+[node name="BedTarget" type="Node3D" parent="HomeInterior"]
+position = Vector3(-1.7, 0, -1.9)
+script = ExtResource("5_target")
+target_id = &"ch1_bed_save"
+conversation_id = &"ch1_bed_save"
+display_name = "Bed — Rest & Save Checkpoint"
+interaction_offset = Vector3(0, 0.8, 0)
+
+[node name="Desk" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(0.9, 0.38, -2.4)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/Desk"]
+shape = SubResource("DeskShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/Desk"]
+mesh = SubResource("DeskMesh")
+
+[node name="PhoneMesh" type="MeshInstance3D" parent="HomeInterior/Desk"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("PhoneMesh")
+
+[node name="DeskPhoneTarget" type="Node3D" parent="HomeInterior"]
+position = Vector3(0.9, 0, -2.4)
+script = ExtResource("5_target")
+target_id = &"ch1_dara_phone"
+conversation_id = &"ch1_dara_phone"
+display_name = "Desk Phone — Message From Dara"
+interaction_offset = Vector3(0, 0.9, 0)
+
+[node name="Wardrobe" type="StaticBody3D" parent="HomeInterior"]
+position = Vector3(-2.1, 1.0, 2.3)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeInterior/Wardrobe"]
+shape = SubResource("WardrobeShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeInterior/Wardrobe"]
+mesh = SubResource("WardrobeMesh")
+
+[node name="MariamCounter" type="Node3D" parent="."]
+position = Vector3(4.5, 0, -3.5)
+
+[node name="CounterBody" type="StaticBody3D" parent="MariamCounter"]
+position = Vector3(0, 0.48, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="MariamCounter/CounterBody"]
+shape = SubResource("CounterShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="MariamCounter/CounterBody"]
+mesh = SubResource("CounterMesh")
+
+[node name="CanopyRoof" type="MeshInstance3D" parent="MariamCounter"]
+position = Vector3(0, 2.65, 0)
+rotation = Vector3(0.08, 0, 0)
+mesh = SubResource("ZincCanopyMesh")
+
+[node name="ShopSign" type="Label3D" parent="MariamCounter"]
+position = Vector3(0, 2.95, 1.25)
+font_size = 32
+outline_size = 6
+pixel_size = 0.0055
+text = "MARIAM PRINT & PHONE COUNTER"
+shaded = false
+
+[node name="CompoundPerimeter" type="Node3D" parent="."]
+
+[node name="NorthWall" type="StaticBody3D" parent="CompoundPerimeter"]
+position = Vector3(3.5, 1.2, -7.8)
+
+[node name="Collision" type="CollisionShape3D" parent="CompoundPerimeter/NorthWall"]
+shape = SubResource("CompoundWallNSShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="CompoundPerimeter/NorthWall"]
+mesh = SubResource("CompoundWallNS")
+
+[node name="SouthWall" type="StaticBody3D" parent="CompoundPerimeter"]
+position = Vector3(3.5, 1.2, 7.8)
+
+[node name="Collision" type="CollisionShape3D" parent="CompoundPerimeter/SouthWall"]
+shape = SubResource("CompoundWallNSShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="CompoundPerimeter/SouthWall"]
+mesh = SubResource("CompoundWallNS")
+
+[node name="GatePillarN" type="MeshInstance3D" parent="CompoundPerimeter"]
+position = Vector3(11.2, 1.3, -2.0)
+mesh = SubResource("GatePillarMesh")
+
+[node name="GatePillarS" type="MeshInstance3D" parent="CompoundPerimeter"]
+position = Vector3(11.2, 1.3, 2.0)
+mesh = SubResource("GatePillarMesh")
+
+[node name="GateSign" type="Label3D" parent="CompoundPerimeter"]
+position = Vector3(10.8, 2.5, 0)
+rotation = Vector3(0, -1.5708, 0)
+font_size = 30
+outline_size = 6
+pixel_size = 0.0055
+text = "TO WARD PVC COLLECTION CENTRE (CH. 2) →"
+shaded = false
+
+[node name="CompoundGateTarget" type="Node3D" parent="."]
+position = Vector3(10.6, 0, 0)
+script = ExtResource("5_target")
+target_id = &"ch1_gate_to_pvc"
+conversation_id = &"ch1_gate_to_pvc"
+display_name = "Compound Gate — Head to PVC Collection Centre"
+interaction_offset = Vector3(0, 1.2, 0)
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="Mariam" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(4.5, 0, -2.2)
+npc_id = &"mariam"
+display_name = "Mariam Bello"
+role_subtitle = "Printing Counter (₦1,200 Owed)"
+default_conversation_id = &"ch1_mariam_errand"
+skin_color = Color(0.32, 0.19, 0.11, 1)
+shirt_color = Color(0.18, 0.30, 0.54, 1)
+trousers_color = Color(0.16, 0.18, 0.22, 1)
+accent_color = Color(0.76, 0.88, 0.96, 1)
+fabric_pattern = &"adire_indigo"
+headwear = &"headtie"
+eyewear = &"glasses"
+initial_facing_yaw = 3.1415927
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(-3.2, 1, 1.2)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="CharacterVisual" parent="Player" instance=ExtResource("3_pvis")]
+position = Vector3(0, -1, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 0.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0)
+spring_length = 4.6
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("9_audio")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="DialoguePanel" parent="DialogueLayer" instance=ExtResource("6_dialogue")]
+
+[node name="InteractionController" parent="." instance=ExtResource("7_interaction")]
+player_path = NodePath("../Player")
+dialogue_panel_path = NodePath("../DialogueLayer/DialoguePanel")
+facing_bias = 0.25
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="SliceUI" parent="UILayer" instance=ExtResource("8_ui")]

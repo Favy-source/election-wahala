@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "benue_north_bank_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED North Bank & Wurukum Interstate Park inside Benue State (Makurdi) Playground.",
+	"speakers": { "dispatcher": { "display_name": "Terver (Benue Links Park, Makurdi)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Msugh! Welcome to Benue Links Motor Park, Makurdi! Direct coaches cross River Benue Bridge to Nasarawa, Enugu, Plateau, FCT Abuja, and every live state across Nigeria. Where are you travelling?",
+			"responses": [
+				{ "id": "travel_to_nasarawa", "text": "Board the Makurdi → Nasarawa (Lafia) Express →", "end": true },
+				{ "id": "travel_to_enugu", "text": "Board the Makurdi → Enugu (Coal City) Coach →", "end": true },
+				{ "id": "travel_to_plateau", "text": "Board the Makurdi → Plateau (Jos) Coach →", "end": true },
+				{ "id": "travel_to_abuja", "text": "Board the Makurdi → FCT Abuja Benue Links →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_benue", "text": "Stay and explore Makurdi & River Benue Bridge.", "end": true }
+			]
+		}
+	}
+}

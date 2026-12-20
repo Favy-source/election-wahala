@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "sokoto_central_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Sokoto Central Motor Park inside Sokoto State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Shehu (Sokoto Central Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Barka da zuwa Sokoto Central Park! Caliphate Express coaches connect you directly to Kebbi, Zamfara, Katsina, Kano, and all 32 live states on the Nigeria Map. Where to?",
+			"responses": [
+				{ "id": "travel_to_kebbi", "text": "Board the Sokoto → Kebbi (Birnin Kebbi) Express →", "end": true },
+				{ "id": "travel_to_zamfara", "text": "Board the Sokoto → Zamfara (Gusau) Coach →", "end": true },
+				{ "id": "travel_to_katsina", "text": "Board the Sokoto → Katsina Express →", "end": true },
+				{ "id": "travel_to_kano", "text": "Board the Sokoto → Kano Luxury Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_sokoto", "text": "Stay and explore Sokoto Caliphate Square & Old Market.", "end": true }
+			]
+		}
+	}
+}

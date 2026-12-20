@@ -1,0 +1,57 @@
+{
+	"schema_version": 1,
+	"conversation_id": "lagos_balogun_trader",
+	"content_status": "proposed",
+	"notes": "PROPOSED Balogun Kiosk Market trader interaction inside the Lagos Playground.",
+	"speakers": {
+		"trader": {
+			"display_name": "Aunty Sade (Balogun Market Kiosk)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "trader",
+			"text": "Customer, welcome to Balogun! Cold pure water, Ankara, phone chargers, POS — everything dey! From Marina skyscrapers down to our kiosks here, Lagos never sleeps, even during election week.",
+			"responses": [
+				{
+					"id": "buy_cold_zobo",
+					"text": "Grab a chilled bottle of zobo (₦300) while walking the market.",
+					"next": "bought"
+				},
+				{
+					"id": "ask_lagos_venues",
+					"text": "Where are the nearest polling units and the motor park from here?",
+					"next": "directions"
+				},
+				{
+					"id": "greet_and_walk",
+					"text": "Well done, Aunty Sade — I'm exploring the district!",
+					"end": true
+				}
+			]
+		},
+		"bought": {
+			"speaker": "trader",
+			"text": "Ice-cold! Enjoy your walk across Eko — watch out for yellow danfos near Ojuelegba!",
+			"responses": [
+				{
+					"id": "close_zobo",
+					"text": "Thank you!",
+					"end": true
+				}
+			]
+		},
+		"directions": {
+			"speaker": "trader",
+			"text": "Check your corner mini-map! Marina Skyscrapers are North-West, Ojuelegba Motor Park is East across Eko Freedom Roundabout, Polling Unit 002 is right across the boulevard South-East, and Unit 001 is North-East.",
+			"responses": [
+				{
+					"id": "close_dirs",
+					"text": "Got it — see you around Balogun!",
+					"end": true
+				}
+			]
+		}
+	}
+}

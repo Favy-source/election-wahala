@@ -1,0 +1,25 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch2_portal_kiosk",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 2 fictional voter registration lookup kiosk (Guide §9.1 — strictly fictional data, no real personal details).",
+	"speakers": {
+		"kiosk": {
+			"display_name": "Civic Status Lookup Kiosk (Fictional)"
+		}
+	},
+	"start_node": "lookup",
+	"nodes": {
+		"lookup": {
+			"speaker": "kiosk",
+			"text": "FICTIONAL CIVIC REGISTER CHECK:\n• Pre-Registration Status: Completed\n• Assigned Polling Location: Ilupeju Primary School (Unit 001)\n• Voter Card Status: READY FOR IN-PERSON COLLECTION AT DESK 1.\n\nNo real personal information or biometrics required.",
+			"responses": [
+				{
+					"id": "confirm_lookup",
+					"text": "Print your fictional collection slip and join the Desk 1 queue.",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kebbi_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kebbi State polling venue desk (Birnin Kebbi GRA & Ahmadu Bello Way).",
+	"speakers": { "observer": { "display_name": "Yahaya (Kebbi Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Birnin Kebbi's live polling venues! Birnin Kebbi GRA Hall (PU 001, NE) and Ahmadu Bello Square (PU 002, SE) are active today. Ready for Story Election Day or Live Multiplayer in Kebbi?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_kebbi", "text": "Enter Live Multiplayer in Kebbi →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Kebbi State Playground", "end": true }
+			]
+		}
+	}
+}

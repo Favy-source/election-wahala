@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "taraba_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Taraba State polling venue desk (Jalingo GRA & Roadblock Square).",
+	"speakers": { "observer": { "display_name": "Bako (Taraba Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Jalingo's polling venues! Jalingo GRA Civic Hall (PU 001, NE) and Roadblock Square Annex (PU 002, SE) are open today. Ready for Story Election Day or Live Multiplayer in Taraba?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_taraba", "text": "Enter Live Multiplayer in Taraba (Jalingo) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Taraba State Playground", "end": true }
+			]
+		}
+	}
+}

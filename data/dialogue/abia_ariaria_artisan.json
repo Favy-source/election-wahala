@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "abia_ariaria_artisan",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ariaria International Market master shoemaker & artisan dialogue inside Abia Playground.",
+	"speakers": {
+		"chukwudi": {
+			"display_name": "Mazi Chukwudi (Ariaria Artisan)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "chukwudi",
+			"text": "Nnoo! Welcome to Ariaria International Market — the pride of Made-in-Aba craftsmanship! Every shoe, belt, and suit stitched on this line travels from Aba across Lagos, Abuja, and all of West Africa. Want genuine Aba leather sandals or fresh Abacha before you head to the polling unit?",
+			"responses": [
+				{
+					"id": "buy_aba_sandals",
+					"text": "Buy handcrafted Made-in-Aba Leather Sandals (₦500)",
+					"end": true
+				},
+				{
+					"id": "buy_abacha_drink",
+					"text": "Grab spicy Abacha & chilled drink from next stall (₦350)",
+					"end": true
+				},
+				{
+					"id": "ask_aba_story",
+					"text": "How do Ariaria artisans handle election day here in Abia?",
+					"next": "story"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Ariaria's kiosks — carry on, Mazi!",
+					"end": true
+				}
+			]
+		},
+		"story": {
+			"speaker": "chukwudi",
+			"text": "My brother, power supply, roads, and export access decide whether our workshops thrive! That's why every apprentice and master in Ariaria closes stall early on voting morning, walks straight to Aba North Town Hall or Umuahia Central Square, and stays until every vote is counted.",
+			"responses": [
+				{
+					"id": "buy_aba_sandals",
+					"text": "Respect! Let me support Made-in-Aba — pack those sandals (₦500)",
+					"end": true
+				},
+				{
+					"id": "leave_after_story",
+					"text": "Well said, Mazi! See you at the polling unit.",
+					"end": true
+				}
+			]
+		}
+	}
+}

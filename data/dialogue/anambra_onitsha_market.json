@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "anambra_onitsha_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Onitsha Main Market artisan & culinary dialogue inside Anambra State Playground.",
+	"speakers": {
+		"ogechi": {
+			"display_name": "Ogechi (Onitsha Main Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "ogechi",
+			"text": "Nnọọ, nwanne m! Welcome to Onitsha Main Market — the commercial heartbeat of West Africa! Right beside Awka crafts and Nnewi engineering, I have handwoven Awka coral bead bracelets and hot Ofe Onugbu with chilled palm wine. What would you like?",
+			"responses": [
+				{
+					"id": "buy_coral_beads",
+					"text": "Buy handwoven Awka Coral & Gold Bead Set (₦500)",
+					"end": true
+				},
+				{
+					"id": "buy_ofe_onugbu",
+					"text": "Order hot Ofe Onugbu & chilled Palm Wine (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_anambra_vibe",
+					"text": "How does Anambra balance mega-commerce with election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just exploring Onitsha Main Market — daalụ, Ogechi!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "ogechi",
+			"text": "From Onitsha Bridgehead to Awka Aroma and Nnewi, Anambra people believe in enterprise AND accountability! Every trader knows the value of transparent figures — on election day we protect the tally sheets like our own ledger books.",
+			"responses": [
+				{
+					"id": "buy_coral_beads",
+					"text": "True Light of the Nation spirit — wrap that Coral Bead Set (₦500)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Daalụ, Ogechi! See you at the Niger Bridge waterfront.",
+					"end": true
+				}
+			]
+		}
+	}
+}

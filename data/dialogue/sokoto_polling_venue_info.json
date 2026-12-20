@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "sokoto_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Sokoto State polling venue desk (GRA & Sultan Abubakar Way).",
+	"speakers": { "observer": { "display_name": "Aminu (Sokoto Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Sokoto's polling venues! Sokoto GRA Civic Hall (PU 001, NE) and Sultan Abubakar Square (PU 002, SE) are open today. Ready for Story Election Day or Live Multiplayer in Sokoto?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_sokoto", "text": "Enter Live Multiplayer in Sokoto →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Sokoto State Playground", "end": true }
+			]
+		}
+	}
+}

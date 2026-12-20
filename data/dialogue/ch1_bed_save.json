@@ -1,0 +1,30 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch1_bed_save",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 1 home checkpoint interaction.",
+	"speakers": {
+		"home": {
+			"display_name": "Your Room — Rest & Save"
+		}
+	},
+	"start_node": "rest",
+	"nodes": {
+		"rest": {
+			"speaker": "home",
+			"text": "Your neat room off Unity Row. A quiet moment here before election season picks up speed.",
+			"responses": [
+				{
+					"id": "save_here",
+					"text": "Save your current progress locally.",
+					"end": true
+				},
+				{
+					"id": "leave_bed",
+					"text": "Step back.",
+					"end": true
+				}
+			]
+		}
+	}
+}

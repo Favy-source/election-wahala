@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ebonyi_intl_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Abakaliki International Market trader dialogue inside Ebonyi State Playground.",
+	"speakers": { "nneka": { "display_name": "Nneka (Abakaliki Int'l Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "nneka",
+			"text": "Nnọọ! Welcome to Abakaliki — Salt of the Nation, completing ALL 5 South-East playgrounds! My stone-free Abakaliki local rice and fresh Abakaliki yam with Ofe Oha are famous across Nigeria. What would you like?",
+			"responses": [
+				{ "id": "buy_abakaliki_rice", "text": "Buy authentic stone-free Abakaliki Rice Bag (₦500)", "end": true },
+				{ "id": "buy_ebonyi_ofe_oha", "text": "Order Abakaliki Yam & hot Ofe Oha Special (₦450)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Salt City Flyover & Market — daalụ, Nneka!", "end": true }
+			]
+		}
+	}
+}

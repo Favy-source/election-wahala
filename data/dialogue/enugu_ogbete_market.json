@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "enugu_ogbete_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ogbete Main Market artisan & delicacy trader dialogue inside Enugu State (Coal City) Playground.",
+	"speakers": {
+		"adaeze": {
+			"display_name": "Adaeze (Ogbete Main Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "adaeze",
+			"text": "Nnọọ, my dear! Welcome to Ogbete Main Market right in the heart of 042 Coal City! Our Okpa Enugu just came out steaming hot in banana leaves, and my Abacha and Ugba with garden egg and crispy fish is fresh this morning. What can I serve you?",
+			"responses": [
+				{
+					"id": "buy_okpa_enugu",
+					"text": "Buy steaming Hot Enugu Okpa & chilled Zobo (₦400)",
+					"end": true
+				},
+				{
+					"id": "buy_abacha_ugba",
+					"text": "Order fresh Abacha, Ugba & smoked fish platter (₦550)",
+					"end": true
+				},
+				{
+					"id": "ask_coal_city_vibe",
+					"text": "How does 042 Coal City turn out on election morning?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Ogbete Market — daalụ, Adaeze!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "adaeze",
+			"text": "From Udi Hills down to Okpara Square and Independence Layout, Enugu people love calm order and sharp eyes! Traders close early, walk together to our polling units, stay for the public count, and celebrate peaceful civic pride.",
+			"responses": [
+				{
+					"id": "buy_okpa_enugu",
+					"text": "Love that 042 energy — wrap that Hot Okpa & Zobo (₦400)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Daalụ, Adaeze! See you at Okpara Square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

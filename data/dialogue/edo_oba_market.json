@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "edo_oba_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oba Market & Igun Bronze Guild dialogue inside Edo State (Benin City) Playground.",
+	"speakers": {
+		"osas": {
+			"display_name": "Osas (Oba Market & Igun Guild)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "osas",
+			"text": "Ọb'okhian! Welcome to Benin City — Heartbeat of the Nation! Right from Igun Street's ancient bronze guild to bustling Oba Market beside King's Square, I have handcrafted Benin bronze medallions and hot Edo Black Soup with pounded yam. What can I get you?",
+			"responses": [
+				{
+					"id": "buy_benin_bronze",
+					"text": "Buy handcrafted Igun Street Benin Bronze Medallion (₦550)",
+					"end": true
+				},
+				{
+					"id": "buy_black_soup",
+					"text": "Order hot Edo Black Soup & Pounded Yam (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_benin_vibe",
+					"text": "How does Benin City mobilize on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Oba Market & Igun Guild — uese, Osas!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "osas",
+			"text": "Around Ring Road, Sapele Road, and GRA, Benin citizens bring centuries of civic pride! Just like our bronze casters never rush a masterpiece, we stay patient at our polling units, double-check every tally, and keep Edo peaceful.",
+			"responses": [
+				{
+					"id": "buy_benin_bronze",
+					"text": "Timeless craftsmanship — pack that Benin Bronze Medallion (₦550)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Uese, Osas! See you at King's Square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

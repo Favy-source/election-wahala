@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch5_bisi_morning_after",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 5 post-election conversation with Bisi at her reopened tailoring shop.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Reopened Tailoring Studio)"
+		}
+	},
+	"start_node": "morning",
+	"nodes": {
+		"morning": {
+			"speaker": "bisi",
+			"text": "Welcome back to normal Monday! The shutter is up, the cooler is cold again, and even neighbours who backed different parties are greeting each other like family. Still — that broken drainage slab out front isn't going to fix itself while politicians make speeches.",
+			"responses": [
+				{
+					"id": "organize_drainage_fix",
+					"text": "Let's not wait four years — put my name down to organize a Saturday Unity Row drainage repair and follow up with our ward rep!",
+					"next": "action_joined"
+				},
+				{
+					"id": "focus_steady_livelihood",
+					"text": "Right now I need to focus on steady work and family — keeping peace on the street is already a win.",
+					"next": "steady_path"
+				}
+			]
+		},
+		"action_joined": {
+			"speaker": "bisi",
+			"text": "Ah, I love that! Voting is one day, holding people accountable — and showing up for our own street — is every day after. I'll tell Mariam and Chidi tonight.",
+			"responses": [
+				{
+					"id": "close_bisi_action",
+					"text": "Count on me, Bisi.",
+					"end": true
+				}
+			]
+		},
+		"steady_path": {
+			"speaker": "bisi",
+			"text": "I hear you completely — everybody has bills to pay and roofs to keep steady. Just knowing neighbours look out for one another keeps Unity Row strong.",
+			"responses": [
+				{
+					"id": "close_bisi_steady",
+					"text": "Wishing you strong sales this week, Bisi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

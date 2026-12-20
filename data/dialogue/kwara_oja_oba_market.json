@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kwara_oja_oba_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oja Oba Market artisan & culinary dialogue inside Kwara State (Ilorin) Playground.",
+	"speakers": {
+		"bilikis": {
+			"display_name": "Alhaja Bilikis (Oja Oba, Ilorin)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "bilikis",
+			"text": "Ẹ káàbọ̀ sí Ìlọrin! Welcome to Kwara — The State of Harmony, where Northern and South-Western traditions weave together! Straight from Oja Oba I have handwoven Ilorin Aso-Ofi cloth and fresh spiced Wara cheese with hot Tuwo. What would you like?",
+			"responses": [
+				{
+					"id": "buy_ilorin_aso_ofi",
+					"text": "Buy handwoven Ilorin Aso-Ofi Cloth Strip (₦500)",
+					"end": true
+				},
+				{
+					"id": "buy_wara_tuwo",
+					"text": "Order fresh fried Wara Cheese & hot Tuwo (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_ilorin_vibe",
+					"text": "How does Ilorin live up to State of Harmony on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just enjoying Oja Oba Market — ẹ ṣé, Alhaja Bilikis!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "bilikis",
+			"text": "Harmony is our pride! Along Taiwo Road, Fate GRA, and Oja Oba, neighbours greet each other in Yoruba, Hausa, Nupe, and English, queue peacefully side by side, and protect a fair count for the whole community.",
+			"responses": [
+				{
+					"id": "buy_ilorin_aso_ofi",
+					"text": "Beautiful harmony — wrap that Ilorin Aso-Ofi (₦500)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Ẹ ṣé, Alhaja Bilikis! See you at Ilorin Harmony Plaza.",
+					"end": true
+				}
+			]
+		}
+	}
+}

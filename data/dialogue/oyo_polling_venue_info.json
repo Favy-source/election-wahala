@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "oyo_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oyo State multi-unit polling venue desk (Bodija Estate & Dugbe Ring Road).",
+	"speakers": {
+		"observer": {
+			"display_name": "Tolu (Oyo Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Ibadan's live polling corridor! Both Bodija Estate Hall (PU 001, NE) and Dugbe Ring Road Square (PU 002, SE) are active in Oyo State. Want to launch the Story Election Day chapter or jump straight into Live Multiplayer right here in Ibadan?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_oyo",
+					"text": "Enter Live Multiplayer in Oyo (Ibadan) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_oyo",
+					"text": "Keep roaming Oyo State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

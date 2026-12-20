@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ondo_benin_ore_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Benin-Ore & Akure Interstate Motor Park inside Ondo State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Bola (Benin-Ore Park, Akure)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ẹ káàbọ̀! Akure & Benin-Ore Express Hub, Ondo State! Sunshine Express coaches connect you directly to Edo, Osun, Ekiti, Lagos, and every live state on the Nigeria Map. Where are you headed?",
+			"responses": [
+				{ "id": "travel_to_edo", "text": "Board the Akure → Edo (Benin City) Express →", "end": true },
+				{ "id": "travel_to_osun", "text": "Board the Akure → Osun (Osogbo) Coach →", "end": true },
+				{ "id": "travel_to_ekiti", "text": "Board the Akure → Ekiti (Ado-Ekiti) Shuttle →", "end": true },
+				{ "id": "travel_to_lagos", "text": "Board the Akure → Lagos Luxury Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_ondo", "text": "Stay and explore Idanre Hills & Oba Adesida Square.", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "adamawa_jimeta_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Jimeta Express Motor Park inside Adamawa State (Yola) Playground.",
+	"speakers": { "dispatcher": { "display_name": "Hamidu (Jimeta Park, Yola)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Jabbama! Jimeta Express Park, Yola! Adamawa Sunshine coaches depart directly to Gombe, Taraba, Borno, Bauchi, and all 37 live states across Nigeria. Where are you headed?",
+			"responses": [
+				{ "id": "travel_to_gombe", "text": "Board the Yola → Gombe Savannah Express →", "end": true },
+				{ "id": "travel_to_taraba", "text": "Board the Yola → Taraba (Jalingo) Coach →", "end": true },
+				{ "id": "travel_to_borno", "text": "Board the Yola → Borno (Maiduguri) Express →", "end": true },
+				{ "id": "travel_to_bauchi", "text": "Board the Yola → Bauchi Yankari Bus →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_adamawa", "text": "Stay and explore Yola, River Benue & Mandara Hills.", "end": true }
+			]
+		}
+	}
+}

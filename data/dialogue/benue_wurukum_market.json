@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "benue_wurukum_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Wurukum Market trader dialogue inside Benue State (Makurdi) Playground.",
+	"speakers": { "dooshima": { "display_name": "Dooshima (Wurukum Market, Makurdi)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "dooshima",
+			"text": "Msugh! Welcome to Makurdi — the Food Basket of the Nation beside the mighty River Benue! I have fresh Benue pounded yam with Okoho soup and sweet Makurdi orchard mangoes & oranges. What can I serve you?",
+			"responses": [
+				{ "id": "buy_benue_okoho", "text": "Order Pounded Yam & Benue Okoho Soup (₦450)", "end": true },
+				{ "id": "buy_benue_oranges", "text": "Buy Basket of Sweet Benue Oranges & Yams (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring River Benue Bridge — msugh, Dooshima!", "end": true }
+			]
+		}
+	}
+}

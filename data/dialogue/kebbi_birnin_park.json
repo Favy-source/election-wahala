@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kebbi_birnin_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Birnin Kebbi Motor Park inside Kebbi State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Bello (Birnin Kebbi Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Barka da zuwa Birnin Kebbi Park! Kebbi Equity Express coaches depart directly for Sokoto, Zamfara, Niger, and Kwara. Where are you travelling today?",
+			"responses": [
+				{ "id": "travel_to_sokoto", "text": "Board the Birnin Kebbi → Sokoto Express →", "end": true },
+				{ "id": "travel_to_zamfara", "text": "Board the Birnin Kebbi → Zamfara (Gusau) Bus →", "end": true },
+				{ "id": "travel_to_niger", "text": "Board the Birnin Kebbi → Niger (Minna) Coach →", "end": true },
+				{ "id": "travel_to_kwara", "text": "Board the Birnin Kebbi → Kwara (Ilorin) Express →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_kebbi", "text": "Stay and explore Argungu Waterfront & Birnin Kebbi.", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "osun_oja_oba_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oja Oba & Sacred Grove Arts Market dialogue inside Osun State (Osogbo) Playground.",
+	"speakers": {
+		"nike": {
+			"display_name": "Yeye Nike (Oja Oba, Osogbo)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "nike",
+			"text": "Ẹ káàbọ̀ sí Òṣogbo! Welcome to Osun — Land of Virtue and UNESCO Sacred Grove arts! I have hand-painted Osogbo Batik & Grove Art prints and steaming Pounded Yam with rich Egusi soup. What would you like?",
+			"responses": [
+				{
+					"id": "buy_osogbo_batik",
+					"text": "Buy hand-painted Osogbo Batik & Grove Art Print (₦500)",
+					"end": true
+				},
+				{
+					"id": "buy_iyan_egusi",
+					"text": "Order steaming Pounded Yam (Iyán) & Egusi Soup (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_osogbo_vibe",
+					"text": "How does Osun uphold Land of Virtue on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Oja Oba & Osun Grove Edge — ẹ ṣé, Yeye Nike!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "nike",
+			"text": "Omoluabi character is our compass! From Olaiya and Oke-Fia to Ile-Ife and Ilesa, Osun citizens arrive early, respect every neighbour in the queue, and watch every vote count transparently in broad daylight.",
+			"responses": [
+				{
+					"id": "buy_osogbo_batik",
+					"text": "True Omoluabi spirit — wrap that Osogbo Batik Print (₦500)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Ẹ ṣé, Yeye Nike! See you at Olaiya Square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

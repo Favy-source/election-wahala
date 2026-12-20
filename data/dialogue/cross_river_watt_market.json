@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "cross_river_watt_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Watt Market trader dialogue inside Cross River State (Calabar) Playground.",
+	"speakers": {
+		"ekaette": {
+			"display_name": "Ekaette (Watt Market, Calabar)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "ekaette",
+			"text": "Medi! Welcome to Calabar — The People's Paradise! Right from Carnival Boulevard down to Watt Market and the Marina Waterfront, I've got steaming Calabar Edikang Ikong with seafood and handmade Carnival Calabar beaded sashes. What would you like?",
+			"responses": [
+				{
+					"id": "buy_calabar_edikang",
+					"text": "Order authentic Calabar Edikang Ikong & Eba (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_carnival_sash",
+					"text": "Buy bespoke Carnival Calabar Beaded Sash (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_calabar_vibe",
+					"text": "How does Calabar celebrate civic pride on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Watt Market & Marina Waterfront — sosongo, Ekaette!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "ekaette",
+			"text": "Calabar is famous across Africa for peace, cleanliness, and warm smiles! From Marian Road to State Housing and the Marina, we keep our polling units calm, welcoming, and spotless through the evening count.",
+			"responses": [
+				{
+					"id": "buy_calabar_edikang",
+					"text": "True Paradise spirit — serve that Edikang Ikong (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Sosongo, Ekaette! See you at Carnival Square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

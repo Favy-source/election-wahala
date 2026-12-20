@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "katsina_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Katsina State polling venue desk (GRA & Kofar Marusa).",
+	"speakers": { "observer": { "display_name": "Lawal (Katsina Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Katsina's live polling venues! Katsina GRA Hall (PU 001, NE) and Kofar Marusa Square (PU 002, SE) are open for transparent voting. Ready for Story Election Day or Live Multiplayer in Katsina?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_katsina", "text": "Enter Live Multiplayer in Katsina →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Katsina State Playground", "end": true }
+			]
+		}
+	}
+}

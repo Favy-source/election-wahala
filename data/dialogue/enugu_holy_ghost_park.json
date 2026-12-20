@@ -1,0 +1,55 @@
+{
+	"schema_version": 1,
+	"conversation_id": "enugu_holy_ghost_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Holy Ghost Interstate Motor Park travel hub inside Enugu State (Coal City) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Chidi (Holy Ghost Motor Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Nnọọ! Holy Ghost Interstate Park, 042 Coal City! Coaches are boarding non-stop across Nigeria — Abia, Imo, FCT Abuja, Lagos, Rivers, Borno, and every live state on the 36-State + FCT map. Where are you headed today?",
+			"responses": [
+				{
+					"id": "travel_to_abia",
+					"text": "Board the Enugu → Abia (Umuahia / Aba) Express →",
+					"end": true
+				},
+				{
+					"id": "travel_to_imo",
+					"text": "Board the Enugu → Imo (Owerri) Heartland Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Enugu → FCT Abuja Executive Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Enugu → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_borno",
+					"text": "Board the Enugu → Borno (Maiduguri) North-East Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_enugu",
+					"text": "I'm staying to roam Okpara Square, Udi Hills horizon & Ogbete Market.",
+					"end": true
+				}
+			]
+		}
+	}
+}

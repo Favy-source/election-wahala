@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "plateau_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Plateau State multi-unit polling venue desk (Rayfield Civic Hall & Terminus/Bukuru Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Pam (Plateau Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Jos's live polling venues! Both Rayfield Civic Hall (PU 001, NE) and Terminus / Bukuru Square (PU 002, SE) are active in Plateau State. Ready to play the Story Election Day chapter or jump into Live Multiplayer in Jos?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_plateau",
+					"text": "Enter Live Multiplayer in Plateau (Jos) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_plateau",
+					"text": "Keep roaming Plateau State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -5,6 +5,7 @@ extends Node3D
 ## Primary School Gate, board/drop passengers, maintain passenger comfort, honk
 ## the danfo horn (Space), recover if stuck (R), and earn idempotent fictional ₦.
 
+const EnvTex := preload("res://scripts/world/environment_textures.gd")
 const MAIN_SLICE_PATH := "res://scenes/world/election_day_slice.tscn"
 
 const MAX_FORWARD_SPEED: float = 13.5
@@ -68,6 +69,7 @@ var _subtitle_timer: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_apply_corridor_art_polish()
 	var inner_col := _bus.get_node_or_null("DanfoVisual/Collision") as CollisionShape3D
 	if inner_col != null:
 		inner_col.disabled = true
@@ -79,6 +81,73 @@ func _ready() -> void:
 		get_tree().change_scene_to_file(MAIN_SLICE_PATH)
 	)
 	reset_shift()
+
+
+func _apply_corridor_art_polish() -> void:
+	EnvTex.apply_material_texture(($Ground/Mesh.mesh as PrimitiveMesh).material as StandardMaterial3D, &"soil", Color(0.50, 0.45, 0.37, 1.0), 0.3)
+	EnvTex.apply_material_texture(($AsphaltRoad.mesh as PrimitiveMesh).material as StandardMaterial3D, &"asphalt", Color(0.24, 0.25, 0.26, 1.0), 0.42)
+	EnvTex.apply_material_texture(($StreetScenery/ShopW1.mesh as PrimitiveMesh).material as StandardMaterial3D, &"plaster", Color(0.70, 0.64, 0.53, 1.0), 0.4)
+	EnvTex.apply_material_texture(($StreetScenery/ShopW2.mesh as PrimitiveMesh).material as StandardMaterial3D, &"plaster", Color(0.22, 0.44, 0.42, 1.0), 0.4)
+	EnvTex.apply_material_texture(($StreetScenery/ShopW3.mesh as PrimitiveMesh).material as StandardMaterial3D, &"plaster", Color(0.68, 0.50, 0.30, 1.0), 0.4)
+
+	var details := Node3D.new()
+	details.name = "CorridorFacadeDetails"
+	$StreetScenery.add_child(details)
+
+	var shutter_mat := StandardMaterial3D.new()
+	shutter_mat.albedo_color = Color(0.18, 0.25, 0.28, 1.0)
+	shutter_mat.roughness = 0.85
+
+	var zinc_mat := StandardMaterial3D.new()
+	EnvTex.apply_material_texture(zinc_mat, &"zinc_roof", Color(0.50, 0.53, 0.56, 1.0), 0.7)
+
+	# Add shutters, zinc awnings, and fictional community posters to roadside shops
+	var west_shops := [$StreetScenery/ShopW1, $StreetScenery/ShopW2, $StreetScenery/ShopW3]
+	var posters := [
+		["UNITY ROW PROVISIONS\nCOLD WATER & BREAD", Color(0.14, 0.44, 0.32, 1.0)],
+		["PEOPLE'S TOMORROW\nWARD 04 TOWN HALL", Color(0.76, 0.32, 0.16, 1.0)],
+		["CHECK YOUR POLLING UNIT\nPEACEFUL VOTE", Color(0.18, 0.34, 0.58, 1.0)],
+	]
+	for i: int in range(west_shops.size()):
+		var shop: Node3D = west_shops[i]
+		var s_pos := shop.position
+		var shutter := MeshInstance3D.new()
+		var sbox := BoxMesh.new()
+		sbox.size = Vector3(0.12, 2.2, 2.0)
+		sbox.material = shutter_mat
+		shutter.mesh = sbox
+		shutter.position = Vector3(s_pos.x + 2.82, 1.1, s_pos.z - 1.4)
+		details.add_child(shutter)
+
+		var awning := MeshInstance3D.new()
+		var abox := BoxMesh.new()
+		abox.size = Vector3(1.5, 0.1, 7.8)
+		abox.material = zinc_mat
+		awning.mesh = abox
+		awning.position = Vector3(s_pos.x + 3.4, 2.95, s_pos.z)
+		awning.rotation.z = -0.12
+		details.add_child(awning)
+
+		var board := MeshInstance3D.new()
+		var pbox := BoxMesh.new()
+		pbox.size = Vector3(0.06, 1.05, 2.2)
+		var pmat := StandardMaterial3D.new()
+		pmat.albedo_color = posters[i][1]
+		pmat.roughness = 0.88
+		pbox.material = pmat
+		board.mesh = pbox
+		board.position = Vector3(s_pos.x + 2.84, 2.05, s_pos.z + 1.8)
+		details.add_child(board)
+
+		var lbl := Label3D.new()
+		lbl.position = Vector3(s_pos.x + 2.92, 2.05, s_pos.z + 1.8)
+		lbl.rotation.y = PI * 0.5
+		lbl.text = String(posters[i][0])
+		lbl.font_size = 26
+		lbl.outline_size = 5
+		lbl.pixel_size = 0.0052
+		lbl.shaded = false
+		details.add_child(lbl)
 
 
 func reset_shift() -> void:

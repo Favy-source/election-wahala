@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kogi_felele_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Felele & Ganaja Interstate Motor Park inside Kogi State (Lokoja) Playground.",
+	"speakers": { "dispatcher": { "display_name": "Suleiman (Felele Park, Lokoja)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Welcome to Lokoja Crossroads — the gateway linking North and South Nigeria! Kogi Confluence coaches depart hourly to FCT Abuja, Edo, Kwara, Benue, and all 27 live states. Where are you bound?",
+			"responses": [
+				{ "id": "travel_to_abuja", "text": "Board the Lokoja → FCT Abuja Highway Express →", "end": true },
+				{ "id": "travel_to_edo", "text": "Board the Lokoja → Edo (Benin City) Coach →", "end": true },
+				{ "id": "travel_to_kwara", "text": "Board the Lokoja → Kwara (Ilorin) Express →", "end": true },
+				{ "id": "travel_to_benue", "text": "Board the Lokoja → Benue (Makurdi) Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_kogi", "text": "Stay and explore Lokoja Confluence & Mount Patti.", "end": true }
+			]
+		}
+	}
+}

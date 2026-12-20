@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "delta_ogbeogonogo_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ogbeogonogo Market trader dialogue inside Delta State (Asaba & Warri) Playground.",
+	"speakers": {
+		"ejiro": {
+			"display_name": "Ejiro (Ogbeogonogo Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "ejiro",
+			"text": "Miguo! Welcome to Delta State — The Big Heart! From Asaba's Ogbeogonogo Market along Nnebisi Road to Warri's lively waterfront, I've got steaming Banga soup with golden starch and freshly grilled Warri catfish with bole. What can I serve you?",
+			"responses": [
+				{
+					"id": "buy_banga_starch",
+					"text": "Order hot Delta Banga Soup & golden Starch (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_warri_catfish",
+					"text": "Order grilled Warri Catfish & spiced Bole (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_delta_vibe",
+					"text": "How does Delta's Big Heart show up on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Ogbeogonogo Market — miguo, Ejiro!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "ejiro",
+			"text": "Warri no dey carry last, and Asaba loves peaceful civic energy! Across Urhobo, Anioma, Ijaw, Itsekiri, and Isoko communities, we bring sharp wit, strong unity, and eagle eyes on every polling-unit tally sheet.",
+			"responses": [
+				{
+					"id": "buy_banga_starch",
+					"text": "Love that Big Heart unity — serve that Banga & Starch (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Miguo, Ejiro! See you by the River Niger Corridor.",
+					"end": true
+				}
+			]
+		}
+	}
+}

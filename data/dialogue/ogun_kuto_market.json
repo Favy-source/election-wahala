@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ogun_kuto_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kuto & Itoku Adire Market dialogue inside Ogun State (Abeokuta) Playground.",
+	"speakers": {
+		"funke": {
+			"display_name": "Iya Funke (Kuto & Itoku Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "funke",
+			"text": "Ẹ káàbọ̀ sí Abẹ́òkúta! Welcome beneath the shelter of Olumo Rock! My indigo Adire cloth is hand-dyed right here in Itoku, and my steaming Ofada rice with spicy green Ayamase stew is fresh in banana leaves. What would you like?",
+			"responses": [
+				{
+					"id": "buy_adire_cloth",
+					"text": "Buy hand-dyed Abeokuta Adire Indigo Scarf (₦500)",
+					"end": true
+				},
+				{
+					"id": "buy_ofada_rice",
+					"text": "Order hot Ofada Rice & green Ayamase stew (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_abeokuta_vibe",
+					"text": "How does Abeokuta come alive on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Kuto & Itoku Market — ẹ ṣé, Iya Funke!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "funke",
+			"text": "Just like Olumo Rock stood firm for the Egba people, Abeokuta voters stand steady from morning accreditation to dusk counting! From Oke-Mosan to Kuto, neighbours bring mats, share cold water, and guard the result sheet together.",
+			"responses": [
+				{
+					"id": "buy_adire_cloth",
+					"text": "Proud Egba heritage — wrap that Adire Indigo Scarf (₦500)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Ẹ ṣé, Iya Funke! See you at Abeokuta Civic Plaza.",
+					"end": true
+				}
+			]
+		}
+	}
+}

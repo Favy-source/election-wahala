@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "imo_relief_kitchen",
+	"content_status": "proposed",
+	"notes": "PROPOSED Relief Market kitchen host inside Imo State (Owerri) Playground.",
+	"speakers": {
+		"adaeze": {
+			"display_name": "Lolo Adaeze (Relief Market Kitchen)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "adaeze",
+			"text": "Nnoo! You cannot visit Owerri without tasting real Ofe Owerri or hot peppered Nkwobi! Hotel guests from New Owerri, students, and polling observers from Ikenegbu all stop right here. What can I serve you?",
+			"responses": [
+				{
+					"id": "buy_ofe_owerri",
+					"text": "Order Ofe Owerri & chilled Palm Wine (₦600)",
+					"end": true
+				},
+				{
+					"id": "buy_nkwobi_drink",
+					"text": "Order spicy Nkwobi & chilled drink (₦450)",
+					"end": true
+				},
+				{
+					"id": "ask_owerri_vibe",
+					"text": "How does election weekend feel here in Owerri?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just soaking in Relief Market — thank you, Lolo!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "adaeze",
+			"text": "Everyone knows Owerri loves hospitality and good music, but on election morning the palm boulevards turn serious! Neighbours queue early at Owerri Municipal and Ikenegbu Civic Hall, verify every sheet, and celebrate peacefully once results are pasted.",
+			"responses": [
+				{
+					"id": "buy_ofe_owerri",
+					"text": "That's the Eastern Heartland spirit — serve me Ofe Owerri (₦600)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Love that! See you at the polling unit, Lolo.",
+					"end": true
+				}
+			]
+		}
+	}
+}

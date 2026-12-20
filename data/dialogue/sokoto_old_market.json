@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "sokoto_old_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Sokoto Old & Central Market trader dialogue.",
+	"speakers": { "halima": { "display_name": "Hajiya Halima (Sokoto Old Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "halima",
+			"text": "Barka da zuwa Sokoto — Seat of the Caliphate! Browse our world-renowned Sokoto red goat leatherwork or enjoy warm golden Masa with spicy Sokoto Kilishi & Tsire!",
+			"responses": [
+				{ "id": "buy_sokoto_leather", "text": "Buy Handcrafted Sokoto Red Leather Satchel (₦550)", "end": true },
+				{ "id": "buy_sokoto_masa", "text": "Order Warm Sokoto Masa & Spiced Kilishi (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Caliphate Arches — nagode!", "end": true }
+			]
+		}
+	}
+}

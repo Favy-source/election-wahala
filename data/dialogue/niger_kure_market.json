@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "niger_kure_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kure Ultra-Modern Market trader dialogue inside Niger State (Minna) Playground.",
+	"speakers": { "zainab": { "display_name": "Zainab (Kure Market, Minna)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "zainab",
+			"text": "Barka da zuwa Minna! Welcome to Niger — the Power State watched over by iconic Zuma Rock! Taste our authentic Nupe & Gbagyi roasted kulikuli, spiced Minna kilishi, or chilled fura da nono!",
+			"responses": [
+				{ "id": "buy_minna_kilishi", "text": "Buy Spiced Minna Kilishi & Nupe Kulikuli (₦450)", "end": true },
+				{ "id": "buy_zuma_fura", "text": "Enjoy Chilled Fura da Nono & Shea Butter (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Zuma Rock & Bosso Road — nagode!", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "bayelsa_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Bayelsa State polling venue desk (New Yenagoa GRA & Swali Creek Square).",
+	"speakers": { "observer": { "display_name": "Douye (Bayelsa Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Yenagoa's live polling venues! Both New Yenagoa GRA Hall (PU 001, NE) and Swali Creek Square (PU 002, SE) are active today. Ready for Story Election Day or Live Multiplayer in Bayelsa?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_bayelsa", "text": "Enter Live Multiplayer in Bayelsa (Yenagoa) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Bayelsa State Playground", "end": true }
+			]
+		}
+	}
+}

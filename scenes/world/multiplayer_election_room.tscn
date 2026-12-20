@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/multiplayer_election_room.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://polling_unit.tscn" id="2_unit"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="3_audio"]
+
+[node name="MultiplayerElectionRoom" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="PollingUnit" parent="." instance=ExtResource("2_unit")]
+
+[node name="SpawnMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 9.5)
+
+[node name="RemoteAvatars" type="Node3D" parent="."]
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 20

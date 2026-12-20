@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/morning_after_aftermath.gd" id="1_root"]
+[ext_resource type="Script" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player_human_visual.tscn" id="3_pvis"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="4_npc"]
+[ext_resource type="PackedScene" path="res://scenes/props/lagos_danfo.tscn" id="5_danfo"]
+[ext_resource type="PackedScene" path="res://scenes/props/lagos_keke.tscn" id="6_keke"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="7_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="8_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/interaction_controller.tscn" id="9_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slice_ui.tscn" id="10_ui"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="11_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Ch5"]
+sky_top_color = Color(0.32, 0.60, 0.84, 1)
+sky_horizon_color = Color(0.92, 0.88, 0.78, 1)
+ground_bottom_color = Color(0.42, 0.36, 0.28, 1)
+ground_horizon_color = Color(0.92, 0.88, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky_Ch5"]
+sky_material = SubResource("SkyMat_Ch5")
+
+[sub_resource type="Environment" id="Env_Ch5"]
+background_mode = 2
+sky = SubResource("Sky_Ch5")
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.88, 0.90, 1)
+ambient_light_energy = 0.70
+
+[sub_resource type="StandardMaterial3D" id="Mat_Soil"]
+albedo_color = Color(0.50, 0.45, 0.37, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Asphalt"]
+albedo_color = Color(0.24, 0.25, 0.26, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_Plaster"]
+albedo_color = Color(0.72, 0.67, 0.58, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_ShopTeal"]
+albedo_color = Color(0.22, 0.46, 0.44, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Zinc"]
+albedo_color = Color(0.50, 0.52, 0.55, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.42, 0.28, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Paper"]
+albedo_color = Color(0.93, 0.91, 0.85, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Radio"]
+albedo_color = Color(0.16, 0.18, 0.20, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cooler"]
+albedo_color = Color(0.16, 0.42, 0.74, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_PhoneGlow"]
+albedo_color = Color(0.36, 0.86, 0.64, 1)
+emission_enabled = true
+emission = Color(0.36, 0.86, 0.64, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_Door"]
+albedo_color = Color(0.20, 0.26, 0.30, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(38, 0.4, 44)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Mat_Soil")
+size = Vector3(38, 0.4, 44)
+
+[sub_resource type="BoxMesh" id="RoadMesh"]
+material = SubResource("Mat_Asphalt")
+size = Vector3(8.5, 0.04, 42)
+
+[sub_resource type="BoxMesh" id="HomeMesh"]
+material = SubResource("Mat_Plaster")
+size = Vector3(5.2, 3.6, 7.6)
+
+[sub_resource type="BoxShape3D" id="HomeShape"]
+size = Vector3(5.2, 3.6, 7.6)
+
+[sub_resource type="BoxMesh" id="RoofMesh"]
+material = SubResource("Mat_Zinc")
+size = Vector3(2.2, 0.12, 7.4)
+
+[sub_resource type="BoxMesh" id="ShopMesh"]
+material = SubResource("Mat_ShopTeal")
+size = Vector3(4.8, 3.3, 6.2)
+
+[sub_resource type="BoxShape3D" id="ShopShape"]
+size = Vector3(4.8, 3.3, 6.2)
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+material = SubResource("Mat_Door")
+size = Vector3(0.1, 2.1, 1.3)
+
+[sub_resource type="BoxMesh" id="NewsTableMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(1.1, 0.82, 2.6)
+
+[sub_resource type="BoxShape3D" id="NewsTableShape"]
+size = Vector3(1.1, 0.82, 2.6)
+
+[sub_resource type="BoxMesh" id="PaperStackMesh"]
+material = SubResource("Mat_Paper")
+size = Vector3(0.45, 0.14, 0.36)
+
+[sub_resource type="BoxMesh" id="RadioMesh"]
+material = SubResource("Mat_Radio")
+size = Vector3(0.32, 0.24, 0.18)
+
+[sub_resource type="BoxMesh" id="BenchMesh"]
+material = SubResource("Mat_Wood")
+size = Vector3(0.85, 0.72, 1.3)
+
+[sub_resource type="BoxMesh" id="PhoneMesh"]
+material = SubResource("Mat_PhoneGlow")
+size = Vector3(0.16, 0.03, 0.28)
+
+[sub_resource type="BoxMesh" id="CoolerMesh"]
+material = SubResource("Mat_Cooler")
+size = Vector3(0.58, 0.44, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoundaryNS"]
+size = Vector3(34, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoundaryEW"]
+size = Vector3(0.6, 3, 40)
+
+[node name="MorningAfterAftermath" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Ch5")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 12, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.12
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.2, -1)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="AsphaltRoad" type="MeshInstance3D" parent="."]
+position = Vector3(5.6, 0.02, -1)
+mesh = SubResource("RoadMesh")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="North" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(2, 1.5, -15)
+shape = SubResource("BoundaryNS")
+
+[node name="South" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(2, 1.5, 13.5)
+shape = SubResource("BoundaryNS")
+
+[node name="West" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(-9.5, 1.5, -1)
+shape = SubResource("BoundaryEW")
+
+[node name="East" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(12.2, 1.5, -1)
+shape = SubResource("BoundaryEW")
+
+[node name="HomeBlock" type="StaticBody3D" parent="."]
+position = Vector3(-5.8, 1.8, 7.0)
+
+[node name="Collision" type="CollisionShape3D" parent="HomeBlock"]
+shape = SubResource("HomeShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HomeBlock"]
+mesh = SubResource("HomeMesh")
+
+[node name="HomeDoor" type="MeshInstance3D" parent="HomeBlock"]
+position = Vector3(2.62, -0.75, 0.8)
+mesh = SubResource("DoorMesh")
+
+[node name="VerandaRoof" type="MeshInstance3D" parent="HomeBlock"]
+position = Vector3(3.5, 1.25, 0)
+rotation = Vector3(0, 0, -0.08)
+mesh = SubResource("RoofMesh")
+
+[node name="DoorstepCall" type="Node3D" parent="."]
+position = Vector3(-2.4, 0, 5.4)
+
+[node name="Bench" type="MeshInstance3D" parent="DoorstepCall"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("BenchMesh")
+
+[node name="Phone" type="MeshInstance3D" parent="DoorstepCall"]
+position = Vector3(0, 0.74, 0)
+mesh = SubResource("PhoneMesh")
+
+[node name="DaraCallTarget" type="Node3D" parent="DoorstepCall"]
+script = ExtResource("7_target")
+target_id = &"ch5_dara_epilogue_call"
+conversation_id = &"ch5_dara_epilogue_call"
+display_name = "Call Dara (Complete Your Story)"
+interaction_offset = Vector3(0, 1.0, 0)
+
+[node name="BisiShop" type="StaticBody3D" parent="."]
+position = Vector3(-5.5, 1.65, -1.6)
+
+[node name="Collision" type="CollisionShape3D" parent="BisiShop"]
+shape = SubResource("ShopShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="BisiShop"]
+mesh = SubResource("ShopMesh")
+
+[node name="ShopDoor" type="MeshInstance3D" parent="BisiShop"]
+position = Vector3(2.42, -0.6, -0.6)
+mesh = SubResource("DoorMesh")
+
+[node name="ShopSign" type="Label3D" parent="BisiShop"]
+position = Vector3(2.45, 0.95, 0)
+rotation = Vector3(0, 1.5708, 0)
+font_size = 34
+outline_size = 6
+pixel_size = 0.006
+text = "BISI TAILORING STUDIO (OPEN)"
+shaded = false
+
+[node name="Cooler" type="MeshInstance3D" parent="BisiShop"]
+position = Vector3(3.1, -1.43, 0.6)
+mesh = SubResource("CoolerMesh")
+
+[node name="NewsStand" type="StaticBody3D" parent="."]
+position = Vector3(-1.4, 0.41, -7.8)
+
+[node name="Collision" type="CollisionShape3D" parent="NewsStand"]
+shape = SubResource("NewsTableShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="NewsStand"]
+mesh = SubResource("NewsTableMesh")
+
+[node name="Papers1" type="MeshInstance3D" parent="NewsStand"]
+position = Vector3(0, 0.48, -0.6)
+mesh = SubResource("PaperStackMesh")
+
+[node name="Papers2" type="MeshInstance3D" parent="NewsStand"]
+position = Vector3(0, 0.48, 0.1)
+mesh = SubResource("PaperStackMesh")
+
+[node name="Radio" type="MeshInstance3D" parent="NewsStand"]
+position = Vector3(0, 0.53, 0.85)
+mesh = SubResource("RadioMesh")
+
+[node name="StandSign" type="Label3D" parent="NewsStand"]
+position = Vector3(0, 1.38, 0)
+billboard = 1
+font_size = 28
+outline_size = 6
+pixel_size = 0.0052
+text = "BABA MUSA NEWS & RADIO\n('THE LAGOS PULSE')"
+shaded = false
+
+[node name="LagosDanfo" parent="." instance=ExtResource("5_danfo")]
+position = Vector3(6.2, 0, 3.6)
+
+[node name="LagosKeke" parent="." instance=ExtResource("6_keke")]
+position = Vector3(1.6, 0, -2.0)
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="BabaMusa" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(-0.2, 0, -7.8)
+npc_id = &"baba_musa"
+display_name = "Baba Musa (News & Radio)"
+role_subtitle = "The Lagos Pulse Stand"
+default_conversation_id = &"ch5_news_stand"
+shirt_color = Color(0.68, 0.56, 0.34, 1)
+accent_color = Color(0.92, 0.78, 0.30, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"fila"
+eyewear = &"glasses"
+initial_facing_yaw = 1.57
+
+[node name="BisiShop" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(-1.8, 0, -1.5)
+npc_id = &"bisi_ch5"
+display_name = "Bisi (Morning After)"
+role_subtitle = "Reopened Tailoring Studio"
+default_conversation_id = &"ch5_bisi_morning_after"
+shirt_color = Color(0.76, 0.32, 0.24, 1)
+accent_color = Color(0.95, 0.78, 0.26, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+initial_facing_yaw = 1.57
+
+[node name="ChidiDanfo" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(3.3, 0, 3.8)
+npc_id = &"chidi_ch5"
+display_name = "Chidi (Monday Hustle)"
+role_subtitle = "Mr. Sanni's Danfo"
+default_conversation_id = &"ch5_chidi_back_to_work"
+shirt_color = Color(0.90, 0.72, 0.16, 1)
+trousers_color = Color(0.18, 0.24, 0.34, 1)
+headwear = &"cap"
+initial_facing_yaw = -1.57
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(-1.4, 1.0, 7.2)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="CharacterVisual" parent="Player" instance=ExtResource("3_pvis")]
+position = Vector3(0, -1, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+spring_length = 4.5
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("11_audio")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="DialoguePanel" parent="DialogueLayer" instance=ExtResource("8_dialogue")]
+
+[node name="InteractionController" parent="." instance=ExtResource("9_interaction")]
+player_path = NodePath("../Player")
+camera_path = NodePath("../Player/CameraPivot/SpringArm3D/Camera3D")
+dialogue_panel_path = NodePath("../DialogueLayer/DialoguePanel")
+facing_bias = 0.65
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="SliceUI" parent="UILayer" instance=ExtResource("10_ui")]

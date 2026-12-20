@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kebbi_central_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Birnin Kebbi Central Market trader dialogue inside Kebbi State Playground.",
+	"speakers": { "fatima": { "display_name": "Fatima (Birnin Kebbi Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "fatima",
+			"text": "Barka da zuwa Birnin Kebbi — Land of Equity & home of the world-famous Argungu Fishing Festival! Enjoy our grilled Argungu river catch or famous Kebbi Lake Rice with spiced pepper sauce!",
+			"responses": [
+				{ "id": "buy_argungu_fish", "text": "Order Grilled Argungu Festival Fish (₦500)", "end": true },
+				{ "id": "buy_kebbi_rice", "text": "Buy Kebbi Lake Rice & Zuru Spice Pack (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Argungu Waterfront — nagode!", "end": true }
+			]
+		}
+	}
+}

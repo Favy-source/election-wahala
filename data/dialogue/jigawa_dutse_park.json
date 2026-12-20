@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "jigawa_dutse_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Dutse Express Motor Park inside Jigawa State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Garba (Dutse Park, Jigawa)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Sannu! Dutse Express Park — linking Jigawa to Kano, Katsina, Borno, and FCT Abuja! Jigawa New World coaches run smooth and fast. Where are you headed?",
+			"responses": [
+				{ "id": "travel_to_kano", "text": "Board the Dutse → Kano Express →", "end": true },
+				{ "id": "travel_to_katsina", "text": "Board the Dutse → Katsina Coach →", "end": true },
+				{ "id": "travel_to_borno", "text": "Board the Dutse → Borno (Maiduguri) Express →", "end": true },
+				{ "id": "travel_to_abuja", "text": "Board the Dutse → FCT Abuja Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_jigawa", "text": "Stay and explore Dutse Rocks & Shuwarin Market.", "end": true }
+			]
+		}
+	}
+}

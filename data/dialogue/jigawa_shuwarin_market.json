@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "jigawa_shuwarin_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Shuwarin & Dutse Market trader dialogue inside Jigawa State Playground.",
+	"speakers": { "maryam": { "display_name": "Maryam (Shuwarin Market, Dutse)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "maryam",
+			"text": "Sannu da zuwa Dutse! Welcome to Jigawa — The New World framed by our ancient granite rock outcrops! Try freshly harvested Hadejia rice & grilled suya, or sweet Jigawa hibiscus Zobo & dates!",
+			"responses": [
+				{ "id": "buy_jigawa_rice", "text": "Order Hadejia Rice & Spiced Suya (₦450)", "end": true },
+				{ "id": "buy_jigawa_zobo", "text": "Buy Sweet Jigawa Dates & Chilled Zobo (₦350)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Dutse Rock Outcrops — nagode!", "end": true }
+			]
+		}
+	}
+}

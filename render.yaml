@@ -1,0 +1,15 @@
+# Render Blueprint — One-Click Cloud Deployment for Election Wahala Backend
+# Connect your GitHub repo on https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: election-wahala-cloud
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: EW_HOST
+        value: 0.0.0.0
+      - key: EW_DB_PATH
+        value: /tmp/election_wahala_cloud.db

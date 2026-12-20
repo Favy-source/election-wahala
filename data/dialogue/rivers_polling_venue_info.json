@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "rivers_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Rivers State multi-unit polling venue desk (GRA Phase 2 & Diobu / Mile 1).",
+	"speakers": {
+		"observer": {
+			"display_name": "Boma (Rivers Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Port Harcourt's live polling corridor! Both GRA Phase 2 Civic Hall (PU 001, NE) and Diobu / Mile 1 Square (PU 002, SE) are active across Rivers State. Want to launch the Story Election Day chapter or connect with real human players in Multiplayer?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_rivers",
+					"text": "Enter Live Online / LAN Multiplayer World (Voice & Avatars) →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_rivers",
+					"text": "Keep roaming Rivers State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

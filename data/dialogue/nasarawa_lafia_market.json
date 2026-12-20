@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "nasarawa_lafia_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Lafia & Mararaba Market trader dialogue inside Nasarawa State Playground.",
+	"speakers": { "hauwa": { "display_name": "Hauwa (Lafia Modern Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "hauwa",
+			"text": "Sannu da zuwa Lafia! Welcome to Nasarawa — the Home of Solid Minerals beneath the majestic Eggon Hills! Try our steaming Tuwo Shinkafa & Miyan Kuka or crispy Nasarawa sesame & groundnut treats!",
+			"responses": [
+				{ "id": "buy_lafia_tuwo", "text": "Order Lafia Tuwo Shinkafa & Miyan Kuka (₦450)", "end": true },
+				{ "id": "buy_nasarawa_sesame", "text": "Buy Spiced Nasarawa Sesame & Groundnuts (₦350)", "end": true },
+				{ "id": "leave_stall", "text": "Just browsing Lafia & Mararaba Strip — nagode!", "end": true }
+			]
+		}
+	}
+}

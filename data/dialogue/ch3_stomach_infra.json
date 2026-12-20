@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch3_stomach_infra",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 3 'stomach infrastructure' handout dilemma at the Ward 04 Town Hall.",
+	"speakers": {
+		"tunde": {
+			"display_name": "Tunde 'Chairman' (Campaign Gift Stand)"
+		}
+	},
+	"start_node": "pitch",
+	"nodes": {
+		"pitch": {
+			"speaker": "tunde",
+			"text": "My person! Before the speeches start, collect your small package — branded nylon of rice plus ₦2,000 'transport money'. Just remember our big poster tomorrow morning, abi?",
+			"responses": [
+				{
+					"id": "refuse_handout",
+					"text": "Keep the money and rice — my vote isn't for sale.",
+					"next": "refused"
+				},
+				{
+					"id": "chop_and_clean_mouth",
+					"text": "Take the ₦2,000 ('chop and clean mouth') — my ballot inside the booth stays strictly my own.",
+					"next": "took_money"
+				},
+				{
+					"id": "press_on_drainage",
+					"text": "Instead of sharing nylon bags, when are they fixing the broken drainage crossing on Unity Row?",
+					"next": "pressed"
+				}
+			]
+		},
+		"refused": {
+			"speaker": "tunde",
+			"text": "Ah, strong head! Fair enough — plenty of people are still lining up behind you. Enjoy the Town Hall.",
+			"responses": [
+				{
+					"id": "close_refused",
+					"text": "I'll listen to the speeches myself.",
+					"end": true
+				}
+			]
+		},
+		"took_money": {
+			"speaker": "tunde",
+			"text": "Correct! Pocket it sharply. Nobody will look over your shoulder in the booth anyway — just remember who remembered you today!",
+			"responses": [
+				{
+					"id": "close_took",
+					"text": "My vote is still my secret.",
+					"end": true
+				}
+			]
+		},
+		"pressed": {
+			"speaker": "tunde",
+			"text": "Haba, don't shout near the speakers! I'm only sharing welfare packs — take your drainage question straight to Mrs. Okafor's microphone over there!",
+			"responses": [
+				{
+					"id": "close_pressed",
+					"text": "I will — right at the Town Hall podium.",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch2_queue_wait",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 2 ordered queue social encounter (Story Bible C2-02).",
+	"speakers": {
+		"queue_neighbour": {
+			"display_name": "Bola (Waiting in PVC Queue)"
+		}
+	},
+	"start_node": "line_chat",
+	"nodes": {
+		"line_chat": {
+			"speaker": "queue_neighbour",
+			"text": "Ah, welcome to the queue! This is my second trip here — last week the portal said 'Pending' after I already paid transport. At least today Desk 1 is moving steadily.",
+			"responses": [
+				{
+					"id": "advance_queue_patiently",
+					"text": "Swap stories and move forward as Mrs. Akinola calls the next batch.",
+					"next": "line_moves"
+				},
+				{
+					"id": "help_elderly_spot",
+					"text": "Hold shade for the elderly voter behind you while the line steps up.",
+					"next": "line_moves_kind"
+				}
+			]
+		},
+		"line_moves": {
+			"speaker": "queue_neighbour",
+			"text": "Look — the people ahead just finished! You're right at the front of Desk 1 now. Go meet Mrs. Akinola!",
+			"responses": [
+				{
+					"id": "queue_ready",
+					"text": "Finally! Thanks, Bola.",
+					"end": true
+				}
+			]
+		},
+		"line_moves_kind": {
+			"speaker": "queue_neighbour",
+			"text": "God bless you for that — small patience keeps this line civil. Look, Mrs. Akinola is waving you forward to Desk 1 now!",
+			"responses": [
+				{
+					"id": "queue_ready",
+					"text": "Heading to Desk 1 now!",
+					"end": true
+				}
+			]
+		}
+	}
+}

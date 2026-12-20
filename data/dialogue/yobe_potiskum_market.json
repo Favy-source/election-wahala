@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "yobe_potiskum_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Damaturu & Potiskum Market trader dialogue inside Yobe State Playground.",
+	"speakers": { "kaltum": { "display_name": "Ya Kaltum (Damaturu & Potiskum Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "kaltum",
+			"text": "Wushe wushe! Welcome to Damaturu — Yobe, Pride of the Sahel & State #37 completing ALL 36 States + FCT Abuja! Taste our finest Yobe sesame & sweet Sahel dates, or enjoy chilled Fura da Nono & spiced suya!",
+			"responses": [
+				{ "id": "buy_yobe_dates", "text": "Buy Yobe Sweet Sahel Dates & Gum Arabic Pack (₦400)", "end": true },
+				{ "id": "buy_potiskum_suya", "text": "Order Potiskum Spiced Suya & Chilled Fura (₦450)", "end": true },
+				{ "id": "leave_stall", "text": "Celebrating 37 / 37 All of Nigeria Live — nagode!", "end": true }
+			]
+		}
+	}
+}

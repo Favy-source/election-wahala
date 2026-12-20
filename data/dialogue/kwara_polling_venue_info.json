@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kwara_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kwara State multi-unit polling venue desk (GRA Fate Road & Oja Oba / Taiwo Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Yusuf (Kwara Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Ilorin's live polling venues! Both GRA Fate Road Civic Hall (PU 001, NE) and Oja Oba / Taiwo Square (PU 002, SE) are active in Kwara State. Play the Story Election Day chapter or jump into Live Multiplayer in Ilorin?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_kwara",
+					"text": "Enter Live Multiplayer in Kwara (Ilorin) — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_kwara",
+					"text": "Keep roaming Kwara State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

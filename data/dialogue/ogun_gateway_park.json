@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ogun_gateway_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Gateway Interstate Motor Park travel hub inside Ogun State (Abeokuta) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Tunde (Gateway Motor Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ẹ káàbọ̀! Gateway Motor Park, Abeokuta — Ogun State! Express buses and rail-link shuttles leave non-stop to Lagos, Oyo (Ibadan), Anambra, FCT Abuja, and every live state on the Nigeria World Map. Where are you headed?",
+			"responses": [
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Abeokuta → Lagos Express Bus →",
+					"end": true
+				},
+				{
+					"id": "travel_to_oyo",
+					"text": "Board the Abeokuta → Oyo (Ibadan) Shuttle →",
+					"end": true
+				},
+				{
+					"id": "travel_to_anambra",
+					"text": "Board the Abeokuta → Anambra (Onitsha) Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Abeokuta → FCT Abuja Executive Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_ogun",
+					"text": "I'm staying to explore Olumo Rock, Kuto Market & Abeokuta Civic Plaza.",
+					"end": true
+				}
+			]
+		}
+	}
+}

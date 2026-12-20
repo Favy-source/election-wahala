@@ -6,6 +6,10 @@ extends Control
 signal start_new_game_requested
 signal continue_game_requested
 signal danfo_shift_requested
+signal multiplayer_room_requested
+signal nigeria_map_requested
+signal chapter_jump_requested(chapter_id: StringName)
+signal continue_chapter5_requested
 signal resume_requested
 signal save_requested
 signal restart_requested
@@ -14,6 +18,7 @@ signal overlay_state_changed(any_overlay_open: bool)
 signal settings_changed(sensitivity: float, volume: float, subtitles: bool)
 
 const GameStateScript := preload("res://scripts/story/game_state.gd")
+const NigeriaCatalog := preload("res://scripts/world/nigeria_states_catalog.gd")
 
 enum Mode { TITLE, GAMEPLAY, JOURNAL, PAUSE, EPILOGUE }
 
@@ -56,6 +61,21 @@ func _ready() -> void:
 	%NewGameButton.pressed.connect(func() -> void: start_new_game_requested.emit())
 	_continue_button.pressed.connect(func() -> void: continue_game_requested.emit())
 	%DanfoShiftButton.pressed.connect(func() -> void: danfo_shift_requested.emit())
+	if has_node("%MultiplayerRoomButton"):
+		%MultiplayerRoomButton.pressed.connect(func() -> void: multiplayer_room_requested.emit())
+	if has_node("%NigeriaMapButton"):
+		var live_cnt := NigeriaCatalog.get_live_states().size()
+		%NigeriaMapButton.text = "Nigeria World Map (36 States + FCT — %d / 37 Live!)" % live_cnt
+		%NigeriaMapButton.pressed.connect(func() -> void: nigeria_map_requested.emit())
+	if has_node("%ChapterSelectButton") and has_node("%ChapterSelectGrid"):
+		%ChapterSelectButton.pressed.connect(func() -> void: %ChapterSelectGrid.visible = not %ChapterSelectGrid.visible)
+		%JumpCh1Button.pressed.connect(func() -> void: chapter_jump_requested.emit(&"ch1"))
+		%JumpCh2Button.pressed.connect(func() -> void: chapter_jump_requested.emit(&"ch2"))
+		%JumpCh3Button.pressed.connect(func() -> void: chapter_jump_requested.emit(&"ch3"))
+		%JumpUnityButton.pressed.connect(func() -> void: chapter_jump_requested.emit(&"unity"))
+		%JumpUnit001Button.pressed.connect(func() -> void: chapter_jump_requested.emit(&"unit001"))
+		if has_node("%JumpCh5Button"):
+			%JumpCh5Button.pressed.connect(func() -> void: chapter_jump_requested.emit(&"ch5"))
 	%ControlsButton.pressed.connect(func() -> void: _controls_hint.visible = not _controls_hint.visible)
 	%TitleQuitButton.pressed.connect(func() -> void: quit_requested.emit())
 
@@ -73,6 +93,10 @@ func _ready() -> void:
 	_volume_slider.value_changed.connect(_emit_settings)
 	_subtitles_check.toggled.connect(func(_v: bool) -> void: _emit_settings(0.0))
 
+	if has_node("%ContinueCh5Button"):
+		%ContinueCh5Button.pressed.connect(func() -> void: continue_chapter5_requested.emit())
+	if has_node("%ContinueMultiplayerButton"):
+		%ContinueMultiplayerButton.pressed.connect(func() -> void: multiplayer_room_requested.emit())
 	%PlayAgainButton.pressed.connect(func() -> void: restart_requested.emit())
 	%EpilogueQuitButton.pressed.connect(func() -> void: quit_requested.emit())
 
@@ -95,6 +119,16 @@ func bind_state(game_state: ElectionGameState) -> void:
 func set_continue_available(available: bool) -> void:
 	if _continue_button != null:
 		_continue_button.disabled = not available
+
+
+func set_continue_chapter5_visible(vis: bool) -> void:
+	if has_node("%ContinueCh5Button"):
+		%ContinueCh5Button.visible = vis
+
+
+func set_continue_multiplayer_visible(vis: bool) -> void:
+	if has_node("%ContinueMultiplayerButton"):
+		%ContinueMultiplayerButton.visible = vis
 
 
 func get_mode() -> Mode:

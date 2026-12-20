@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "abuja_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED FCT Abuja multi-unit polling venue desk (Wuse Zone 3 & Garki Area 11).",
+	"speakers": {
+		"observer": {
+			"display_name": "FCT Civic Observer (Abuja)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to this FCT Abuja polling venue! Both Wuse Zone 3 Community Centre (NE) and Garki Area 11 Civic Pavilion (SE) are live across the capital. Want to step into the Story Election Day chapter or meet real human players in the Multiplayer World?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_abuja",
+					"text": "Enter Live Online / LAN Multiplayer World (Voice & Avatars) →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_abuja",
+					"text": "Keep roaming FCT Abuja Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

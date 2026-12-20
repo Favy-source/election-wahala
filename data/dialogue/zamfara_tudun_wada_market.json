@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "zamfara_tudun_wada_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Tudun Wada & Gusau Market trader dialogue inside Zamfara State Playground.",
+	"speakers": { "binta": { "display_name": "Binta (Tudun Wada Market, Gusau)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "binta",
+			"text": "Sannu da zuwa Gusau! Welcome to Zamfara — Farming is Our Pride beneath Kwatarkwashi Rock! Enjoy our crunchy Gusau roasted groundnuts & kulikuli or piping-hot spiced suya & fura!",
+			"responses": [
+				{ "id": "buy_gusau_kulikuli", "text": "Buy Gusau Roasted Groundnuts & Kulikuli (₦400)", "end": true },
+				{ "id": "buy_zamfara_suya", "text": "Order Gusau Spiced Suya & Chilled Fura (₦450)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Kwatarkwashi Rock & Gusau — nagode!", "end": true }
+			]
+		}
+	}
+}

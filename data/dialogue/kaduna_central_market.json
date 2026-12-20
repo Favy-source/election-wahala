@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kaduna_central_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kaduna Central Market trader dialogue inside Kaduna State Playground.",
+	"speakers": {
+		"amina": {
+			"display_name": "Hajiya Amina (Kaduna Central Market)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "amina",
+			"text": "Sannu da zuwa Kaduna — Centre of Learning! Right off Ahmadu Bello Way, our Central Market is famous for spicy Kaduna Kilishi, hot Masa, and Zaria embroidered caps. What would you like today?",
+			"responses": [
+				{
+					"id": "buy_kaduna_kilishi",
+					"text": "Order spicy Kaduna Kilishi & hot Masa (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_zaria_cap",
+					"text": "Buy hand-embroidered Zaria Cap & Atampa swatch (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_kaduna_vibe",
+					"text": "How does Kaduna unite on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Kaduna Central Market — nagode, Hajiya Amina!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "amina",
+			"text": "Kaduna is home to students, artisans, and families from every corner of Nigeria! Along Barnawa, Kawo, and Ahmadu Bello Way, neighbours read the guidelines carefully, respect the queue, and verify every tally sheet together.",
+			"responses": [
+				{
+					"id": "buy_kaduna_kilishi",
+					"text": "True Centre of Learning spirit — pack that Kilishi & Masa (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Nagode, Hajiya Amina! See you at Murtala Square.",
+					"end": true
+				}
+			]
+		}
+	}
+}

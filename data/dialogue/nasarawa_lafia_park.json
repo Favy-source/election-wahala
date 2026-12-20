@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "nasarawa_lafia_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Lafia & Keffi Interstate Motor Park inside Nasarawa State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Musa (Lafia Interstate Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Sannu! Lafia Interstate Hub — gateway between Abuja, Plateau, and Benue! Nasarawa Minerals Express buses run nonstop to FCT Abuja, Plateau (Jos), Benue (Makurdi), and Kaduna. Where to?",
+			"responses": [
+				{ "id": "travel_to_abuja", "text": "Board the Lafia → FCT Abuja Shuttle →", "end": true },
+				{ "id": "travel_to_plateau", "text": "Board the Lafia → Plateau (Jos) Coach →", "end": true },
+				{ "id": "travel_to_benue", "text": "Board the Lafia → Benue (Makurdi) Express →", "end": true },
+				{ "id": "travel_to_kaduna", "text": "Board the Lafia → Kaduna Highway Bus →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_nasarawa", "text": "Stay and explore Lafia & Eggon Hills.", "end": true }
+			]
+		}
+	}
+}

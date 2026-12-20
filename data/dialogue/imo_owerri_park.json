@@ -1,0 +1,45 @@
+{
+	"schema_version": 1,
+	"conversation_id": "imo_owerri_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Owerri Interstate Motor Park travel hub inside Imo State Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Oga Chinedu (Owerri Motor Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Welcome to Owerri Interstate Park — Eastern Heartland! Heartland Express coaches are boarding right now for Abia (Aba/Umuahia), FCT Abuja, and Lagos, with Rivers (Port Harcourt), Kano, and all 36 States + FCT on our national route board.",
+			"responses": [
+				{
+					"id": "travel_to_abia",
+					"text": "Board the Owerri → Abia (Aba / Umuahia) Shuttle →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Owerri → FCT Abuja Express Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Owerri → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_imo",
+					"text": "I'm staying to enjoy Owerri's hospitality, Assumpta Square, and Relief Market.",
+					"end": true
+				}
+			]
+		}
+	}
+}

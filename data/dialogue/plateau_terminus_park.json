@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "plateau_terminus_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Terminus / Bukuru Interstate Motor Park travel hub inside Plateau State (Jos) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Dachung (Terminus Park, Jos)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Welcome to Terminus & Bukuru Interstate Hub, Jos! Plateau Riders coaches climb out of the granite highlands straight to FCT Abuja, Kaduna, Borno (Maiduguri), Lagos, and every live state on the 36-State + FCT Nigeria Map. Where to?",
+			"responses": [
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Jos → FCT Abuja Highland Express →",
+					"end": true
+				},
+				{
+					"id": "travel_to_kaduna",
+					"text": "Board the Jos → Kaduna Express Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_borno",
+					"text": "Board the Jos → Borno (Maiduguri) North-East Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Jos → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_plateau",
+					"text": "I'm staying to explore Shere Hills, Jos Civic Square & Terminus Market.",
+					"end": true
+				}
+			]
+		}
+	}
+}

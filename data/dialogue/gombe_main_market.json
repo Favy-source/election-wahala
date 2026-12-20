@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "gombe_main_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Gombe Main & Pantami Market trader dialogue.",
+	"speakers": { "lami": { "display_name": "Lami (Gombe Main Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "lami",
+			"text": "Sannu da zuwa Gombe — the Jewel in the Savannah beneath Tangale Peak! Enjoy our crisp Gombe roasted groundnuts & spiced suya, or refresh yourself with chilled Kunu Aya (tigernut drink)!",
+			"responses": [
+				{ "id": "buy_gombe_kunu", "text": "Enjoy Chilled Gombe Kunu Aya & Roasted Nuts (₦400)", "end": true },
+				{ "id": "buy_tangale_suya", "text": "Order Tangale Spiced Suya & Warm Masa (₦450)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Tangale Peak & Jewel Plaza — nagode!", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "yobe_damaturu_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Damaturu Express Motor Park inside Yobe State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Bukar (Damaturu Park, Yobe)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Wushe wushe! Damaturu Express Park — ALL 37 NIGERIAN PLAYGROUNDS ARE NOW 100% LIVE! Yobe Line Sahel coaches connect you to Borno, Gombe, Bauchi, Jigawa, and every state from Lagos to Maiduguri!",
+			"responses": [
+				{ "id": "travel_to_borno", "text": "Board the Damaturu → Borno (Maiduguri) Express →", "end": true },
+				{ "id": "travel_to_gombe", "text": "Board the Damaturu → Gombe Savannah Coach →", "end": true },
+				{ "id": "travel_to_bauchi", "text": "Board the Damaturu → Bauchi Express →", "end": true },
+				{ "id": "travel_to_jigawa", "text": "Board the Damaturu → Jigawa (Dutse) Bus →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the COMPLETE 37 / 37 Nigeria World Map →", "end": true },
+				{ "id": "stay_in_yobe", "text": "Stay and explore Damaturu & the Sahel Golden Dunes.", "end": true }
+			]
+		}
+	}
+}

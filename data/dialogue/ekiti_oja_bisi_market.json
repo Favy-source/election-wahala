@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ekiti_oja_bisi_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oja Bisi Market trader dialogue inside Ekiti State (Ado-Ekiti) Playground.",
+	"speakers": { "kemi": { "display_name": "Mama Kemi (Oja Bisi, Ado-Ekiti)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "kemi",
+			"text": "Ẹ káàbọ̀ sí Adó-Èkìtì! Welcome to the Fountain of Knowledge! Nobody makes smoother Pounded Yam (Iyán) than Ekiti, and our woven Aso-Oke caps are worn with pride by scholars everywhere. What can I serve you?",
+			"responses": [
+				{ "id": "buy_ekiti_iyan", "text": "Order authentic Ekiti Pounded Yam & Egusi (₦450)", "end": true },
+				{ "id": "buy_ekiti_aso_oke", "text": "Buy handwoven Ekiti Scholar Aso-Oke Cap (₦500)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Fajuyi Park & Oja Bisi — ẹ ṣé, Mama Kemi!", "end": true }
+			]
+		}
+	}
+}

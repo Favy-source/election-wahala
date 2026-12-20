@@ -1,0 +1,73 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch3_eve_departure",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 3 evening wrap-up with Efe leading into Election Morning on Unity Row.",
+	"speakers": {
+		"efe": {
+			"display_name": "Efe (Town Hall Exit & Civic Desk)"
+		}
+	},
+	"start_node": "wrap",
+	"nodes": {
+		"wrap": {
+			"speaker": "efe",
+			"text": "Evening is settling in and generators are humming across Ward 04. Before you head home to rest for Election Day tomorrow, do you want to help pack our non-partisan voter-education leaflets (₦800 stipend), sign up as an independent Citizen Observer, or simply head home as an everyday citizen?",
+			"responses": [
+				{
+					"id": "stay_independent_eve",
+					"text": "Head home as an independent citizen — see you on Unity Row at 7:15 AM.",
+					"next": "leaving"
+				},
+				{
+					"id": "volunteer_observer_eve",
+					"text": "Sign up as an unpaid Ward 04 Citizen Observer, then head home to rest.",
+					"next": "leaving_obs"
+				},
+				{
+					"id": "help_voter_ed_eve",
+					"text": "Spend 20 minutes sorting voter-education sheets (+₦800), then head home.",
+					"next": "leaving_paid"
+				},
+				{
+					"id": "stay_longer_eve",
+					"text": "Not yet — let me look around the Town Hall square a bit more.",
+					"end": true
+				}
+			]
+		},
+		"leaving": {
+			"speaker": "efe",
+			"text": "Rest well! No pressure from anybody — tomorrow morning belongs to ordinary citizens.",
+			"responses": [
+				{
+					"id": "go_to_unity_morning",
+					"text": "Head home and wake up on Election Morning (Unity Row →)",
+					"end": true
+				}
+			]
+		},
+		"leaving_obs": {
+			"speaker": "efe",
+			"text": "Respect! Keep your eyes sharp tomorrow at Unit 001 — especially when counting starts at dusk.",
+			"responses": [
+				{
+					"id": "go_to_unity_morning_obs",
+					"text": "Head home and wake up on Election Morning (Unity Row →)",
+					"end": true
+				}
+			]
+		},
+		"leaving_paid": {
+			"speaker": "efe",
+			"text": "Thank you! Here's your ₦800 stipend — no strings attached, your vote tomorrow stays completely yours.",
+			"responses": [
+				{
+					"id": "go_to_unity_morning_paid",
+					"text": "Head home and wake up on Election Morning (Unity Row →)",
+					"end": true
+				}
+			]
+		}
+	}
+}

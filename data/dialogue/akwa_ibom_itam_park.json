@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "akwa_ibom_itam_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Itam / Oron Road Interstate Motor Park travel hub inside Akwa Ibom State (Uyo) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Udeme (Uyo AKTC Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Medi! AKTC Interstate Park, Uyo — Land of Promise! Air-conditioned orange-and-emerald coaches connect Uyo directly to Rivers (Port Harcourt), Abia, Lagos, FCT Abuja, and every live state on the 36-State + FCT Nigeria Map. Where to?",
+			"responses": [
+				{
+					"id": "travel_to_rivers",
+					"text": "Board the Uyo → Rivers (Port Harcourt) Express →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abia",
+					"text": "Board the Uyo → Abia (Aba / Umuahia) Shuttle →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the Uyo → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the Uyo → FCT Abuja Executive Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_akwa_ibom",
+					"text": "I'm staying to explore Ibom Plaza, Oron Road & Itam Market.",
+					"end": true
+				}
+			]
+		}
+	}
+}

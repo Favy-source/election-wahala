@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kogi_lokoja_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Lokoja Central Market trader dialogue inside Kogi State Playground.",
+	"speakers": { "aisha": { "display_name": "Hajia Aisha (Lokoja Market)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "aisha",
+			"text": "Welcome to Lokoja — the historic Confluence City where River Niger meets River Benue beneath Mount Patti! Taste our smoky Confluence grilled river fish or fresh Igala & Ebira yam porridge with cashew snacks!",
+			"responses": [
+				{ "id": "buy_confluence_fish", "text": "Order Grilled Niger-Benue Confluence Fish (₦500)", "end": true },
+				{ "id": "buy_kogi_cashew", "text": "Buy Roasted Kogi Cashews & Local Honey (₦400)", "end": true },
+				{ "id": "leave_stall", "text": "Just taking in Mount Patti & the Confluence — thank you!", "end": true }
+			]
+		}
+	}
+}

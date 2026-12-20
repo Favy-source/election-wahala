@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ondo_oja_oba_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Oja Oba Market trader dialogue inside Ondo State (Akure) Playground.",
+	"speakers": { "sade": { "display_name": "Iya Sade (Oja Oba, Akure)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "sade",
+			"text": "Ẹ káàbọ̀ sí Àkúrẹ́! Welcome to Ondo — The Sunshine State beneath the gaze of Idanre Hills! I have rich Ondo roasted cocoa & wild honey, plus steaming Pounded Yam with Efo Riro. What would you like?",
+			"responses": [
+				{ "id": "buy_ondo_cocoa", "text": "Buy Sunshine Roasted Cocoa & Wild Honey (₦450)", "end": true },
+				{ "id": "buy_akure_iyan", "text": "Order Akure Pounded Yam & Efo Riro (₦500)", "end": true },
+				{ "id": "leave_stall", "text": "Just exploring Oba Adesida Road — ẹ ṣé, Iya Sade!", "end": true }
+			]
+		}
+	}
+}

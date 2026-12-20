@@ -8,13 +8,20 @@ extends Node3D
 
 const GameStateScript := preload("res://scripts/story/game_state.gd")
 const PlayerControls := preload("res://player.gd")
+const NigeriaMapScene := preload("res://scenes/ui/nigeria_world_map.tscn")
+const CHAPTER1_SCENE_PATH := "res://scenes/world/home_and_errand.tscn"
+const CHAPTER2_SCENE_PATH := "res://scenes/world/pvc_collection_centre.tscn"
+const CHAPTER3_SCENE_PATH := "res://scenes/world/campaign_town_hall.tscn"
+const CHAPTER5_SCENE_PATH := "res://scenes/world/morning_after_aftermath.tscn"
 const UNITY_ROW_SCENE_PATH := "res://scenes/world/unity_row_morning.tscn"
 const DANFO_SHIFT_SCENE_PATH := "res://scenes/world/danfo_driving_shift.tscn"
+const MULTIPLAYER_SCENE_PATH := "res://scenes/world/multiplayer_election_room.tscn"
 
 @export var use_3d_unity_row_intro: bool = true
 
 var state: ElectionGameState
 var _footstep_accum: float = 0.0
+var _world_map_overlay: NigeriaWorldMap
 
 @onready var _player: PlayerControls = $PollingUnit/Player
 @onready var _player_camera: Camera3D = $PollingUnit/Player/CameraPivot/SpringArm3D/Camera3D
@@ -105,6 +112,17 @@ func _ready() -> void:
 	_slice_ui.start_new_game_requested.connect(open_character_creator)
 	_slice_ui.continue_game_requested.connect(continue_saved_game)
 	_slice_ui.danfo_shift_requested.connect(func() -> void: get_tree().change_scene_to_file(DANFO_SHIFT_SCENE_PATH))
+	_slice_ui.multiplayer_room_requested.connect(func() -> void:
+		SliceSession.active_state = state
+		get_tree().change_scene_to_file(MULTIPLAYER_SCENE_PATH)
+	)
+	_slice_ui.nigeria_map_requested.connect(_open_nigeria_world_map)
+	_slice_ui.chapter_jump_requested.connect(_on_chapter_jump_requested)
+	_slice_ui.continue_chapter5_requested.connect(func() -> void:
+		SliceSession.active_state = state
+		get_tree().change_scene_to_file(CHAPTER5_SCENE_PATH)
+	)
+	_slice_ui.set_continue_chapter5_visible(true)
 	_slice_ui.resume_requested.connect(_sync_gameplay_controls)
 	_slice_ui.save_requested.connect(_save_current_game)
 	_slice_ui.restart_requested.connect(open_character_creator)
@@ -212,7 +230,7 @@ func _on_citizen_confirmed(profile: Dictionary) -> void:
 	_audio.play_ui_chime()
 	if use_3d_unity_row_intro and is_inside_tree() and get_tree().current_scene == self:
 		SliceSession.active_state = state
-		get_tree().change_scene_to_file(UNITY_ROW_SCENE_PATH)
+		get_tree().change_scene_to_file(CHAPTER1_SCENE_PATH)
 		return
 	_arrival_overlay.open_arrival(state)
 	_sync_gameplay_controls()
@@ -222,6 +240,41 @@ func _on_creator_cancelled() -> void:
 	_player_camera.current = true
 	_slice_ui.set_mode(SliceUI.Mode.TITLE)
 	_sync_gameplay_controls()
+
+
+func _open_nigeria_world_map() -> void:
+	if _world_map_overlay == null:
+		_world_map_overlay = NigeriaMapScene.instantiate() as NigeriaWorldMap
+		$UILayer.add_child(_world_map_overlay)
+		_world_map_overlay.back_requested.connect(func() -> void: _world_map_overlay.visible = false)
+		_world_map_overlay.state_launch_requested.connect(func(_sid: String, scene_path: String) -> void:
+			SliceSession.active_state = state
+			get_tree().change_scene_to_file(scene_path)
+		)
+		_world_map_overlay.multiplayer_launch_requested.connect(func(sid: String) -> void:
+			SliceSession.active_state = state
+			SliceSession.multiplayer_state_id = sid
+			get_tree().change_scene_to_file(MULTIPLAYER_SCENE_PATH)
+		)
+	_world_map_overlay.visible = true
+
+
+func _on_chapter_jump_requested(chapter_id: StringName) -> void:
+	state.reset()
+	SliceSession.active_state = state
+	match chapter_id:
+		&"ch1":
+			get_tree().change_scene_to_file(CHAPTER1_SCENE_PATH)
+		&"ch2":
+			get_tree().change_scene_to_file(CHAPTER2_SCENE_PATH)
+		&"ch3":
+			get_tree().change_scene_to_file(CHAPTER3_SCENE_PATH)
+		&"unity":
+			get_tree().change_scene_to_file(UNITY_ROW_SCENE_PATH)
+		&"unit001":
+			start_new_game()
+		&"ch5":
+			get_tree().change_scene_to_file(CHAPTER5_SCENE_PATH)
 
 
 func _on_transport_selected(mode: StringName) -> void:

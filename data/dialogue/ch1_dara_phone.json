@@ -1,0 +1,41 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch1_dara_phone",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 1 phone message from family contact Dara (Story Bible §5).",
+	"speakers": {
+		"dara": {
+			"display_name": "Phone Message — Dara (Family)"
+		}
+	},
+	"start_node": "message",
+	"nodes": {
+		"message": {
+			"speaker": "dara",
+			"text": "\"Morning! Hope you slept well and remembered to eat before heading out. Don't forget Mariam is holding the ₦1,200 owed from your delivery job at her counter outside — and please check your voter card collection before the queue gets crazy!\"",
+			"responses": [
+				{
+					"id": "reply_reassure",
+					"text": "Reply: \"I'm good, Dara! Collecting my pay from Mariam then heading to the civic centre.\"",
+					"next": "sent"
+				},
+				{
+					"id": "reply_later",
+					"text": "Put the phone in your pocket for now.",
+					"end": true
+				}
+			]
+		},
+		"sent": {
+			"speaker": "dara",
+			"text": "Message sent. Dara reacts with a thumbs-up: \"Safe movement o! Don't let anybody rush you into anything you don't want.\"",
+			"responses": [
+				{
+					"id": "close_phone",
+					"text": "Pocket phone and step outside.",
+					"end": true
+				}
+			]
+		}
+	}
+}

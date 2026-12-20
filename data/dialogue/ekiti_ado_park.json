@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ekiti_ado_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ado-Ekiti Interstate Park travel hub inside Ekiti State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Dayo (Ado-Ekiti Motor Park)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Ẹ káàbọ̀! Ado-Ekiti Motor Park — completing ALL 6 South-West playgrounds! Knowledge Express coaches depart hourly to Ondo, Osun, Kwara, Lagos, and every live state on the Nigeria Map. Where to?",
+			"responses": [
+				{ "id": "travel_to_ondo", "text": "Board the Ado-Ekiti → Ondo (Akure) Shuttle →", "end": true },
+				{ "id": "travel_to_osun", "text": "Board the Ado-Ekiti → Osun (Osogbo) Coach →", "end": true },
+				{ "id": "travel_to_kwara", "text": "Board the Ado-Ekiti → Kwara (Ilorin) Coach →", "end": true },
+				{ "id": "travel_to_lagos", "text": "Board the Ado-Ekiti → Lagos Express →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_ekiti", "text": "Stay and explore Ikogosi Hills & Fajuyi Park.", "end": true }
+			]
+		}
+	}
+}

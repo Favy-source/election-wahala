@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "taraba_jalingo_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Jalingo Central Market trader dialogue inside Taraba State Playground.",
+	"speakers": { "naomi": { "display_name": "Naomi (Jalingo Market, Taraba)" } },
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "naomi",
+			"text": "Welcome to Jalingo — Nature's Gift to the Nation beneath the misty green peaks of Mambilla Plateau! Taste our world-class Mambilla Highland Tea & Gembu honey, or smoked River Taraba fish!",
+			"responses": [
+				{ "id": "buy_mambilla_tea", "text": "Buy Mambilla Highland Tea & Gembu Wild Honey (₦450)", "end": true },
+				{ "id": "buy_taraba_fish", "text": "Order Smoked River Taraba Fish & Roasted Yam (₦500)", "end": true },
+				{ "id": "leave_stall", "text": "Just admiring Mambilla Plateau & River Taraba — thank you!", "end": true }
+			]
+		}
+	}
+}

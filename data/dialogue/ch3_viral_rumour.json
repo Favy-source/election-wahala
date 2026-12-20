@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch3_viral_rumour",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 3 viral WhatsApp voice-note misinformation beat with Bisi.",
+	"speakers": {
+		"bisi": {
+			"display_name": "Bisi (Holding Her Phone)"
+		}
+	},
+	"start_node": "voice_note",
+	"nodes": {
+		"voice_note": {
+			"speaker": "bisi",
+			"text": "Ah, thank goodness you're here! Somebody just forwarded a frantic voice-note to our street group saying Polling Unit 001 has been moved to the Expressway tomorrow morning! Should I warn everybody right now?",
+			"responses": [
+				{
+					"id": "check_noticeboard_first",
+					"text": "Wait — don't forward it yet! Let's check the official Ward 04 Noticeboard right behind us first.",
+					"next": "wait_and_verify"
+				},
+				{
+					"id": "forward_unverified",
+					"text": "Better safe than sorry — forward it to the street group just in case.",
+					"next": "forwarded"
+				},
+				{
+					"id": "ignore_rumour",
+					"text": "Election eve always has noisy forwards. Ignore it and focus on tomorrow.",
+					"next": "ignored"
+				}
+			]
+		},
+		"wait_and_verify": {
+			"speaker": "bisi",
+			"text": "You're right — panic spreads faster than danfo traffic. Go inspect the Ward 04 Noticeboard and tell me what's actually printed!",
+			"responses": [
+				{
+					"id": "close_verify",
+					"text": "I'll check the official noticeboard now.",
+					"end": true
+				}
+			]
+		},
+		"forwarded": {
+			"speaker": "bisi",
+			"text": "Sent! Already three neighbours are replying with question marks... I really hope that voice-note wasn't fake.",
+			"responses": [
+				{
+					"id": "close_forwarded",
+					"text": "We can still check the noticeboard to be sure.",
+					"end": true
+				}
+			]
+		},
+		"ignored": {
+			"speaker": "bisi",
+			"text": "True, half of WhatsApp on election eve is pure drama. Still, the official board is right over there if you want peace of mind.",
+			"responses": [
+				{
+					"id": "close_ignored",
+					"text": "See you early tomorrow, Bisi.",
+					"end": true
+				}
+			]
+		}
+	}
+}

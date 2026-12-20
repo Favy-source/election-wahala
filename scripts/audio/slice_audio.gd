@@ -17,12 +17,17 @@ var _sfx_player: AudioStreamPlayer
 var _secondary_player: AudioStreamPlayer
 var _footstep_player: AudioStreamPlayer
 var _ambient_player: AudioStreamPlayer
+var _generator_player: AudioStreamPlayer
 var _chime_stream: AudioStreamWAV
 var _relief_stream: AudioStreamWAV
 var _incident_stream: AudioStreamWAV
 var _footstep_stream: AudioStreamWAV
 var _ambient_stream: AudioStreamWAV
 var _horn_stream: AudioStreamWAV
+var _generator_stream: AudioStreamWAV
+var _pa_chime_stream: AudioStreamWAV
+var _applause_stream: AudioStreamWAV
+var _radio_jingle_stream: AudioStreamWAV
 
 
 func _ready() -> void:
@@ -42,13 +47,22 @@ func _ready() -> void:
 	_ambient_player.name = "AmbientBed"
 	add_child(_ambient_player)
 
+	_generator_player = AudioStreamPlayer.new()
+	_generator_player.name = "GeneratorBed"
+	add_child(_generator_player)
+
 	_chime_stream = _build_tone_wav([523.25, 659.25], 0.16, 0.18)
 	_relief_stream = _build_tone_wav([440.0, 554.37, 659.25], 0.28, 0.20)
 	_incident_stream = _build_distant_commotion_wav()
 	_footstep_stream = _build_footstep_wav()
 	_ambient_stream = _build_ambient_bed_wav()
 	_horn_stream = _build_danfo_horn_wav()
+	_generator_stream = _build_generator_hum_wav()
+	_pa_chime_stream = _build_pa_mic_chime_wav()
+	_applause_stream = _build_crowd_applause_wav()
+	_radio_jingle_stream = _build_radio_jingle_wav()
 	_ambient_player.stream = _ambient_stream
+	_generator_player.stream = _generator_stream
 	set_master_volume(master_volume)
 	if DisplayServer.get_name() != "headless":
 		_ambient_player.play()
@@ -67,6 +81,8 @@ func set_master_volume(linear_vol: float) -> void:
 		_footstep_player.volume_db = db - 8.0
 	if _ambient_player != null:
 		_ambient_player.volume_db = db - 22.0
+	if _generator_player != null:
+		_generator_player.volume_db = db - 26.0
 
 
 func play_footstep(is_running: bool) -> void:
@@ -111,6 +127,37 @@ func play_all_clear_cue() -> void:
 	_emit_subtitle("[Street Quiets] Patrol sirens fade down the road. Mrs. Akinola calls an all-clear.", false)
 
 
+func set_generator_hum_enabled(enabled: bool) -> void:
+	if _generator_player == null:
+		return
+	if enabled and DisplayServer.get_name() != "headless" and master_volume > 0.001:
+		if not _generator_player.playing:
+			_generator_player.play()
+	elif _generator_player.playing:
+		_generator_player.stop()
+
+
+func play_pa_mic_chime() -> void:
+	if _sfx_player != null and _pa_chime_stream != null and master_volume > 0.001:
+		_sfx_player.stream = _pa_chime_stream
+		_sfx_player.play()
+	_emit_subtitle("[PA Speaker — Ding-Dong] \"Testing, testing... Ward 04 Town Hall microphone is live!\"", false)
+
+
+func play_crowd_applause() -> void:
+	if _secondary_player != null and _applause_stream != null and master_volume > 0.001:
+		_secondary_player.stream = _applause_stream
+		_secondary_player.play()
+	_emit_subtitle("[Ward 04 Crowd] Neighbours clap and murmur in agreement around the canopy.", false)
+
+
+func play_radio_jingle() -> void:
+	if _sfx_player != null and _radio_jingle_stream != null and master_volume > 0.001:
+		_sfx_player.stream = _radio_jingle_stream
+		_sfx_player.play()
+	_emit_subtitle("[Lagos Morning Radio] \"Good morning Lagos! Post-election Monday traffic is back on Unity Row...\"", false)
+
+
 func _emit_subtitle(text: String, urgent: bool) -> void:
 	if subtitles_enabled:
 		subtitle_cue.emit(text, urgent)
@@ -130,17 +177,10 @@ func _build_tone_wav(freqs: Array[float], duration_sec: float, amplitude: float)
 		var s16 := clampi(int(sample * 32767.0), -32768, 32767)
 		data[i * 2] = s16 & 0xFF
 		data[i * 2 + 1] = (s16 >> 8) & 0xFF
-
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = SAMPLE_RATE
-	wav.stereo = false
-	wav.data = data
-	return wav
+	return _make_wav(data)
 
 
 func _build_distant_commotion_wav() -> AudioStreamWAV:
-	# Two muffled distant percussive pops followed by soft low street rumble.
 	var duration_sec := 1.4
 	var sample_count := int(SAMPLE_RATE * duration_sec)
 	var data := PackedByteArray()
@@ -151,7 +191,6 @@ func _build_distant_commotion_wav() -> AudioStreamWAV:
 	for i: int in range(sample_count):
 		var t := float(i) / float(SAMPLE_RATE)
 		var noise := rng.randf_range(-1.0, 1.0)
-		# Simple one-pole low-pass so pops sound muffled and distant, not harsh.
 		lp = lerpf(lp, noise, 0.14)
 		var env := 0.0
 		if t < 0.28:
@@ -163,13 +202,7 @@ func _build_distant_commotion_wav() -> AudioStreamWAV:
 		var s16 := clampi(int(sample * 32767.0), -32768, 32767)
 		data[i * 2] = s16 & 0xFF
 		data[i * 2 + 1] = (s16 >> 8) & 0xFF
-
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = SAMPLE_RATE
-	wav.stereo = false
-	wav.data = data
-	return wav
+	return _make_wav(data)
 
 
 func _build_footstep_wav() -> AudioStreamWAV:
@@ -187,16 +220,10 @@ func _build_footstep_wav() -> AudioStreamWAV:
 		var s16 := clampi(int(lp * env * 32767.0), -32768, 32767)
 		data[i * 2] = s16 & 0xFF
 		data[i * 2 + 1] = (s16 >> 8) & 0xFF
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = SAMPLE_RATE
-	wav.stereo = false
-	wav.data = data
-	return wav
+	return _make_wav(data)
 
 
 func _build_ambient_bed_wav() -> AudioStreamWAV:
-	# Soft loopable outdoor courtyard breeze bed.
 	var duration_sec := 2.4
 	var sample_count := int(SAMPLE_RATE * duration_sec)
 	var data := PackedByteArray()
@@ -212,18 +239,10 @@ func _build_ambient_bed_wav() -> AudioStreamWAV:
 		var s16 := clampi(int(sample * 32767.0), -32768, 32767)
 		data[i * 2] = s16 & 0xFF
 		data[i * 2 + 1] = (s16 >> 8) & 0xFF
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = SAMPLE_RATE
-	wav.stereo = false
-	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	wav.loop_end = sample_count
-	wav.data = data
-	return wav
+	return _make_wav(data, true, sample_count)
 
 
 func _build_danfo_horn_wav() -> AudioStreamWAV:
-	# Friendly two-tone Lagos danfo double-honk.
 	var duration_sec := 0.58
 	var sample_count := int(SAMPLE_RATE * duration_sec)
 	var data := PackedByteArray()
@@ -239,9 +258,88 @@ func _build_danfo_horn_wav() -> AudioStreamWAV:
 		var s16 := clampi(int(sig * env * 32767.0), -32768, 32767)
 		data[i * 2] = s16 & 0xFF
 		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	return _make_wav(data)
+
+
+func _build_generator_hum_wav() -> AudioStreamWAV:
+	var duration_sec := 1.0
+	var sample_count := int(SAMPLE_RATE * duration_sec)
+	var data := PackedByteArray()
+	data.resize(sample_count * 2)
+	for i: int in range(sample_count):
+		var t := float(i) / float(SAMPLE_RATE)
+		var pulse := 0.88 + 0.12 * sin(TAU * 4.0 * t)
+		var sig := (sin(TAU * 50.0 * t) * 0.55 + sin(TAU * 100.0 * t) * 0.30 + sin(TAU * 150.0 * t) * 0.12) * pulse * 0.18
+		var s16 := clampi(int(sig * 32767.0), -32768, 32767)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	return _make_wav(data, true, sample_count)
+
+
+func _build_pa_mic_chime_wav() -> AudioStreamWAV:
+	var duration_sec := 0.62
+	var sample_count := int(SAMPLE_RATE * duration_sec)
+	var data := PackedByteArray()
+	data.resize(sample_count * 2)
+	for i: int in range(sample_count):
+		var t := float(i) / float(SAMPLE_RATE)
+		var sig := 0.0
+		if t < 0.28:
+			sig = sin(TAU * 783.99 * t) * exp(-t * 6.5) * 0.24
+		else:
+			var t2 := t - 0.28
+			sig = (sin(TAU * 523.25 * t2) + 0.3 * sin(TAU * 1046.5 * t2)) * exp(-t2 * 5.2) * 0.22
+		var s16 := clampi(int(sig * 32767.0), -32768, 32767)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	return _make_wav(data)
+
+
+func _build_crowd_applause_wav() -> AudioStreamWAV:
+	var duration_sec := 1.15
+	var sample_count := int(SAMPLE_RATE * duration_sec)
+	var data := PackedByteArray()
+	data.resize(sample_count * 2)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261220
+	var lp := 0.0
+	for i: int in range(sample_count):
+		var t := float(i) / float(SAMPLE_RATE)
+		lp = lerpf(lp, rng.randf_range(-1.0, 1.0), 0.18)
+		var env := sin(PI * clampf(t / duration_sec, 0.0, 1.0)) * 0.24
+		var clap_mod := 0.72 + 0.28 * sin(TAU * 13.0 * t)
+		var s16 := clampi(int(lp * env * clap_mod * 32767.0), -32768, 32767)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	return _make_wav(data)
+
+
+func _build_radio_jingle_wav() -> AudioStreamWAV:
+	# Bright 3-note Lagos morning news-bulletin chime (C5 -> E5 -> G5).
+	var duration_sec := 0.54
+	var sample_count := int(SAMPLE_RATE * duration_sec)
+	var data := PackedByteArray()
+	data.resize(sample_count * 2)
+	var notes: Array[float] = [523.25, 659.25, 783.99]
+	for i: int in range(sample_count):
+		var t := float(i) / float(SAMPLE_RATE)
+		var idx := mini(int(t / 0.18), 2)
+		var local_t := t - float(idx) * 0.18
+		var f := notes[idx]
+		var sig := (sin(TAU * f * local_t) + 0.25 * sin(TAU * f * 2.0 * local_t)) * exp(-local_t * 7.0) * 0.22
+		var s16 := clampi(int(sig * 32767.0), -32768, 32767)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	return _make_wav(data)
+
+
+func _make_wav(data: PackedByteArray, loop: bool = false, loop_end: int = 0) -> AudioStreamWAV:
 	var wav := AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
 	wav.mix_rate = SAMPLE_RATE
 	wav.stereo = false
+	if loop:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_end = loop_end
 	wav.data = data
 	return wav

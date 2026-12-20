@@ -1,0 +1,22 @@
+{
+	"schema_version": 1,
+	"conversation_id": "katsina_kaura_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kofar Kaura Motor Park inside Katsina State Playground.",
+	"speakers": { "dispatcher": { "display_name": "Sani (Kofar Kaura Park, Katsina)" } },
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "Barka da zuwa Kofar Kaura Park! KTSTA coaches depart directly to Kano, Kaduna, Zamfara, Sokoto, and all live states on the Nigeria Map. Where are you travelling?",
+			"responses": [
+				{ "id": "travel_to_kano", "text": "Board the Katsina → Kano Express →", "end": true },
+				{ "id": "travel_to_kaduna", "text": "Board the Katsina → Kaduna Highway Coach →", "end": true },
+				{ "id": "travel_to_zamfara", "text": "Board the Katsina → Zamfara (Gusau) Bus →", "end": true },
+				{ "id": "travel_to_sokoto", "text": "Board the Katsina → Sokoto Caliphate Coach →", "end": true },
+				{ "id": "open_nigeria_map", "text": "Open the 36-State + FCT Nigeria World Map →", "end": true },
+				{ "id": "stay_in_katsina", "text": "Stay and explore Gobarau Minaret & Katsina.", "end": true }
+			]
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "adamawa_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Adamawa State polling venue desk (Yola GRA & Jimeta Square).",
+	"speakers": { "observer": { "display_name": "Buba (Adamawa Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Yola's live polling venues! Yola GRA Civic Hall (PU 001, NE) and Jimeta Square Annex (PU 002, SE) are open today. Ready for Story Election Day or Live Multiplayer in Adamawa?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_adamawa", "text": "Enter Live Multiplayer in Adamawa (Yola) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Adamawa State Playground", "end": true }
+			]
+		}
+	}
+}

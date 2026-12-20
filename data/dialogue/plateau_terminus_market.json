@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "plateau_terminus_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Terminus Market highland produce & culinary dialogue inside Plateau State (Jos) Playground.",
+	"speakers": {
+		"nankyer": {
+			"display_name": "Nankyer (Terminus Market, Jos)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "nankyer",
+			"text": "Welcome to Jos — Tin City & Home of Peace and Tourism! Feel that cool Shere Hills breeze? Straight from our highland farms I have fresh Jos strawberries & highland apples, plus hot spiced Jos suya with crispy Irish potatoes. What would you like?",
+			"responses": [
+				{
+					"id": "buy_jos_berries",
+					"text": "Buy fresh Jos Highland Strawberries & Apples (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_jos_potato_suya",
+					"text": "Order hot Jos Suya & Highland Irish Potato basket (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_jos_vibe",
+					"text": "How does Tin City bring people together on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just soaking in the cool Jos breeze — thank you, Nankyer!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "nankyer",
+			"text": "Jos has always been Nigeria's cool highland home for musicians, artists, and neighbours from every state! From Rayfield to Terminus and Bukuru, we stand shoulder to shoulder in the cool morning mist and guard peace at every polling unit.",
+			"responses": [
+				{
+					"id": "buy_jos_berries",
+					"text": "Unbeatable highland warmth — pack those Jos Strawberries (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "See you at Jos Highland Civic Square, Nankyer!",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,46 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch5_dara_epilogue_call",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 5 closing phone call with Dara triggering the full 5-chapter Citizen Epilogue.",
+	"speakers": {
+		"dara": {
+			"display_name": "Dara (Phone Call — Morning After)"
+		}
+	},
+	"start_node": "call",
+	"nodes": {
+		"call": {
+			"speaker": "dara",
+			"text": "Hello! I've been waiting to hear your voice all morning! Election weekend is finally behind us — from chasing your PVC and the Town Hall noise to everything at Polling Unit 001. How does it feel waking up on Unity Row today?",
+			"responses": [
+				{
+					"id": "reflect_hopeful",
+					"text": "It wasn't easy or perfect, Dara — but showing up and watching out for neighbours mattered.",
+					"next": "closing_warm"
+				},
+				{
+					"id": "reflect_grounded",
+					"text": "Honestly, I'm just glad we're safe and back to work. Real change takes more than one weekend.",
+					"next": "closing_warm"
+				}
+			]
+		},
+		"closing_warm": {
+			"speaker": "dara",
+			"text": "I'm proud of you. Whatever happens next in Ward 04, this was your story — lived honestly on your own terms. Ready to look back over your full journey?",
+			"responses": [
+				{
+					"id": "open_full_epilogue",
+					"text": "View Full 5-Chapter Citizen Epilogue →",
+					"end": true
+				},
+				{
+					"id": "keep_walking_ch5",
+					"text": "Not yet — let me stroll Unity Row a little longer.",
+					"end": true
+				}
+			]
+		}
+	}
+}

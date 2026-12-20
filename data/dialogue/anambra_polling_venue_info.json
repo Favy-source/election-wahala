@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "anambra_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Anambra State multi-unit polling venue desk (Awka Aroma Hall & Onitsha Bridgehead Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Chukwudi (Anambra Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Anambra's live polling venues! Both Awka Aroma Civic Hall (PU 001, NE) and Onitsha Bridgehead Square (PU 002, SE) are active today. Would you like to play the Story Election Day chapter or jump into Live Multiplayer right here in Anambra?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_anambra",
+					"text": "Enter Live Multiplayer in Anambra — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_anambra",
+					"text": "Keep roaming Anambra State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

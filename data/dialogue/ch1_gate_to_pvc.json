@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch1_gate_to_pvc",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 1 exit to Chapter 2 PVC Collection Centre.",
+	"speakers": {
+		"gate": {
+			"display_name": "Compound Gate"
+		}
+	},
+	"start_node": "depart",
+	"nodes": {
+		"depart": {
+			"speaker": "gate",
+			"text": "Ready to leave your compound and head to the Ward Civic Centre for Chapter 2 (My Name on the Register — PVC Collection)?",
+			"responses": [
+				{
+					"id": "go_to_pvc_centre",
+					"text": "Head to the Ward PVC Collection Centre (Chapter 2).",
+					"end": true
+				},
+				{
+					"id": "skip_to_election_morning",
+					"text": "Jump straight to Election Morning on Unity Row.",
+					"end": true
+				},
+				{
+					"id": "stay_home",
+					"text": "Stay in the compound a bit longer.",
+					"end": true
+				}
+			]
+		}
+	}
+}

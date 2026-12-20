@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ebonyi_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ebonyi State polling venue desk (Centenary City & Abakaliki Int'l Market Square).",
+	"speakers": { "observer": { "display_name": "Chinedu (Ebonyi Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Abakaliki's live polling venues! Both Centenary City Hall (PU 001, NE) and Abakaliki International Market Square (PU 002, SE) are active today. Ready for Story Election Day or Live Multiplayer in Ebonyi?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_ebonyi", "text": "Enter Live Multiplayer in Ebonyi (Abakaliki) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Ebonyi State Playground", "end": true }
+			]
+		}
+	}
+}

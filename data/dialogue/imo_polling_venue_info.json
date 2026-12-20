@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "imo_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Imo State multi-unit polling venue desk (Owerri Municipal & Ikenegbu Layout).",
+	"speakers": {
+		"observer": {
+			"display_name": "Uche (Imo Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Imo State's civic square in Owerri! Both Owerri Municipal Hall (PU 001, NE) and Ikenegbu Layout Civic Hall (PU 002, SE) are open. Would you like to step into the Story Election Day chapter or connect with real human players in our Multiplayer World?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_imo",
+					"text": "Enter Live Online / LAN Multiplayer World (Voice & Avatars) →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_imo",
+					"text": "Keep roaming Imo State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

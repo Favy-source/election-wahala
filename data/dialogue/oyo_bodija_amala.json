@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "oyo_bodija_amala",
+	"content_status": "proposed",
+	"notes": "PROPOSED Bodija Market Amala & Aso-Oke dialogue inside Oyo State (Ibadan) Playground.",
+	"speakers": {
+		"alabi": {
+			"display_name": "Iya Alabi (Bodija Amala Joint)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "alabi",
+			"text": "E kaabo omo mi! Welcome to Bodija Market — the kitchen of Ibadan! Bankers from Cocoa House and voters from Mapo Hill all come here for hot Amala with Gbegiri and Ewedu, or handwoven Yoruba Aso-Oke. What can I serve you?",
+			"responses": [
+				{
+					"id": "buy_amala_ewedu",
+					"text": "Order steaming Amala, Gbegiri & Ewedu (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_asooke_cap",
+					"text": "Buy a handwoven Ibadan Aso-Oke Fila cap (₦600)",
+					"end": true
+				},
+				{
+					"id": "ask_ibadan_vibe",
+					"text": "How does Ibadan celebrate election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just admiring Bodija Market — e se, Iya Alabi!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "alabi",
+			"text": "Ibadan is the city of firsts — first skyscraper at Cocoa House, first TV station, and fierce civic debate! On election morning, neighbours discuss manifestos over hot akamu, vote calmly at Bodija Estate and Dugbe, and keep watch until the count is finished.",
+			"responses": [
+				{
+					"id": "buy_amala_ewedu",
+					"text": "True Pace Setter pride — serve me that Amala & Ewedu (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "E se pupo, Iya Alabi! See you at the polling unit.",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch5_chidi_back_to_work",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 5 post-election Monday morning scene with Chidi back calling stops on Unity Row.",
+	"speakers": {
+		"chidi": {
+			"display_name": "Chidi (Back on the Danfo Route)"
+		}
+	},
+	"start_node": "hustle",
+	"nodes": {
+		"hustle": {
+			"speaker": "chidi",
+			"text": "Ilupeju! Oshodi! Enter with your change o! Haha — election weekend don finish, Monday hustle continue! By the way, Mr. Sanni sent ₦600 for helping him sort the passenger manifests before the weekend.",
+			"responses": [
+				{
+					"id": "collect_chidi_600",
+					"text": "Collect the ₦600 with thanks — glad we both made it through election weekend safely.",
+					"next": "paid_chidi"
+				},
+				{
+					"id": "tell_chidi_keep_change",
+					"text": "Keep it for fuel and cold water today, Chidi — we look out for each other on Unity Row.",
+					"next": "gifted_chidi"
+				}
+			]
+		},
+		"paid_chidi": {
+			"speaker": "chidi",
+			"text": "Anytime, my guy! No matter who sits in the big office, we're still the ones keeping Lagos moving every morning.",
+			"responses": [
+				{
+					"id": "close_chidi_paid",
+					"text": "Drive safely, Chidi!",
+					"end": true
+				}
+			]
+		},
+		"gifted_chidi": {
+			"speaker": "chidi",
+			"text": "Ehen?! Look at you acting like a proper Unity Row boss! Respect — anytime you need a front seat to Ilupeju, it's yours!",
+			"responses": [
+				{
+					"id": "close_chidi_gifted",
+					"text": "See you on the road, Chidi!",
+					"end": true
+				}
+			]
+		}
+	}
+}

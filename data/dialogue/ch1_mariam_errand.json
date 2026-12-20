@@ -1,0 +1,52 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch1_mariam_errand",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 1 'Collect What You Are Owed' errand with Mariam Bello (Guide §6.3, Story Bible §5).",
+	"speakers": {
+		"mariam": {
+			"display_name": "Mariam Bello (Printing & Phone Counter)"
+		}
+	},
+	"start_node": "counter",
+	"nodes": {
+		"counter": {
+			"speaker": "mariam",
+			"text": "Good morning! Your client stepped out early to a campaign rally, so they dropped your ₦1,200 balance with me. They also left a People's Tomorrow meeting flyer in case you want to check it out — completely up to you.",
+			"responses": [
+				{
+					"id": "collect_stay_independent",
+					"text": "Collect your ₦1,200 with a receipt and politely decline the campaign flyer.",
+					"next": "paid_independent"
+				},
+				{
+					"id": "collect_take_flyer",
+					"text": "Collect your ₦1,200 and take the flyer just to read what they're promising.",
+					"next": "paid_curious"
+				}
+			]
+		},
+		"paid_independent": {
+			"speaker": "mariam",
+			"text": "Here is your full ₦1,200 — counted and logged. Honestly, I respect keeping work separate from party business. By the way, the Ward Civic Centre is open for PVC collection right down the road!",
+			"responses": [
+				{
+					"id": "done_errand",
+					"text": "Thanks, Mariam! I'll head to the PVC Collection Centre next.",
+					"end": true
+				}
+			]
+		},
+		"paid_curious": {
+			"speaker": "mariam",
+			"text": "Here is your ₦1,200 and the flyer. Read claims with both eyes open, eh — promises are cheap before election day! Oh, and don't forget to check your voter card at the Ward Civic Centre.",
+			"responses": [
+				{
+					"id": "done_errand",
+					"text": "Always verify first. Thanks, Mariam!",
+					"end": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kano_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kano State multi-unit polling venue desk (Nassarawa GRA & Sabon Gari Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Amina (Kano Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Kano State's live polling venues! Both Nassarawa GRA Civic Hall (PU 001, NE) and Sabon Gari Community Square (PU 002, SE) are active across the city. Ready to play the Story Election Day chapter or connect with real human players in Multiplayer?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_kano",
+					"text": "Enter Live Online / LAN Multiplayer World (Voice & Avatars) →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_kano",
+					"text": "Keep roaming Kano State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

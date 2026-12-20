@@ -1,0 +1,376 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/pvc_collection_centre.gd" id="1_root"]
+[ext_resource type="Script" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player_human_visual.tscn" id="3_pvis"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slice_npc.tscn" id="4_npc"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_target.gd" id="5_target"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="6_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/interaction_controller.tscn" id="7_interaction"]
+[ext_resource type="PackedScene" path="res://scenes/ui/slice_ui.tscn" id="8_ui"]
+[ext_resource type="Script" path="res://scripts/audio/slice_audio.gd" id="9_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_PVCMat"]
+sky_top_color = Color(0.35, 0.59, 0.79, 1)
+sky_horizon_color = Color(0.89, 0.85, 0.73, 1)
+ground_bottom_color = Color(0.45, 0.36, 0.25, 1)
+ground_horizon_color = Color(0.89, 0.85, 0.73, 1)
+
+[sub_resource type="Sky" id="Sky_PVC"]
+sky_material = SubResource("Sky_PVCMat")
+
+[sub_resource type="Environment" id="Env_PVC"]
+background_mode = 2
+sky = SubResource("Sky_PVC")
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.86, 0.90, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Soil"]
+albedo_color = Color(0.55, 0.51, 0.43, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_HallPlaster"]
+albedo_color = Color(0.80, 0.78, 0.71, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_HallTrim"]
+albedo_color = Color(0.18, 0.42, 0.36, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Slab"]
+albedo_color = Color(0.68, 0.67, 0.63, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Zinc"]
+albedo_color = Color(0.46, 0.50, 0.52, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_DeskWood"]
+albedo_color = Color(0.42, 0.30, 0.19, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_KioskScreen"]
+albedo_color = Color(0.24, 0.76, 0.52, 1)
+emission_enabled = true
+emission = Color(0.24, 0.76, 0.52, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_RopePost"]
+albedo_color = Color(0.86, 0.66, 0.18, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Mat_Soil")
+size = Vector3(36, 0.4, 34)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(36, 0.4, 34)
+
+[sub_resource type="BoxMesh" id="HallMesh"]
+material = SubResource("Mat_HallPlaster")
+size = Vector3(18, 4.2, 6.2)
+
+[sub_resource type="BoxShape3D" id="HallShape"]
+size = Vector3(18, 4.2, 6.2)
+
+[sub_resource type="BoxMesh" id="TrimBandMesh"]
+material = SubResource("Mat_HallTrim")
+size = Vector3(18.1, 0.9, 6.3)
+
+[sub_resource type="BoxMesh" id="VerandaSlabMesh"]
+material = SubResource("Mat_Slab")
+size = Vector3(18, 0.12, 4.5)
+
+[sub_resource type="BoxMesh" id="VerandaRoofMesh"]
+material = SubResource("Mat_Zinc")
+size = Vector3(18.4, 0.14, 4.8)
+
+[sub_resource type="BoxMesh" id="PillarMesh"]
+material = SubResource("Mat_HallTrim")
+size = Vector3(0.32, 3.2, 0.32)
+
+[sub_resource type="BoxMesh" id="DeskMesh"]
+material = SubResource("Mat_DeskWood")
+size = Vector3(3.2, 0.88, 0.9)
+
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(3.2, 0.88, 0.9)
+
+[sub_resource type="BoxMesh" id="KioskBodyMesh"]
+material = SubResource("Mat_HallTrim")
+size = Vector3(0.85, 1.55, 0.55)
+
+[sub_resource type="BoxShape3D" id="KioskShape"]
+size = Vector3(0.85, 1.55, 0.55)
+
+[sub_resource type="BoxMesh" id="KioskScreenMesh"]
+material = SubResource("Mat_KioskScreen")
+size = Vector3(0.62, 0.44, 0.04)
+
+[sub_resource type="CylinderMesh" id="StanchionMesh"]
+material = SubResource("Mat_RopePost")
+top_radius = 0.06
+bottom_radius = 0.08
+height = 0.95
+
+[sub_resource type="BoxShape3D" id="WallNS"]
+size = Vector3(34, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="WallEW"]
+size = Vector3(0.5, 3, 30)
+
+[node name="PVCCollectionCentre" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_PVC")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 14, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.2, 2)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="SouthWall" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 1.5, 14.5)
+shape = SubResource("WallNS")
+
+[node name="WestWall" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(-12.5, 1.5, 2)
+shape = SubResource("WallEW")
+
+[node name="EastWall" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(12.5, 1.5, 2)
+shape = SubResource("WallEW")
+
+[node name="CivicHall" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.5)
+
+[node name="HallBody" type="StaticBody3D" parent="CivicHall"]
+position = Vector3(0, 2.1, -2.5)
+
+[node name="Collision" type="CollisionShape3D" parent="CivicHall/HallBody"]
+shape = SubResource("HallShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="CivicHall/HallBody"]
+mesh = SubResource("HallMesh")
+
+[node name="TrimBand" type="MeshInstance3D" parent="CivicHall/HallBody"]
+position = Vector3(0, -1.65, 0)
+mesh = SubResource("TrimBandMesh")
+
+[node name="HallSign" type="Label3D" parent="CivicHall"]
+position = Vector3(0, 3.6, 0.68)
+font_size = 42
+outline_size = 8
+pixel_size = 0.0065
+text = "WARD CIVIC PVC COLLECTION CENTRE (FICTIONAL)"
+shaded = false
+
+[node name="VerandaSlab" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(0, 0.06, 2.8)
+mesh = SubResource("VerandaSlabMesh")
+
+[node name="VerandaRoof" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(0, 3.25, 2.8)
+rotation = Vector3(0.06, 0, 0)
+mesh = SubResource("VerandaRoofMesh")
+
+[node name="Pillar1" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(-8.2, 1.6, 4.9)
+mesh = SubResource("PillarMesh")
+
+[node name="Pillar2" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(-3.0, 1.6, 4.9)
+mesh = SubResource("PillarMesh")
+
+[node name="Pillar3" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(3.0, 1.6, 4.9)
+mesh = SubResource("PillarMesh")
+
+[node name="Pillar4" type="MeshInstance3D" parent="CivicHall"]
+position = Vector3(8.2, 1.6, 4.9)
+mesh = SubResource("PillarMesh")
+
+[node name="CollectionDesk" type="StaticBody3D" parent="CivicHall"]
+position = Vector3(0, 0.44, 3.2)
+
+[node name="Collision" type="CollisionShape3D" parent="CivicHall/CollectionDesk"]
+shape = SubResource("DeskShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="CivicHall/CollectionDesk"]
+mesh = SubResource("DeskMesh")
+
+[node name="DeskSign" type="Label3D" parent="CivicHall"]
+position = Vector3(0, 1.35, 3.7)
+font_size = 30
+outline_size = 6
+pixel_size = 0.0052
+text = "DESK 1 — PVC COLLECTION"
+shaded = false
+
+[node name="PortalKiosk" type="StaticBody3D" parent="CivicHall"]
+position = Vector3(-5.2, 0.78, 8.2)
+
+[node name="Collision" type="CollisionShape3D" parent="CivicHall/PortalKiosk"]
+shape = SubResource("KioskShape")
+
+[node name="Body" type="MeshInstance3D" parent="CivicHall/PortalKiosk"]
+mesh = SubResource("KioskBodyMesh")
+
+[node name="Screen" type="MeshInstance3D" parent="CivicHall/PortalKiosk"]
+position = Vector3(0, 0.35, 0.29)
+mesh = SubResource("KioskScreenMesh")
+
+[node name="KioskLabel" type="Label3D" parent="CivicHall/PortalKiosk"]
+position = Vector3(0, 1.05, 0)
+billboard = 1
+font_size = 28
+outline_size = 5
+pixel_size = 0.0048
+text = "STATUS LOOKUP KIOSK"
+shaded = false
+
+[node name="KioskTarget" type="Node3D" parent="CivicHall"]
+position = Vector3(-5.2, 0, 8.8)
+script = ExtResource("5_target")
+target_id = &"ch2_portal_kiosk"
+conversation_id = &"ch2_portal_kiosk"
+display_name = "Check Registration Status Kiosk"
+interaction_offset = Vector3(0, 1.2, 0)
+
+[node name="QueueStanchions" type="Node3D" parent="."]
+
+[node name="PostL1" type="MeshInstance3D" parent="QueueStanchions"]
+position = Vector3(-1.4, 0.48, 0.6)
+mesh = SubResource("StanchionMesh")
+
+[node name="PostL2" type="MeshInstance3D" parent="QueueStanchions"]
+position = Vector3(-1.4, 0.48, 4.6)
+mesh = SubResource("StanchionMesh")
+
+[node name="PostR1" type="MeshInstance3D" parent="QueueStanchions"]
+position = Vector3(1.4, 0.48, 0.6)
+mesh = SubResource("StanchionMesh")
+
+[node name="PostR2" type="MeshInstance3D" parent="QueueStanchions"]
+position = Vector3(1.4, 0.48, 4.6)
+mesh = SubResource("StanchionMesh")
+
+[node name="QueueLine" type="Node3D" parent="."]
+
+[node name="QueueSlot0" parent="QueueLine" instance=ExtResource("4_npc")]
+position = Vector3(0, 0, 0.4)
+show_name_label = false
+interactable = false
+skin_color = Color(0.28, 0.16, 0.1, 1)
+shirt_color = Color(0.84, 0.84, 0.78, 1)
+fabric_pattern = &"stripe_native"
+headwear = &"fila"
+initial_facing_yaw = 0.0
+
+[node name="QueueSlot1" parent="QueueLine" instance=ExtResource("4_npc")]
+position = Vector3(0, 0, 2.2)
+show_name_label = false
+interactable = false
+skin_color = Color(0.40, 0.24, 0.14, 1)
+shirt_color = Color(0.56, 0.18, 0.28, 1)
+fabric_pattern = &"ankara_diamond"
+headwear = &"headtie"
+initial_facing_yaw = 0.0
+
+[node name="BolaQueue" parent="QueueLine" instance=ExtResource("4_npc")]
+position = Vector3(0, 0, 4.0)
+npc_id = &"bola_queue"
+display_name = "Bola (Join PVC Queue)"
+role_subtitle = "Waiting for Desk 1"
+default_conversation_id = &"ch2_queue_wait"
+skin_color = Color(0.32, 0.19, 0.11, 1)
+shirt_color = Color(0.74, 0.48, 0.16, 1)
+trousers_color = Color(0.16, 0.20, 0.28, 1)
+fabric_pattern = &"checked_casual"
+headwear = &"cap"
+initial_facing_yaw = 3.14159
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="MrsAkinolaDesk" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(0, 0, -1.2)
+npc_id = &"mrs_akinola_desk"
+display_name = "Mrs. Akinola (Desk 1 — Collect PVC)"
+role_subtitle = "Issuing Officer"
+default_conversation_id = &"ch2_akinola_collection"
+skin_color = Color(0.28, 0.16, 0.1, 1)
+shirt_color = Color(0.16, 0.36, 0.31, 1)
+trousers_color = Color(0.15, 0.17, 0.2, 1)
+accent_color = Color(0.18, 0.56, 0.34, 1)
+fabric_pattern = &"stripe_native"
+eyewear = &"glasses"
+body_accessory = &"lanyard"
+initial_facing_yaw = 3.14159
+
+[node name="TundePVC" parent="Cast" instance=ExtResource("4_npc")]
+position = Vector3(4.8, 0, 6.2)
+npc_id = &"tunde_pvc"
+display_name = "Tunde 'Chairman' (Unofficial Shortcut)"
+role_subtitle = "Side Entrance"
+default_conversation_id = &"ch2_tunde_pvc_bribe"
+skin_color = Color(0.24, 0.14, 0.09, 1)
+shirt_color = Color(0.22, 0.34, 0.62, 1)
+trousers_color = Color(0.14, 0.14, 0.16, 1)
+fabric_pattern = &"stripe_native"
+eyewear = &"sunglasses"
+build_preset = &"broad"
+initial_facing_yaw = -1.2
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 10.5)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("PlayerShape")
+
+[node name="CharacterVisual" parent="Player" instance=ExtResource("3_pvis")]
+position = Vector3(0, -1, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+position = Vector3(0, 0.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0)
+spring_length = 5.5
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
+current = true
+
+[node name="SliceAudio" type="Node" parent="."]
+script = ExtResource("9_audio")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="DialoguePanel" parent="DialogueLayer" instance=ExtResource("6_dialogue")]
+
+[node name="InteractionController" parent="." instance=ExtResource("7_interaction")]
+player_path = NodePath("../Player")
+dialogue_panel_path = NodePath("../DialogueLayer/DialoguePanel")
+facing_bias = 0.25
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="SliceUI" parent="UILayer" instance=ExtResource("8_ui")]

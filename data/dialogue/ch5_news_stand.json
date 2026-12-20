@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch5_news_stand",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 5 post-election Monday newspaper & street radio beat on Unity Row.",
+	"speakers": {
+		"vendor": {
+			"display_name": "Baba Musa (Newspaper & Radio Stand)"
+		}
+	},
+	"start_node": "headline",
+	"nodes": {
+		"headline": {
+			"speaker": "vendor",
+			"text": "Morning o! 'The Lagos Pulse' just dropped — front page says Ward 04 returns are certified, while two losing camps are already talking tribunal! The street radio is buzzing too. How are you taking the morning-after gist?",
+			"responses": [
+				{
+					"id": "read_verified_tally",
+					"text": "Read the certified Ward 04 summary carefully — facts over social-media noise.",
+					"next": "verified_read"
+				},
+				{
+					"id": "buy_paper_200",
+					"text": "Buy a copy of 'The Lagos Pulse' (₦200) to share with neighbours.",
+					"next": "bought_paper"
+				},
+				{
+					"id": "skim_and_move",
+					"text": "Skim the front page and keep moving — Monday hustle waits for nobody.",
+					"next": "skimmed"
+				}
+			]
+		},
+		"verified_read": {
+			"speaker": "vendor",
+			"text": "That's the spirit! Half the shouting online comes from people who never even checked their own unit's pasted sheet. Seeing it with your own eyes makes a difference.",
+			"responses": [
+				{
+					"id": "close_news_verified",
+					"text": "Thanks, Baba Musa — have a good week.",
+					"end": true
+				}
+			]
+		},
+		"bought_paper": {
+			"speaker": "vendor",
+			"text": "Thank you, my customer! Fold it well — Bisi and the tailoring shop crowd will definitely want to read page four!",
+			"responses": [
+				{
+					"id": "close_news_bought",
+					"text": "Catch you later, Baba Musa.",
+					"end": true
+				}
+			]
+		},
+		"skimmed": {
+			"speaker": "vendor",
+			"text": "True talk! Politicians celebrate or go to court, but ordinary people still open their doors at 7 AM on Monday.",
+			"responses": [
+				{
+					"id": "close_news_skimmed",
+					"text": "See you around Unity Row.",
+					"end": true
+				}
+			]
+		}
+	}
+}

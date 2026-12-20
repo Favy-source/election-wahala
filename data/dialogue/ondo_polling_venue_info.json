@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ondo_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Ondo State polling venue desk (Alagbaka GRA & Oba Adesida Square).",
+	"speakers": { "observer": { "display_name": "Dele (Ondo Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Akure's live polling venues! Both Alagbaka GRA Hall (PU 001, NE) and Oba Adesida / Oja Oba Square (PU 002, SE) are active today. Ready for Story Election Day or Live Multiplayer in Ondo?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_ondo", "text": "Enter Live Multiplayer in Ondo (Akure) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Ondo State Playground", "end": true }
+			]
+		}
+	}
+}

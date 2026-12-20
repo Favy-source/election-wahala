@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"conversation_id": "ch2_tunde_pvc_bribe",
+	"content_status": "proposed",
+	"notes": "PROPOSED Chapter 2 corruption dilemma at the PVC Collection Centre (Story Bible C2-03).",
+	"speakers": {
+		"tunde": {
+			"display_name": "Tunde 'Chairman' (Side Entrance)"
+		}
+	},
+	"start_node": "offer",
+	"nodes": {
+		"offer": {
+			"speaker": "tunde",
+			"text": "Psst — why stand in that PVC line all morning? Drop ₦1,500 and I know somebody who can pull your card from the box inside in two minutes.",
+			"responses": [
+				{
+					"id": "pay_pvc_shortcut",
+					"text": "Hand over ₦1,500 to try getting your card faster.",
+					"next": "paid_pvc"
+				},
+				{
+					"id": "refuse_pvc_shortcut",
+					"text": "No thanks — I'll wait in the official queue honestly.",
+					"next": "refused_pvc"
+				},
+				{
+					"id": "report_pvc_shortcut",
+					"text": "Stop exploiting people waiting in the sun — I'm alerting Mrs. Akinola.",
+					"next": "reported_pvc"
+				}
+			]
+		},
+		"paid_pvc": {
+			"speaker": "tunde",
+			"text": "Sharp! Walk straight up to Desk 1 — tell them Tunde sent you... wait, maybe just join the front nicely.",
+			"responses": [
+				{
+					"id": "close_paid_pvc",
+					"text": "Let's see if that actually worked...",
+					"end": true
+				}
+			]
+		},
+		"refused_pvc": {
+			"speaker": "tunde",
+			"text": "No wahala, suit yourself. The queue is right over there.",
+			"responses": [
+				{
+					"id": "close_refused_pvc",
+					"text": "Heading back to the queue.",
+					"end": true
+				}
+			]
+		},
+		"reported_pvc": {
+			"speaker": "tunde",
+			"text": "Hey, take it easy! I'm already moving away from the doorway.",
+			"responses": [
+				{
+					"id": "close_reported_pvc",
+					"text": "Good.",
+					"end": true
+				}
+			]
+		}
+	}
+}

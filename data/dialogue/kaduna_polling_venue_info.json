@@ -1,0 +1,35 @@
+{
+	"schema_version": 1,
+	"conversation_id": "kaduna_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Kaduna State multi-unit polling venue desk (Barnawa GRA & Ahmadu Bello Way Square).",
+	"speakers": {
+		"observer": {
+			"display_name": "Sadiq (Kaduna Civic Observer)"
+		}
+	},
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Kaduna's live polling venues! Both Barnawa / GRA Civic Hall (PU 001, NE) and Ahmadu Bello Way Square (PU 002, SE) are active today. Ready to play the Story Election Day chapter or jump into Live Multiplayer in Kaduna?",
+			"responses": [
+				{
+					"id": "enter_unit_001_story",
+					"text": "Play the Story Election Day Chapter (Unit 001) →",
+					"end": true
+				},
+				{
+					"id": "enter_multiplayer_from_kaduna",
+					"text": "Enter Live Multiplayer in Kaduna — Voting, Rallies & Shared Bus →",
+					"end": true
+				},
+				{
+					"id": "keep_exploring_kaduna",
+					"text": "Keep roaming Kaduna State Playground",
+					"end": true
+				}
+			]
+		}
+	}
+}

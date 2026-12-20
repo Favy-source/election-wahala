@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "rivers_mile1_bole",
+	"content_status": "proposed",
+	"notes": "PROPOSED Mile 1 Market Bole & Grilled Fish chef inside Rivers State (Port Harcourt) Playground.",
+	"speakers": {
+		"tamuno": {
+			"display_name": "Aunty Tamuno (Mile 1 Bole Corner)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "tamuno",
+			"text": "You do well to reach Mile 1! Nobody enters Port Harcourt and leaves without smoky roasted Bole, spiced palm-oil sauce, and fresh grilled fish straight from the creek! What should I wrap for you?",
+			"responses": [
+				{
+					"id": "buy_ph_bole",
+					"text": "Order smoky PH Bole & Grilled Fish (₦550)",
+					"end": true
+				},
+				{
+					"id": "buy_native_soup",
+					"text": "Order rich Rivers Native Soup & Garri (₦500)",
+					"end": true
+				},
+				{
+					"id": "ask_ph_story",
+					"text": "How does Port Harcourt move on election morning?",
+					"next": "story"
+				},
+				{
+					"id": "leave_stall",
+					"text": "The aroma alone made my day — thank you, Aunty Tamuno!",
+					"end": true
+				}
+			]
+		},
+		"story": {
+			"speaker": "tamuno",
+			"text": "Port Harcourt people don't joke! From the boats arriving at the Waterfront to GRA Phase 2 and Diobu Mile 1, everyone turns out early, guards the ballot box with sharp eyes, and checks every result sheet before going home.",
+			"responses": [
+				{
+					"id": "buy_ph_bole",
+					"text": "That's the Garden City energy — pack that Bole & Fish (₦550)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_story",
+					"text": "Respect, Aunty Tamuno! See you at the polling unit.",
+					"end": true
+				}
+			]
+		}
+	}
+}

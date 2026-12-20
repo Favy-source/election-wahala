@@ -1,0 +1,19 @@
+{
+	"schema_version": 1,
+	"conversation_id": "zamfara_polling_venue_info",
+	"content_status": "proposed",
+	"notes": "PROPOSED Zamfara State polling venue desk (Gusau GRA & Tudun Wada).",
+	"speakers": { "observer": { "display_name": "Abubakar (Zamfara Civic Observer)" } },
+	"start_node": "intro",
+	"nodes": {
+		"intro": {
+			"speaker": "observer",
+			"text": "Welcome to Gusau's live polling venues — North-West Nigeria is now 7 / 7 LIVE! Both Gusau GRA Hall (PU 001, NE) and Tudun Wada Square (PU 002, SE) are open today. Ready for Story Election Day or Live Multiplayer in Zamfara?",
+			"responses": [
+				{ "id": "enter_unit_001_story", "text": "Play the Story Election Day Chapter (Unit 001) →", "end": true },
+				{ "id": "enter_multiplayer_from_zamfara", "text": "Enter Live Multiplayer in Zamfara (Gusau) →", "end": true },
+				{ "id": "keep_exploring", "text": "Keep roaming Zamfara State Playground", "end": true }
+			]
+		}
+	}
+}

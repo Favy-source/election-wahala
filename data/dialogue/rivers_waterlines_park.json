@@ -1,0 +1,50 @@
+{
+	"schema_version": 1,
+	"conversation_id": "rivers_waterlines_park",
+	"content_status": "proposed",
+	"notes": "PROPOSED Waterlines Interstate Motor Park travel hub inside Rivers State (Port Harcourt) Playground.",
+	"speakers": {
+		"dispatcher": {
+			"display_name": "Oga Ibim (Waterlines Motor Park)"
+		}
+	},
+	"start_node": "hub",
+	"nodes": {
+		"hub": {
+			"speaker": "dispatcher",
+			"text": "How far! Waterlines Park, Port Harcourt — Treasure Base of the Nation! Garden City Express coaches are loading straight for Owerri (Imo), Aba/Umuahia (Abia), FCT Abuja, and Lagos, with Kano and all 36 States + FCT on our national map.",
+			"responses": [
+				{
+					"id": "travel_to_imo",
+					"text": "Board the PH → Imo (Owerri) Shuttle →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abia",
+					"text": "Board the PH → Abia (Aba / Umuahia) Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_abuja",
+					"text": "Board the PH → FCT Abuja Express Coach →",
+					"end": true
+				},
+				{
+					"id": "travel_to_lagos",
+					"text": "Board the PH → Lagos Luxury Coach →",
+					"end": true
+				},
+				{
+					"id": "open_nigeria_map",
+					"text": "Open the 36-State + FCT Nigeria World Map →",
+					"end": true
+				},
+				{
+					"id": "stay_in_rivers",
+					"text": "I'm staying to enjoy Port Harcourt's waterfront, GRA, and Mile 1 Bole!",
+					"end": true
+				}
+			]
+		}
+	}
+}

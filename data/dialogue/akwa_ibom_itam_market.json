@@ -1,0 +1,56 @@
+{
+	"schema_version": 1,
+	"conversation_id": "akwa_ibom_itam_market",
+	"content_status": "proposed",
+	"notes": "PROPOSED Itam Market culinary & craft trader dialogue inside Akwa Ibom State (Uyo) Playground.",
+	"speakers": {
+		"inemesit": {
+			"display_name": "Inemesit (Itam Market, Uyo)"
+		}
+	},
+	"start_node": "stall",
+	"nodes": {
+		"stall": {
+			"speaker": "inemesit",
+			"text": "Medi! Welcome to Uyo — Land of Promise! Everybody across Nigeria knows Akwa Ibom is the culinary capital. My authentic Afang soup with smooth fufu and rich Edikang Ikong with periwinkle and seafood are piping hot. What would you like?",
+			"responses": [
+				{
+					"id": "buy_afang_soup",
+					"text": "Order authentic Akwa Ibom Afang Soup & Fufu (₦450)",
+					"end": true
+				},
+				{
+					"id": "buy_edikang_ikong",
+					"text": "Order rich Edikang Ikong & Seafood Platter (₦550)",
+					"end": true
+				},
+				{
+					"id": "ask_uyo_vibe",
+					"text": "How does Uyo shine on election day?",
+					"next": "vibe"
+				},
+				{
+					"id": "leave_stall",
+					"text": "Just enjoying Itam Market & Uyo boulevards — sosongo, Inemesit!",
+					"end": true
+				}
+			]
+		},
+		"vibe": {
+			"speaker": "inemesit",
+			"text": "Just like Uyo's wide spotless avenues and Ibom Plaza, Akwa Ibom citizens love calm dignity! From Ewet Housing to Oron Road, we queue early, welcome first-time voters, and stay peaceful through the final tally.",
+			"responses": [
+				{
+					"id": "buy_afang_soup",
+					"text": "Warmest hospitality in Nigeria — serve that Afang Soup (₦450)!",
+					"end": true
+				},
+				{
+					"id": "leave_after_vibe",
+					"text": "Sosongo, Inemesit! See you at Ibom Plaza.",
+					"end": true
+				}
+			]
+		}
+	}
+}
